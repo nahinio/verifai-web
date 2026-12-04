@@ -1,0 +1,319 @@
+import { useState, useEffect } from 'react'
+import Icon from '../components/Icon'
+import MobileShell, { Screen } from '../components/MobileShell'
+import ProductShot from '../components/ProductShot'
+import VerdictCard from '../components/VerdictCard'
+import { Chip, EmptyWeave, AlertItem, Tabs, Timeline } from '../components/ui'
+import { DemoCodes } from '../components/chrome'
+import { useDemo } from '../state/demo'
+import { makeT } from '../lib/copy'
+import { productById } from '../lib/verify'
+import { num } from '../lib/format'
+import seed from '../data/seed.json'
+
+const DIST_ID = 'D01'
+
+export default function Distributor() {
+  const { lang, setLang } = useDemo()
+  useEffect(() => { if (lang === null) setLang('bn') }, [lang, setLang])
+  const L = lang || 'bn'
+  const t = makeT(L)
+  const [tab, setTab] = useState('home')
+
+  const tabs = t('distTabs').map((label, i) => ({
+    id: ['home', 'in', 'out', 'stock', 'shipments'][i],
+    icon: ['home', 'download', 'upload', 'box', 'truck'][i],
+    label,
+  }))
+
+  return (
+    <MobileShell role="distributor" tabs={tabs} tab={tab} onTab={setTab} sidePanel={<DemoCodes lang="en" />}>
+      {tab === 'home' && <Home t={t} lang={L} setTab={setTab} />}
+      {tab === 'in' && <ScanIn t={t} lang={L} />}
+      {tab === 'out' && <ScanOut t={t} lang={L} />}
+      {tab === 'stock' && <Stock t={t} lang={L} />}
+      {tab === 'shipments' && <Shipments t={t} lang={L} />}
+    </MobileShell>
+  )
+}
+
+/* ---------------------------------------------------------------- home */
+
+function Home({ t, lang, setTab }) {
+  const dist = seed.distributors.find((d) => d.id === DIST_ID)
+  const today = seed.shipments.filter((s) => s.date === '1 Dec')
+
+  return (
+    <Screen pad={false}>
+      <div className="px-5 pt-5 pb-5">
+        <h1 className={`font-semibold tracking-[-0.022em] ${lang === 'bn' ? 'font-bn text-[25px]' : 'text-[23px]'}`}>
+          {lang === 'bn' ? 'পদ্মা ডিস্ট্রিবিউশন' : dist.name}
+        </h1>
+        <p className="text-[12.5px] text-[var(--text-3)] mt-1">{dist.area}</p>
+
+        <dl className="panel grid grid-cols-3 joined-x mt-4">
+          <Fig v={num(23, lang)} k={t('cartonsIn')} lang={lang} />
+          <Fig v={num(18, lang)} k={t('cartonsOut')} lang={lang} />
+          <Fig v={num(5, lang)} k={t('pending')} tone="var(--warn)" lang={lang} />
+        </dl>
+
+        <div className="grid grid-cols-2 gap-2.5 mt-4">
+          <button onClick={() => setTab('in')} className="btn btn-primary h-[52px] justify-center">
+            <Icon name="download" size={17} /><span className={lang === 'bn' ? 'font-bn' : ''}>{t('scanIn')}</span>
+          </button>
+          <button onClick={() => setTab('out')} className="btn h-[52px] justify-center">
+            <Icon name="upload" size={17} /><span className={lang === 'bn' ? 'font-bn' : ''}>{t('scanOut')}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* The clone alert a distributor cares about: proof it passed cleanly. */}
+      <section className="warp-t" style={{ background: 'var(--surface)' }}>
+        <div className="px-5 py-3.5 rule-b">
+          <h2 className={`t-label !text-[var(--text-2)] ${lang === 'bn' ? 'font-bn !text-[13px] !tracking-normal !normal-case' : ''}`}>
+            {lang === 'bn' ? 'সতর্কতা' : 'Alerts'}
+          </h2>
+        </div>
+        <div className="px-5 py-4">
+          <AlertItem
+            severity="High"
+            icon="alert"
+            title={lang === 'bn' ? 'আপনার চালানের একটি ইউনিট সিলেটে দুবার দাবি হয়েছে' : 'A unit from your shipment was claimed twice in Sylhet'}
+            detail="VFA-HB2611A-000042"
+            time="1 Dec"
+          />
+          <div className="panel mt-3 px-4 py-4">
+            <p className="t-label mb-3">{lang === 'bn' ? 'আপনার হাতে যা ঘটেছে' : 'What happened on your leg'}</p>
+            <Timeline
+              items={[
+                { label: lang === 'bn' ? 'ব্র্যান্ড থেকে গৃহীত, সিল অক্ষত' : 'Received from the brand, seals intact', meta: '26 Nov' },
+                { label: lang === 'bn' ? 'রূপকথা কসমেটিকসে পাঠানো' : 'Sent to Rupkotha Cosmetics', meta: '27 Nov' },
+                { label: lang === 'bn' ? 'সিলেটে দ্বিতীয় দাবি, আপনার রুটের বাইরে' : 'Second claim in Sylhet, outside your route', meta: '1 Dec', tone: 'bad' },
+              ]}
+            />
+            <p className="text-[12.5px] text-[var(--text-2)] mt-3.5 leading-relaxed">
+              {lang === 'bn'
+                ? 'এই রেকর্ড দেখায় পণ্যটি আপনার হাত দিয়ে ঠিকভাবেই গেছে। নকলটি সরবরাহ শৃঙ্খলের বাইরে ঢুকেছে।'
+                : 'This record shows the unit passed through you cleanly. The copy entered the chain somewhere else, which is exactly what a distributor needs to be able to prove.'}
+            </p>
+          </div>
+        </div>
+      </section>
+    </Screen>
+  )
+}
+
+function Fig({ v, k, tone, lang }) {
+  return (
+    <div className="px-3 py-3">
+      <dd className="tnum text-[22px] font-semibold leading-none" style={tone ? { color: tone } : undefined}>{v}</dd>
+      <dt className={`t-label mt-1.5 !text-[9.5px] ${lang === 'bn' ? 'font-bn !text-[11.5px] !tracking-normal !normal-case' : ''}`}>{k}</dt>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------- scan in */
+
+const INBOUND = [
+  { batchId: 'HB-2611A', productId: 'P01', expected: 2000, scanned: 2000, from: 'Seoul Glow Imports BD', note: 'SH-4410' },
+  { batchId: 'AD-2609A', productId: 'P04', expected: 1100, scanned: 1000, from: 'Aurora Derma Bangladesh', note: 'SH-4413' },
+]
+
+function ScanIn({ t, lang }) {
+  const [picked, setPicked] = useState(null)
+
+  return (
+    <Screen title={t('scanIn')} bnTitle={lang === 'en' ? 'কার্টন গ্রহণ' : null}>
+      <div className="panel px-5 py-6 flex flex-col items-center" style={{ background: 'var(--surface-2)' }}>
+        <Icon name="scan" size={30} className="text-[var(--brand)]" />
+        <p className={`mt-3 text-center ${lang === 'bn' ? 'font-bn text-[15px]' : 'text-[13.5px]'} text-[var(--text-2)]`}>
+          {lang === 'bn' ? 'ব্র্যান্ডের কার্টন স্ক্যান করুন' : 'Scan a carton from the brand'}
+        </p>
+        <p className="text-[11.5px] text-[var(--text-3)] mt-1">{lang === 'bn' ? 'এই ডেমোতে সিমুলেটেড' : 'Simulated in this demo'}</p>
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        {INBOUND.map((b) => (
+          <button key={b.batchId} onClick={() => setPicked(b)} className="btn btn-sm"
+            style={picked?.batchId === b.batchId ? { background: 'var(--brand-tint)', borderColor: 'var(--brand)', color: 'var(--brand)' } : undefined}>
+            <span className="t-serial text-[11.5px]">{b.batchId}</span>
+          </button>
+        ))}
+      </div>
+
+      {picked && (
+        <div className="mt-5">
+          {picked.scanned === picked.expected ? (
+            <VerdictCard
+              verdict="registered"
+              compact
+              headline={`${t('matchedNote')}: ${picked.batchId}`}
+              body={lang === 'bn' ? `${num(picked.scanned, lang)} ইউনিট, চালানের সঙ্গে মিলেছে।` : `${picked.scanned.toLocaleString('en-IN')} units, exactly as the dispatch note says.`}
+              facts={[
+                { label: lang === 'bn' ? 'প্রেরক' : 'From', value: picked.from },
+                { label: lang === 'bn' ? 'চালান' : 'Dispatch note', value: picked.note, mono: true },
+                { label: lang === 'bn' ? 'প্রত্যাশিত' : 'Expected', value: num(picked.expected, lang) },
+                { label: lang === 'bn' ? 'স্ক্যান' : 'Scanned', value: num(picked.scanned, lang) },
+              ]}
+              actions={<button className="btn btn-primary w-full">{lang === 'bn' ? 'গ্রহণ নিশ্চিত করুন' : 'Confirm receipt'}</button>}
+            />
+          ) : (
+            <VerdictCard
+              verdict="early"
+              compact
+              headline={`${t('mismatchNote')}: ${picked.batchId}`}
+              body={lang === 'bn'
+                ? `চালানে ${num(picked.expected, lang)} থাকার কথা, পাওয়া গেছে ${num(picked.scanned, lang)}।`
+                : `The note says ${picked.expected.toLocaleString('en-IN')}, the scan found ${picked.scanned.toLocaleString('en-IN')}.`}
+              facts={[
+                { label: lang === 'bn' ? 'প্রেরক' : 'From', value: picked.from },
+                { label: lang === 'bn' ? 'চালান' : 'Dispatch note', value: picked.note, mono: true },
+                { label: lang === 'bn' ? 'ঘাটতি' : 'Short by', value: num(picked.expected - picked.scanned, lang), tone: 'var(--danger)' },
+              ]}
+              steps={{
+                title: lang === 'bn' ? 'এখন কী করবেন' : 'What to do now',
+                items: lang === 'bn'
+                  ? ['কার্টন আবার গুনুন।', 'ব্র্যান্ডকে গরমিল জানান।', 'মিল না হওয়া পর্যন্ত পাঠাবেন না।']
+                  : ['Count the cartons again.', 'Report the gap to the brand before signing.', 'Do not send the batch on until it reconciles.'],
+              }}
+            />
+          )}
+        </div>
+      )}
+    </Screen>
+  )
+}
+
+/* ------------------------------------------------------------ scan out */
+
+function ScanOut({ t, lang }) {
+  const [shop, setShop] = useState('')
+  const [cartons, setCartons] = useState(0)
+  const [sent, setSent] = useState(null)
+
+  const shops = seed.shops.filter((s) => s.district === 'Dhaka')
+
+  if (sent) {
+    return (
+      <Screen title={t('scanOut')}>
+        <VerdictCard
+          verdict="registered"
+          compact
+          headline={`${t('sentTo')} ${sent.shopName}`}
+          facts={[
+            { label: t('deliveryNote'), value: sent.note, mono: true },
+            { label: lang === 'bn' ? 'কার্টন' : 'Cartons', value: num(sent.cartons, lang) },
+            { label: lang === 'bn' ? 'ইউনিট' : 'Units', value: num(sent.cartons * 80, lang) },
+          ]}
+          actions={<button className="btn w-full" onClick={() => { setSent(null); setCartons(0); setShop('') }}>
+            {lang === 'bn' ? 'আরেকটি চালান' : 'Another delivery'}
+          </button>}
+        />
+        <p className="mt-4 text-[12.5px] text-[var(--text-3)] leading-relaxed">
+          {lang === 'bn'
+            ? 'দোকান গ্রহণ নিশ্চিত করলেই কোডগুলো সক্রিয় হবে।'
+            : 'The codes become claimable only once the shop confirms receipt in its own app.'}
+        </p>
+      </Screen>
+    )
+  }
+
+  return (
+    <Screen title={t('scanOut')} bnTitle={lang === 'en' ? 'কার্টন প্রেরণ' : null}>
+      <label htmlFor="shop" className={`t-label block mb-2 ${lang === 'bn' ? 'font-bn !text-[13px] !tracking-normal !normal-case' : ''}`}>{t('pickShop')}</label>
+      <select id="shop" value={shop} onChange={(e) => setShop(e.target.value)} className="field">
+        <option value="">{lang === 'bn' ? 'নির্বাচন করুন' : 'Choose a shop'}</option>
+        {shops.map((s) => <option key={s.id} value={s.id}>{s.name}, {s.area}</option>)}
+      </select>
+
+      <div className="panel mt-5 px-4 py-5 flex flex-col items-center">
+        <p className="t-label mb-3">{lang === 'bn' ? 'কার্টন স্ক্যান' : 'Cartons scanned'}</p>
+        <p className="tnum text-[46px] font-semibold leading-none">{num(cartons, lang)}</p>
+        <div className="flex gap-2 mt-4">
+          <button onClick={() => setCartons((c) => Math.max(0, c - 1))} className="btn btn-sm" aria-label="One fewer carton"><Icon name="minus" size={14} /></button>
+          <button onClick={() => setCartons((c) => c + 1)} className="btn btn-sm" aria-label="One more carton"><Icon name="plus" size={14} /></button>
+        </div>
+      </div>
+
+      <button
+        onClick={() => setSent({ shopName: shops.find((s) => s.id === shop)?.name, cartons, note: `DN-${4420 + cartons}` })}
+        disabled={!shop || cartons === 0}
+        className="btn btn-primary btn-lg w-full mt-5"
+      >
+        <span className={lang === 'bn' ? 'font-bn' : ''}>{t('deliveryNote')}</span>
+      </button>
+    </Screen>
+  )
+}
+
+/* --------------------------------------------------------------- stock */
+
+function Stock({ t, lang }) {
+  const { state } = useDemo()
+  const rows = state.shopStock[DIST_ID] || seed.stock[DIST_ID] || []
+  return (
+    <Screen title={lang === 'bn' ? 'স্টক' : 'Stock'}>
+      <ul className="panel joined">
+        {rows.length === 0 && <li><EmptyWeave label={lang === 'bn' ? 'স্টক নেই।' : 'No stock held.'} /></li>}
+        {rows.map((r) => {
+          const p = productById(r.productId)
+          return (
+            <li key={r.batchId} className="px-4 py-3 flex items-center gap-3">
+              <ProductShot kind={p.image} size={36} />
+              <span className="min-w-0 flex-1">
+                <span className="block text-[13px] font-medium leading-snug">{p.name}</span>
+                <span className="t-serial block text-[11px] text-[var(--text-3)] mt-1">{r.batchId} · {r.expiry}</span>
+              </span>
+              <span className="tnum text-[17px] font-semibold shrink-0">{num(r.qty, lang)}</span>
+            </li>
+          )
+        })}
+      </ul>
+    </Screen>
+  )
+}
+
+/* ----------------------------------------------------------- shipments */
+
+function Shipments({ t, lang }) {
+  const [dir, setDir] = useState('all')
+  const rows = seed.shipments.filter((s) => dir === 'all' || s.dir === dir)
+
+  function nameOf(id) {
+    return seed.brands.find((b) => b.id === id)?.name
+      || seed.shops.find((s) => s.id === id)?.name
+      || seed.distributors.find((d) => d.id === id)?.name
+      || id
+  }
+
+  return (
+    <Screen title={lang === 'bn' ? 'চালান' : 'Shipments'}>
+      <Tabs
+        value={dir}
+        onChange={setDir}
+        items={[
+          { value: 'all', label: lang === 'bn' ? 'সব' : 'All', count: seed.shipments.length },
+          { value: 'in', label: lang === 'bn' ? 'গৃহীত' : 'In' },
+          { value: 'out', label: lang === 'bn' ? 'প্রেরিত' : 'Out' },
+        ]}
+      />
+      <ul className="panel joined mt-4">
+        {rows.map((s) => (
+          <li key={s.id} className="px-4 py-3">
+            <div className="flex items-center gap-2.5">
+              <Icon name={s.dir === 'in' ? 'download' : 'upload'} size={15} className="text-[var(--text-3)] shrink-0" />
+              <span className="t-serial text-[12.5px]">{s.id}</span>
+              <span className="ml-auto shrink-0"><Chip dot={false}>{s.status}</Chip></span>
+            </div>
+            <p className="text-[13px] mt-2 leading-snug">
+              {s.dir === 'in' ? nameOf(s.from) : nameOf(s.to)}
+            </p>
+            <p className="text-[11.5px] text-[var(--text-3)] mt-1 tnum">
+              {s.batchId} · {num(s.cartons, lang)} {lang === 'bn' ? 'কার্টন' : 'cartons'} · {num(s.units, lang)} {lang === 'bn' ? 'ইউনিট' : 'units'} · {s.date}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </Screen>
+  )
+}

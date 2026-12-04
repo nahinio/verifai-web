@@ -1,0 +1,1380 @@
+{
+  "meta": {
+    "version": 1,
+    "generated": "2026-12-01",
+    "note": "Synthetic demo data. Ban list drawn from public BSTI notices."
+  },
+  "brands": [
+    {
+      "id": "B01",
+      "name": "Seoul Glow Imports BD",
+      "type": "Importer (Korea)",
+      "city": "Dhaka",
+      "plan": "Pro",
+      "customer": true
+    },
+    {
+      "id": "B02",
+      "name": "Kumo Japan Beauty Ltd",
+      "type": "Importer (Japan)",
+      "city": "Dhaka",
+      "plan": "Labels only",
+      "customer": true
+    },
+    {
+      "id": "B03",
+      "name": "Aurora Derma Bangladesh",
+      "type": "Importer (EU)",
+      "city": "Chattogram",
+      "plan": "Pro",
+      "customer": true
+    },
+    {
+      "id": "B04",
+      "name": "Nirmol Naturals",
+      "type": "Local D2C",
+      "city": "Dhaka",
+      "plan": "Labels only",
+      "customer": true
+    },
+    {
+      "id": "B05",
+      "name": "Shuvra Cosmetics",
+      "type": "Local, mid-size",
+      "city": "Gazipur",
+      "plan": "Not a customer",
+      "customer": false
+    },
+    {
+      "id": "B06",
+      "name": "Bonolota Herbal",
+      "type": "Local",
+      "city": "Bogura",
+      "plan": "Not a customer",
+      "customer": false
+    }
+  ],
+  "products": [
+    {
+      "id": "P01",
+      "name": "Hanbit Rice Water Toner 150ml",
+      "brandId": "B01",
+      "price": 1450,
+      "reg": "DGDA/COS/2025/01234",
+      "status": "Registered",
+      "coded": true,
+      "image": "toner"
+    },
+    {
+      "id": "P02",
+      "name": "Hanbit Snail Repair Cream 50g",
+      "brandId": "B01",
+      "price": 1850,
+      "reg": "DGDA/COS/2025/01235",
+      "status": "Registered",
+      "coded": true,
+      "image": "cream-jar"
+    },
+    {
+      "id": "P03",
+      "name": "Kumo Sakura UV Milk SPF50 60ml",
+      "brandId": "B02",
+      "price": 1990,
+      "reg": "DGDA/COS/2025/02210",
+      "status": "Registered",
+      "coded": true,
+      "image": "sunscreen"
+    },
+    {
+      "id": "P04",
+      "name": "Aurora Ceramide Moisturiser 50ml",
+      "brandId": "B03",
+      "price": 2400,
+      "reg": "DGDA/COS/2026/00317",
+      "status": "Registered",
+      "coded": true,
+      "image": "moisturiser"
+    },
+    {
+      "id": "P05",
+      "name": "Nirmol Turmeric Face Wash 100ml",
+      "brandId": "B04",
+      "price": 420,
+      "reg": "DGDA/COS/2026/00988",
+      "status": "Registered",
+      "coded": true,
+      "image": "facewash"
+    },
+    {
+      "id": "P06",
+      "name": "Nirmol Aloe Night Gel 50g",
+      "brandId": "B04",
+      "price": 550,
+      "reg": "DGDA/COS/2026/00989",
+      "status": "Recalled",
+      "recalledBatch": "NA-2609B",
+      "coded": true,
+      "image": "gel"
+    },
+    {
+      "id": "P07",
+      "name": "Shuvra Glow Cream 30g",
+      "brandId": "B05",
+      "price": 260,
+      "reg": "DGDA/COS/2024/04412",
+      "status": "Registered",
+      "coded": false,
+      "image": "cream-tube"
+    },
+    {
+      "id": "P08",
+      "name": "Bonolota Neem Soap 100g",
+      "brandId": "B06",
+      "price": 120,
+      "reg": "DGDA/COS/2024/05120",
+      "status": "Registered",
+      "coded": false,
+      "image": "soap"
+    }
+  ],
+  "banned": [
+    {
+      "name": "Chandni Whitening Cream",
+      "mercury": 120.39,
+      "authority": "BSTI",
+      "date": "Jul 2022",
+      "reflagged": "Aug 2026",
+      "image": "banned-1"
+    },
+    {
+      "name": "New Face Beauty Cream",
+      "mercury": 44.72,
+      "authority": "BSTI",
+      "date": "Jul 2022",
+      "reflagged": "Aug 2026",
+      "image": "banned-2"
+    },
+    {
+      "name": "Noor Whitening Cream",
+      "mercury": 82.76,
+      "authority": "BSTI",
+      "date": "Jul 2022",
+      "reflagged": "Aug 2026",
+      "image": "banned-3"
+    },
+    {
+      "name": "Dew Beauty Cream",
+      "mercury": 123.37,
+      "authority": "BSTI",
+      "date": "Aug 2026",
+      "image": "banned-4"
+    },
+    {
+      "name": "Gauri Beauty Cream",
+      "mercury": 56.93,
+      "authority": "BSTI",
+      "date": "Aug 2026",
+      "image": "banned-5"
+    },
+    {
+      "name": "Navia Beauty Cream",
+      "mercury": 59.82,
+      "authority": "BSTI",
+      "date": "Aug 2026",
+      "image": "banned-6"
+    },
+    {
+      "name": "Golden Pearl Beauty Cream",
+      "mercury": null,
+      "authority": "BSTI",
+      "date": "Jul 2022",
+      "image": "banned-7"
+    },
+    {
+      "name": "Faiza Cream",
+      "mercury": null,
+      "authority": "BSTI",
+      "date": "Jul 2022",
+      "image": "banned-8"
+    }
+  ],
+  "watchlist": [
+    {
+      "name": "Glowmax Pearl Night Cream",
+      "status": "Under review",
+      "district": "Narayanganj",
+      "image": "glowmax"
+    }
+  ],
+  "batches": [
+    {
+      "id": "HB-2611A",
+      "productId": "P01",
+      "units": 20000,
+      "declared": 20000,
+      "mfg": "Nov 2026",
+      "expiry": "Nov 2028",
+      "status": "Dispatched"
+    },
+    {
+      "id": "HB-2611B",
+      "productId": "P02",
+      "units": 15000,
+      "declared": 15000,
+      "mfg": "Nov 2026",
+      "expiry": "Nov 2028",
+      "status": "Dispatched"
+    },
+    {
+      "id": "KS-2610A",
+      "productId": "P03",
+      "units": 10000,
+      "declared": 10000,
+      "mfg": "Oct 2026",
+      "expiry": "Oct 2028",
+      "status": "Dispatched"
+    },
+    {
+      "id": "AD-2609A",
+      "productId": "P04",
+      "units": 8000,
+      "declared": 8000,
+      "mfg": "Sep 2026",
+      "expiry": "Sep 2028",
+      "status": "Dispatched"
+    },
+    {
+      "id": "NA-2609B",
+      "productId": "P06",
+      "units": 12000,
+      "declared": 12000,
+      "mfg": "Sep 2026",
+      "expiry": "Mar 2028",
+      "status": "Recalled"
+    },
+    {
+      "id": "NF-2612A",
+      "productId": "P05",
+      "units": 25000,
+      "declared": 25000,
+      "mfg": "Dec 2026",
+      "expiry": "Dec 2028",
+      "status": "Printed, not dispatched"
+    }
+  ],
+  "codes": [
+    {
+      "serial": "VFA-HB2611A-000101",
+      "secret": "3KD-82M-QX7",
+      "batchId": "HB-2611A",
+      "productId": "P01",
+      "state": "active",
+      "claims": []
+    },
+    {
+      "serial": "VFA-HB2611A-000042",
+      "secret": "7Q4-K9X-2MP",
+      "batchId": "HB-2611A",
+      "productId": "P01",
+      "state": "claimed",
+      "claims": [
+        {
+          "at": "2026-11-28T16:20:00",
+          "district": "Dhaka",
+          "area": "Dhanmondi",
+          "shopId": "S01"
+        }
+      ]
+    },
+    {
+      "serial": "VFA-NA2609B-000310",
+      "secret": "9PL-44T-HC2",
+      "batchId": "NA-2609B",
+      "productId": "P06",
+      "state": "active",
+      "claims": []
+    },
+    {
+      "serial": "VFA-NF2612A-000005",
+      "secret": "2WX-7NB-M4R",
+      "batchId": "NF-2612A",
+      "productId": "P05",
+      "state": "inactive",
+      "claims": []
+    },
+    {
+      "serial": "VFA-HB2611A-000999",
+      "secret": "4RT-19J-ZQ8",
+      "batchId": "HB-2611A",
+      "productId": "P01",
+      "state": "active",
+      "claims": []
+    },
+    {
+      "serial": "VFA-KS2610A-000217",
+      "secret": "8MC-37P-LD4",
+      "batchId": "KS-2610A",
+      "productId": "P03",
+      "state": "active",
+      "claims": []
+    },
+    {
+      "serial": "VFA-AD2609A-000064",
+      "secret": "5BV-61K-WN9",
+      "batchId": "AD-2609A",
+      "productId": "P04",
+      "state": "active",
+      "claims": []
+    }
+  ],
+  "demoCodes": [
+    {
+      "serial": "VFA-HB2611A-000101",
+      "secret": "3KD-82M-QX7",
+      "state": "Active",
+      "result": "Verified, first claim",
+      "tone": "ok"
+    },
+    {
+      "serial": "VFA-HB2611A-000042",
+      "secret": "7Q4-K9X-2MP",
+      "state": "Claimed 28 Nov, Dhanmondi, Dhaka",
+      "result": "Already claimed",
+      "tone": "bad"
+    },
+    {
+      "serial": "VFA-NA2609B-000310",
+      "secret": "9PL-44T-HC2",
+      "state": "Active, recalled batch",
+      "result": "Recalled",
+      "tone": "bad"
+    },
+    {
+      "serial": "VFA-NF2612A-000005",
+      "secret": "2WX-7NB-M4R",
+      "state": "Inactive, never received by a shop",
+      "result": "Claimed before activation",
+      "tone": "warn"
+    },
+    {
+      "serial": "VFA-HB2611A-000999",
+      "secret": "000-000-000",
+      "state": "Wrong secret",
+      "result": "Cannot verify",
+      "tone": "warn"
+    }
+  ],
+  "distributors": [
+    {
+      "id": "D01",
+      "name": "Padma Distribution",
+      "area": "Dhaka"
+    },
+    {
+      "id": "D02",
+      "name": "Karnaphuli Traders",
+      "area": "Chattogram"
+    },
+    {
+      "id": "D03",
+      "name": "Surma Supply",
+      "area": "Sylhet"
+    }
+  ],
+  "shops": [
+    {
+      "id": "S01",
+      "name": "Rupkotha Cosmetics",
+      "area": "Dhanmondi",
+      "district": "Dhaka",
+      "badge": "Verified",
+      "checks": 418
+    },
+    {
+      "id": "S02",
+      "name": "Glow Corner",
+      "area": "Bashundhara City",
+      "district": "Dhaka",
+      "badge": "Verified",
+      "checks": 652
+    },
+    {
+      "id": "S03",
+      "name": "Shajghor",
+      "area": "Mirpur 10",
+      "district": "Dhaka",
+      "badge": "Verified",
+      "checks": 290
+    },
+    {
+      "id": "S04",
+      "name": "Ayna Beauty",
+      "area": "Uttara",
+      "district": "Dhaka",
+      "badge": "Pending",
+      "checks": 54
+    },
+    {
+      "id": "S05",
+      "name": "Meghna Store",
+      "area": "GEC",
+      "district": "Chattogram",
+      "badge": "Verified",
+      "checks": 331
+    },
+    {
+      "id": "S06",
+      "name": "Zindabazar Beauty House",
+      "area": "Zindabazar",
+      "district": "Sylhet",
+      "badge": "Flagged",
+      "checks": 207
+    },
+    {
+      "id": "S07",
+      "name": "Nokshi Cosmetics",
+      "area": "Gulshan 1",
+      "district": "Dhaka",
+      "badge": "Verified",
+      "checks": 388
+    },
+    {
+      "id": "S08",
+      "name": "Rong Beauty Bar",
+      "area": "Banani",
+      "district": "Dhaka",
+      "badge": "Verified",
+      "checks": 276
+    },
+    {
+      "id": "S09",
+      "name": "Chayanot Store",
+      "area": "Tongi",
+      "district": "Gazipur",
+      "badge": "Verified",
+      "checks": 164
+    },
+    {
+      "id": "S10",
+      "name": "Priyo Cosmetics",
+      "area": "Chashara",
+      "district": "Narayanganj",
+      "badge": "Verified",
+      "checks": 231
+    },
+    {
+      "id": "S11",
+      "name": "Alokito Beauty",
+      "area": "Agrabad",
+      "district": "Chattogram",
+      "badge": "Verified",
+      "checks": 198
+    },
+    {
+      "id": "S12",
+      "name": "Shimul Store",
+      "area": "Kotwali",
+      "district": "Cumilla",
+      "badge": "Pending",
+      "checks": 72
+    },
+    {
+      "id": "S13",
+      "name": "Barnali Cosmetics",
+      "area": "Ambarkhana",
+      "district": "Sylhet",
+      "badge": "Verified",
+      "checks": 143
+    },
+    {
+      "id": "S14",
+      "name": "Shapla Beauty",
+      "area": "Shaheb Bazar",
+      "district": "Rajshahi",
+      "badge": "Verified",
+      "checks": 156
+    },
+    {
+      "id": "S15",
+      "name": "Doel Cosmetics",
+      "area": "Sonadanga",
+      "district": "Khulna",
+      "badge": "Verified",
+      "checks": 121
+    },
+    {
+      "id": "S16",
+      "name": "Kirtonkhola Store",
+      "area": "Sadar Road",
+      "district": "Barishal",
+      "badge": "Verified",
+      "checks": 98
+    },
+    {
+      "id": "S17",
+      "name": "Tista Beauty House",
+      "area": "Jahaj Company",
+      "district": "Rangpur",
+      "badge": "Verified",
+      "checks": 87
+    },
+    {
+      "id": "S18",
+      "name": "Brahmaputra Cosmetics",
+      "area": "Ganginar Par",
+      "district": "Mymensingh",
+      "badge": "Verified",
+      "checks": 110
+    },
+    {
+      "id": "S19",
+      "name": "Karotoa Store",
+      "area": "Satmatha",
+      "district": "Bogura",
+      "badge": "Pending",
+      "checks": 44
+    },
+    {
+      "id": "S20",
+      "name": "Shondha Beauty",
+      "area": "Mirpur 1",
+      "district": "Dhaka",
+      "badge": "Verified",
+      "checks": 189
+    },
+    {
+      "id": "S21",
+      "name": "Maya Cosmetics",
+      "area": "Jatrabari",
+      "district": "Dhaka",
+      "badge": "Verified",
+      "checks": 134
+    },
+    {
+      "id": "S22",
+      "name": "Shornali Store",
+      "area": "Pahartali",
+      "district": "Chattogram",
+      "badge": "Verified",
+      "checks": 102
+    },
+    {
+      "id": "S23",
+      "name": "Nodi Beauty",
+      "area": "Fatullah",
+      "district": "Narayanganj",
+      "badge": "Verified",
+      "checks": 96
+    },
+    {
+      "id": "S24",
+      "name": "Bokul Cosmetics",
+      "area": "Board Bazar",
+      "district": "Gazipur",
+      "badge": "Verified",
+      "checks": 88
+    },
+    {
+      "id": "S25",
+      "name": "Jolshiri Store",
+      "area": "Beanibazar",
+      "district": "Sylhet",
+      "badge": "Flagged",
+      "checks": 61
+    }
+  ],
+  "districts": [
+    {
+      "name": "Dhaka",
+      "bn": "ঢাকা",
+      "checks": 12480,
+      "banned": 418,
+      "clones": 31,
+      "harm": 96,
+      "x": 52,
+      "y": 46
+    },
+    {
+      "name": "Gazipur",
+      "bn": "গাজীপুর",
+      "checks": 3120,
+      "banned": 96,
+      "clones": 4,
+      "harm": 18,
+      "x": 54,
+      "y": 38
+    },
+    {
+      "name": "Narayanganj",
+      "bn": "নারায়ণগঞ্জ",
+      "checks": 2890,
+      "banned": 141,
+      "clones": 6,
+      "harm": 62,
+      "x": 55,
+      "y": 52
+    },
+    {
+      "name": "Chattogram",
+      "bn": "চট্টগ্রাম",
+      "checks": 7640,
+      "banned": 302,
+      "clones": 12,
+      "harm": 51,
+      "x": 74,
+      "y": 72
+    },
+    {
+      "name": "Cumilla",
+      "bn": "কুমিল্লা",
+      "checks": 2210,
+      "banned": 88,
+      "clones": 3,
+      "harm": 22,
+      "x": 64,
+      "y": 58
+    },
+    {
+      "name": "Sylhet",
+      "bn": "সিলেট",
+      "checks": 4180,
+      "banned": 112,
+      "clones": 27,
+      "harm": 34,
+      "x": 80,
+      "y": 30
+    },
+    {
+      "name": "Rajshahi",
+      "bn": "রাজশাহী",
+      "checks": 2640,
+      "banned": 74,
+      "clones": 2,
+      "harm": 19,
+      "x": 24,
+      "y": 40
+    },
+    {
+      "name": "Khulna",
+      "bn": "খুলনা",
+      "checks": 2380,
+      "banned": 66,
+      "clones": 3,
+      "harm": 24,
+      "x": 30,
+      "y": 70
+    },
+    {
+      "name": "Barishal",
+      "bn": "বরিশাল",
+      "checks": 1740,
+      "banned": 48,
+      "clones": 1,
+      "harm": 15,
+      "x": 48,
+      "y": 74
+    },
+    {
+      "name": "Rangpur",
+      "bn": "রংপুর",
+      "checks": 1920,
+      "banned": 52,
+      "clones": 2,
+      "harm": 17,
+      "x": 30,
+      "y": 16
+    },
+    {
+      "name": "Mymensingh",
+      "bn": "ময়মনসিংহ",
+      "checks": 2060,
+      "banned": 61,
+      "clones": 3,
+      "harm": 20,
+      "x": 56,
+      "y": 26
+    },
+    {
+      "name": "Bogura",
+      "bn": "বগুড়া",
+      "checks": 1690,
+      "banned": 44,
+      "clones": 2,
+      "harm": 14,
+      "x": 32,
+      "y": 28
+    }
+  ],
+  "activity": {
+    "totalChecks": 48213,
+    "claims": 31450,
+    "photoChecks": 12906,
+    "smsChecks": 3857,
+    "bannedDetected": 1284,
+    "cloneAlerts": 96,
+    "harmReports": 412,
+    "districtsActive": 38,
+    "districtsTotal": 64
+  },
+  "trend": [
+    {
+      "d": "4 Nov",
+      "checks": 1180,
+      "banned": 28,
+      "harm": 9
+    },
+    {
+      "d": "8 Nov",
+      "checks": 1340,
+      "banned": 31,
+      "harm": 11
+    },
+    {
+      "d": "12 Nov",
+      "checks": 1510,
+      "banned": 36,
+      "harm": 10
+    },
+    {
+      "d": "16 Nov",
+      "checks": 1460,
+      "banned": 34,
+      "harm": 14
+    },
+    {
+      "d": "20 Nov",
+      "checks": 1720,
+      "banned": 42,
+      "harm": 19
+    },
+    {
+      "d": "24 Nov",
+      "checks": 1880,
+      "banned": 47,
+      "harm": 26
+    },
+    {
+      "d": "28 Nov",
+      "checks": 2040,
+      "banned": 51,
+      "harm": 31
+    },
+    {
+      "d": "1 Dec",
+      "checks": 2260,
+      "banned": 58,
+      "harm": 37
+    }
+  ],
+  "cloneAlerts": [
+    {
+      "id": "CA-0096",
+      "serial": "VFA-HB2611A-000042",
+      "batchId": "HB-2611A",
+      "brandId": "B01",
+      "severity": "High",
+      "first": {
+        "area": "Dhanmondi",
+        "district": "Dhaka",
+        "date": "28 Nov"
+      },
+      "second": {
+        "area": "Zindabazar",
+        "district": "Sylhet",
+        "date": "1 Dec"
+      },
+      "shops": [
+        "S01",
+        "S06"
+      ],
+      "notified": true
+    },
+    {
+      "id": "CA-0095",
+      "serial": "Cluster of 11 serials",
+      "batchId": "HB-2611B",
+      "brandId": "B01",
+      "severity": "High",
+      "first": {
+        "area": "Multiple",
+        "district": "Dhaka",
+        "date": "24 Nov"
+      },
+      "second": {
+        "area": "Zindabazar",
+        "district": "Sylhet",
+        "date": "30 Nov"
+      },
+      "shops": [
+        "S06",
+        "S25"
+      ],
+      "notified": true,
+      "note": "11 clone claims for batch HB-2611B in Sylhet within 7 days"
+    },
+    {
+      "id": "CA-0094",
+      "serial": "VFA-KS2610A-000217",
+      "batchId": "KS-2610A",
+      "brandId": "B02",
+      "severity": "Medium",
+      "first": {
+        "area": "GEC",
+        "district": "Chattogram",
+        "date": "19 Nov"
+      },
+      "second": {
+        "area": "Pahartali",
+        "district": "Chattogram",
+        "date": "22 Nov"
+      },
+      "shops": [
+        "S05",
+        "S22"
+      ],
+      "notified": true
+    }
+  ],
+  "harmSpike": {
+    "product": "Glowmax Pearl Night Cream",
+    "district": "Narayanganj",
+    "reports": 37,
+    "baseline": 3,
+    "days": 14,
+    "symptoms": [
+      {
+        "name": "Burning",
+        "n": 29
+      },
+      {
+        "name": "Rash",
+        "n": 24
+      },
+      {
+        "name": "Dark patches",
+        "n": 18
+      },
+      {
+        "name": "Peeling",
+        "n": 11
+      }
+    ]
+  },
+  "harmReports": [
+    {
+      "id": "R-2026-0412",
+      "product": "Glowmax Pearl Night Cream",
+      "symptoms": [
+        "burning",
+        "rash"
+      ],
+      "durationWeeks": 3,
+      "boughtAt": "Chashara market",
+      "district": "Narayanganj",
+      "channel": "voice",
+      "status": "awaiting review"
+    },
+    {
+      "id": "R-2026-0409",
+      "product": "Glowmax Pearl Night Cream",
+      "symptoms": [
+        "dark patches"
+      ],
+      "durationWeeks": 6,
+      "boughtAt": "Fatullah bazar",
+      "district": "Narayanganj",
+      "channel": "voice",
+      "status": "awaiting review"
+    },
+    {
+      "id": "R-2026-0405",
+      "product": "Glowmax Pearl Night Cream",
+      "symptoms": [
+        "burning",
+        "peeling"
+      ],
+      "durationWeeks": 2,
+      "boughtAt": "Chashara market",
+      "district": "Narayanganj",
+      "channel": "text",
+      "status": "reviewed"
+    },
+    {
+      "id": "R-2026-0398",
+      "product": "Hanbit Snail Repair Cream 50g",
+      "symptoms": [
+        "rash"
+      ],
+      "durationWeeks": 1,
+      "boughtAt": "Mirpur 10",
+      "district": "Dhaka",
+      "channel": "text",
+      "status": "reviewed"
+    }
+  ],
+  "brandStats": {
+    "B01": {
+      "labelsIssued": 120000,
+      "activated": 86400,
+      "claimed": 3912,
+      "claimRate": 4.5,
+      "cloneAlerts": 7,
+      "complaints": 3
+    }
+  },
+  "supplyChain": {
+    "HB-2611A": {
+      "units": 20000,
+      "legs": [
+        {
+          "to": "D01",
+          "units": 12000
+        },
+        {
+          "to": "D03",
+          "units": 8000
+        }
+      ],
+      "shops": 14,
+      "activation": 72
+    }
+  },
+  "labelOrders": [
+    {
+      "id": "LO-1042",
+      "brandId": "B01",
+      "batchId": "HB-2611A",
+      "qty": 20000,
+      "unit": 1.8,
+      "total": 36000,
+      "printer": "Dhaka Secure Print",
+      "status": "Delivered",
+      "downloaded": false
+    },
+    {
+      "id": "LO-1041",
+      "brandId": "B01",
+      "batchId": "HB-2611B",
+      "qty": 15000,
+      "unit": 1.8,
+      "total": 27000,
+      "printer": "Dhaka Secure Print",
+      "status": "Printing",
+      "downloaded": true
+    },
+    {
+      "id": "LO-1039",
+      "brandId": "B03",
+      "batchId": "AD-2609A",
+      "qty": 8000,
+      "unit": 1.8,
+      "total": 14400,
+      "printer": "Chattogram Labelworks",
+      "status": "Requested",
+      "downloaded": false
+    }
+  ],
+  "invoices": [
+    {
+      "id": "INV-2026-114",
+      "brandId": "B01",
+      "desc": "Label order LO-1042",
+      "amount": 36000,
+      "due": "10 Dec 2026",
+      "status": "Due"
+    },
+    {
+      "id": "INV-2026-108",
+      "brandId": "B01",
+      "desc": "Pro dashboard, November",
+      "amount": 5000,
+      "due": "1 Dec 2026",
+      "status": "Paid"
+    },
+    {
+      "id": "INV-2026-101",
+      "brandId": "B01",
+      "desc": "Label order LO-1041",
+      "amount": 27000,
+      "due": "22 Nov 2026",
+      "status": "Paid"
+    }
+  ],
+  "licensees": [
+    {
+      "id": "B01",
+      "name": "Seoul Glow Imports BD",
+      "kind": "Importer",
+      "issued": 120000,
+      "declared": 120000,
+      "flag": null
+    },
+    {
+      "id": "B02",
+      "name": "Kumo Japan Beauty Ltd",
+      "kind": "Importer",
+      "issued": 10000,
+      "declared": 10000,
+      "flag": null
+    },
+    {
+      "id": "B03",
+      "name": "Aurora Derma Bangladesh",
+      "kind": "Importer",
+      "issued": 9800,
+      "declared": 8000,
+      "flag": "Issued above declared volume"
+    },
+    {
+      "id": "B04",
+      "name": "Nirmol Naturals",
+      "kind": "Local manufacturer",
+      "issued": 37000,
+      "declared": 37000,
+      "flag": null
+    },
+    {
+      "id": "D01",
+      "name": "Padma Distribution",
+      "kind": "Distributor",
+      "issued": 0,
+      "declared": 0,
+      "flag": null
+    },
+    {
+      "id": "D03",
+      "name": "Surma Supply",
+      "kind": "Distributor",
+      "issued": 0,
+      "declared": 0,
+      "flag": null
+    }
+  ],
+  "aiQuality": [
+    {
+      "metric": "Product identification, top 1",
+      "value": 84,
+      "note": "test set, synthetic"
+    },
+    {
+      "metric": "Product identification, top 5",
+      "value": 96,
+      "note": "test set, synthetic"
+    },
+    {
+      "metric": "False banned verdicts",
+      "value": 0,
+      "note": "test set, synthetic"
+    },
+    {
+      "metric": "OCR, registration number",
+      "value": 88,
+      "note": "test set, synthetic"
+    },
+    {
+      "metric": "Voice extraction",
+      "value": 86,
+      "note": "test set, synthetic"
+    }
+  ],
+  "stock": {
+    "S01": [
+      {
+        "productId": "P01",
+        "batchId": "HB-2611A",
+        "qty": 36,
+        "expiry": "Nov 2028"
+      },
+      {
+        "productId": "P02",
+        "batchId": "HB-2611B",
+        "qty": 24,
+        "expiry": "Nov 2028"
+      },
+      {
+        "productId": "P03",
+        "batchId": "KS-2610A",
+        "qty": 18,
+        "expiry": "Oct 2028"
+      },
+      {
+        "productId": "P06",
+        "batchId": "NA-2609B",
+        "qty": 18,
+        "expiry": "Mar 2028"
+      },
+      {
+        "productId": "P05",
+        "batchId": "NF-2612A",
+        "qty": 12,
+        "expiry": "Feb 2027"
+      }
+    ],
+    "D01": [
+      {
+        "productId": "P01",
+        "batchId": "HB-2611A",
+        "qty": 4200,
+        "expiry": "Nov 2028"
+      },
+      {
+        "productId": "P02",
+        "batchId": "HB-2611B",
+        "qty": 2600,
+        "expiry": "Nov 2028"
+      },
+      {
+        "productId": "P04",
+        "batchId": "AD-2609A",
+        "qty": 1100,
+        "expiry": "Sep 2028"
+      }
+    ]
+  },
+  "shipments": [
+    {
+      "id": "SH-4410",
+      "dir": "in",
+      "from": "B01",
+      "to": "D01",
+      "batchId": "HB-2611A",
+      "cartons": 20,
+      "units": 2000,
+      "date": "26 Nov",
+      "status": "Matched"
+    },
+    {
+      "id": "SH-4411",
+      "dir": "out",
+      "from": "D01",
+      "to": "S01",
+      "batchId": "HB-2611A",
+      "cartons": 3,
+      "units": 240,
+      "date": "27 Nov",
+      "status": "Delivered"
+    },
+    {
+      "id": "SH-4412",
+      "dir": "out",
+      "from": "D01",
+      "to": "S03",
+      "batchId": "HB-2611B",
+      "cartons": 2,
+      "units": 160,
+      "date": "28 Nov",
+      "status": "Delivered"
+    },
+    {
+      "id": "SH-4413",
+      "dir": "in",
+      "from": "B03",
+      "to": "D01",
+      "batchId": "AD-2609A",
+      "cartons": 11,
+      "units": 1100,
+      "date": "30 Nov",
+      "status": "Short by 1 carton"
+    },
+    {
+      "id": "SH-4414",
+      "dir": "out",
+      "from": "D01",
+      "to": "S20",
+      "batchId": "HB-2611A",
+      "cartons": 2,
+      "units": 160,
+      "date": "1 Dec",
+      "status": "In transit"
+    }
+  ],
+  "orgs": [
+    {
+      "id": "B01",
+      "name": "Seoul Glow Imports BD",
+      "kind": "Brand",
+      "plan": "Pro",
+      "status": "Active",
+      "joined": "Mar 2026"
+    },
+    {
+      "id": "B02",
+      "name": "Kumo Japan Beauty Ltd",
+      "kind": "Brand",
+      "plan": "Labels only",
+      "status": "Active",
+      "joined": "May 2026"
+    },
+    {
+      "id": "B03",
+      "name": "Aurora Derma Bangladesh",
+      "kind": "Brand",
+      "plan": "Pro",
+      "status": "Under review",
+      "joined": "Jun 2026"
+    },
+    {
+      "id": "B04",
+      "name": "Nirmol Naturals",
+      "kind": "Brand",
+      "plan": "Labels only",
+      "status": "Active",
+      "joined": "Aug 2026"
+    },
+    {
+      "id": "D01",
+      "name": "Padma Distribution",
+      "kind": "Distributor",
+      "plan": "Free",
+      "status": "Active",
+      "joined": "Mar 2026"
+    },
+    {
+      "id": "D02",
+      "name": "Karnaphuli Traders",
+      "kind": "Distributor",
+      "plan": "Free",
+      "status": "Active",
+      "joined": "Apr 2026"
+    },
+    {
+      "id": "D03",
+      "name": "Surma Supply",
+      "kind": "Distributor",
+      "plan": "Free",
+      "status": "Suspended",
+      "joined": "Apr 2026"
+    }
+  ],
+  "users": [
+    {
+      "name": "Mahfuz Alam",
+      "role": "Brand admin",
+      "org": "Seoul Glow Imports BD",
+      "last": "2 hours ago"
+    },
+    {
+      "name": "Rima Chowdhury",
+      "role": "Brand operator",
+      "org": "Seoul Glow Imports BD",
+      "last": "1 day ago"
+    },
+    {
+      "name": "Inspector, DGDA Dhaka",
+      "role": "Regulator",
+      "org": "DGDA",
+      "last": "12 minutes ago"
+    },
+    {
+      "name": "Shahanaz Begum",
+      "role": "Shop owner",
+      "org": "Rupkotha Cosmetics",
+      "last": "35 minutes ago"
+    },
+    {
+      "name": "Kamrul Hasan",
+      "role": "Distributor",
+      "org": "Padma Distribution",
+      "last": "4 hours ago"
+    },
+    {
+      "name": "VerifAi Ops",
+      "role": "Platform admin",
+      "org": "VerifAi",
+      "last": "now"
+    }
+  ],
+  "auditSeed": [
+    {
+      "event": "Ban published",
+      "detail": "Dew Beauty Cream, BSTI Aug 2026"
+    },
+    {
+      "event": "Clone alert raised",
+      "detail": "CA-0096, serial 000042"
+    },
+    {
+      "event": "Batch created",
+      "detail": "NF-2612A, 25,000 units"
+    },
+    {
+      "event": "Recall published",
+      "detail": "NA-2609B, Nirmol Aloe Night Gel"
+    },
+    {
+      "event": "Licensee flagged",
+      "detail": "B03 issued 9,800 against 8,000 declared"
+    },
+    {
+      "event": "Label order delivered",
+      "detail": "LO-1042, 20,000 labels"
+    },
+    {
+      "event": "Shop badge granted",
+      "detail": "S20 Shondha Beauty, Verified"
+    },
+    {
+      "event": "Harm report filed",
+      "detail": "R-2026-0412, Narayanganj"
+    },
+    {
+      "event": "Stock received",
+      "detail": "S01 confirmed 240 units active"
+    },
+    {
+      "event": "Shop badge flagged",
+      "detail": "S06 Zindabazar Beauty House"
+    }
+  ],
+  "trendNote": "Daily rate, sampled every four days. The figure rows carry 30 day totals.",
+  "brandTrend": [
+    {
+      "d": "4 Nov",
+      "claims": 96,
+      "activated": 2140,
+      "clones": 1
+    },
+    {
+      "d": "8 Nov",
+      "claims": 118,
+      "activated": 2610,
+      "clones": 1
+    },
+    {
+      "d": "12 Nov",
+      "claims": 131,
+      "activated": 2880,
+      "clones": 2
+    },
+    {
+      "d": "16 Nov",
+      "claims": 127,
+      "activated": 2740,
+      "clones": 3
+    },
+    {
+      "d": "20 Nov",
+      "claims": 149,
+      "activated": 3160,
+      "clones": 4
+    },
+    {
+      "d": "24 Nov",
+      "claims": 166,
+      "activated": 3420,
+      "clones": 5
+    },
+    {
+      "d": "28 Nov",
+      "claims": 188,
+      "activated": 3610,
+      "clones": 6
+    },
+    {
+      "d": "1 Dec",
+      "claims": 214,
+      "activated": 3840,
+      "clones": 7
+    }
+  ]
+}
