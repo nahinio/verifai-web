@@ -44,8 +44,8 @@ export default function Buyer() {
       sidePanel={<DemoCodes lang="en" />}
     >
       {tab === 'home' && <Home t={t} lang={L} onScan={() => goScan()} onPhoto={() => setTab('photo')} onSms={() => setTab('scan') || setFlow({ screen: 'sms' })} setTab={setTab} setFlow={setFlow} />}
-      {tab === 'scan' && <ScanFlow t={t} lang={L} flow={flow} setFlow={setFlow} />}
-      {tab === 'photo' && <PhotoFlow t={t} lang={L} />}
+      {tab === 'scan' && <ScanFlow t={t} lang={L} flow={flow} setFlow={setFlow} onReport={() => { setFlow(null); setTab('report') }} />}
+      {tab === 'photo' && <PhotoFlow t={t} lang={L} onReport={() => setTab('report')} />}
       {tab === 'report' && <ReportFlow t={t} lang={L} />}
       {tab === 'history' && <History t={t} lang={L} />}
     </MobileShell>
@@ -112,14 +112,20 @@ function Home({ t, lang, onScan, onPhoto, setTab, setFlow }) {
         </div>
         <ul className="flex gap-2.5 overflow-x-auto -mx-5 px-5 pb-1" style={{ scrollSnapType: 'x mandatory' }}>
           {bans.map((b, i) => (
-            <li key={b.name} className="shrink-0 w-[132px]" style={{ scrollSnapAlign: 'start' }}>
-              <div className="card p-3 h-full flex flex-col items-center text-center">
-                <ProductShot kind={i % 2 ? 'cream-jar' : 'cream-tube'} banned size={58} label={b.name} />
+            <li key={b.name} className="shrink-0 w-[138px]" style={{ scrollSnapAlign: 'start' }}>
+              <button
+                onClick={onPhoto}
+                className="card p-3 h-full w-full flex flex-col items-center text-center transition-all hover:-translate-y-0.5 hover:border-[#f2c1bc]"
+              >
+                <span className="self-end inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold mb-1" style={{ background: 'var(--danger-tint)', color: 'var(--danger-strong)' }}>
+                  {lang === 'bn' ? 'নিষিদ্ধ' : 'Banned'}
+                </span>
+                <ProductShot kind={i % 2 ? 'cream-jar' : 'cream-tube'} banned size={56} label={b.name} />
                 <p className="text-[12.5px] font-medium mt-2 leading-snug">{b.name}</p>
                 {b.mercury != null && (
-                  <p className="t-serial text-[12px] mt-1.5" style={{ color: 'var(--danger)' }}>{b.mercury} ppm</p>
+                  <p className="t-serial text-[11px] font-semibold mt-1.5" style={{ color: 'var(--danger-strong)' }}>{b.mercury} ppm</p>
                 )}
-              </div>
+              </button>
             </li>
           ))}
         </ul>
@@ -189,13 +195,20 @@ function BigAction({ icon, label, onClick, primary, lang }) {
   return (
     <button
       onClick={onClick}
-      className="flex flex-col items-center justify-center gap-2 py-4 rounded-[14px] transition-all card"
+      className="flex flex-col items-center justify-center gap-2 py-3.5 px-2 rounded-[14px] transition-all active:scale-[0.98] card"
       style={primary
         ? { background: 'var(--brand)', borderColor: 'var(--brand)', color: '#fff' }
-        : undefined}
+        : { background: '#FFFFFF' }}
     >
-      <Icon name={icon} size={22} strokeWidth={primary ? 2.1 : 1.85} />
-      <span className={`text-[12.5px] font-medium leading-none ${lang === 'bn' ? 'font-bn text-[13.5px]' : ''}`}>{label}</span>
+      <span
+        className="h-9 w-9 rounded-full grid place-items-center"
+        style={primary
+          ? { background: 'rgba(255,255,255,0.18)', color: '#fff' }
+          : { background: 'var(--surface-2)', color: 'var(--brand)' }}
+      >
+        <Icon name={icon} size={19} strokeWidth={primary ? 2.1 : 1.9} />
+      </span>
+      <span className={`text-[12.5px] font-semibold leading-none ${lang === 'bn' ? 'font-bn text-[13.5px]' : ''}`}>{label}</span>
     </button>
   )
 }
@@ -204,12 +217,12 @@ function BigAction({ icon, label, onClick, primary, lang }) {
 /* Scan, product, scratch, verdict                                        */
 /* ====================================================================== */
 
-function ScanFlow({ t, lang, flow, setFlow }) {
+function ScanFlow({ t, lang, flow, setFlow, onReport }) {
   const screen = flow?.screen || 'scan'
   if (screen === 'sms') return <SmsSimulator t={t} lang={lang} onBack={() => setFlow(null)} />
   if (screen === 'product') return <ProductInfo t={t} lang={lang} serial={flow.serial} setFlow={setFlow} />
   if (screen === 'claim') return <ClaimScreen t={t} lang={lang} serial={flow.serial} setFlow={setFlow} />
-  if (screen === 'verdict') return <VerdictScreen t={t} lang={lang} result={flow.result} setFlow={setFlow} />
+  if (screen === 'verdict') return <VerdictScreen t={t} lang={lang} result={flow.result} setFlow={setFlow} onReport={onReport} />
   return <Scanner t={t} lang={lang} setFlow={setFlow} initial={flow?.serial} />
 }
 
@@ -230,31 +243,37 @@ function Scanner({ t, lang, setFlow, initial }) {
   return (
     <Screen title={t('scanQr')} bnTitle={lang === 'en' ? 'QR স্ক্যান' : null}>
       {/* A simulated viewfinder, honest about being one. */}
-      <div className="relative aspect-square w-full overflow-hidden" style={{ background: 'var(--text)' }}>
-        <div className="absolute inset-0 opacity-[0.17]" style={{
-          backgroundImage: 'repeating-linear-gradient(90deg, rgba(241,239,232,0.5) 0 1px, transparent 1px 22px), repeating-linear-gradient(0deg, rgba(241,239,232,0.5) 0 1px, transparent 1px 22px)',
+      <div className="relative aspect-square w-full overflow-hidden rounded-[22px] shadow-md" style={{ background: '#14171C' }}>
+        <div className="absolute inset-0 opacity-[0.14]" style={{
+          backgroundImage: 'repeating-linear-gradient(90deg, rgba(241,239,232,0.5) 0 1px, transparent 1px 24px), repeating-linear-gradient(0deg, rgba(241,239,232,0.5) 0 1px, transparent 1px 24px)',
         }} />
+        <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-black/55 backdrop-blur-md px-2.5 py-1 text-[10.5px] font-medium text-white/90 border border-white/10">
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'var(--brand-bright)' }} />
+          {lang === 'bn' ? 'সিমুলেটেড স্ক্যানার' : 'Simulated camera'}
+        </div>
         <div className="absolute inset-0 grid place-items-center">
-          <div className="relative" style={{ width: '62%', aspectRatio: '1' }}>
-            {[['top-0 left-0', 'borderTop borderLeft'], ['top-0 right-0', 'borderTop borderRight'], ['bottom-0 left-0', 'borderBottom borderLeft'], ['bottom-0 right-0', 'borderBottom borderRight']].map(([pos], i) => (
+          <div className="relative" style={{ width: '60%', aspectRatio: '1' }}>
+            {[['top-0 left-0', 'rounded-tl-[12px]'], ['top-0 right-0', 'rounded-tr-[12px]'], ['bottom-0 left-0', 'rounded-bl-[12px]'], ['bottom-0 right-0', 'rounded-br-[12px]']].map(([pos, rad], i) => (
               <span
                 key={i}
-                className={`absolute ${pos}`}
+                className={`absolute ${pos} ${rad}`}
                 style={{
                   width: 30, height: 30,
-                  borderTop: i < 2 ? '2.5px solid var(--brand-bright)' : 'none',
-                  borderBottom: i >= 2 ? '2.5px solid var(--brand-bright)' : 'none',
-                  borderLeft: i % 2 === 0 ? '2.5px solid var(--brand-bright)' : 'none',
-                  borderRight: i % 2 === 1 ? '2.5px solid var(--brand-bright)' : 'none',
+                  borderTop: i < 2 ? '3px solid var(--brand-bright)' : 'none',
+                  borderBottom: i >= 2 ? '3px solid var(--brand-bright)' : 'none',
+                  borderLeft: i % 2 === 0 ? '3px solid var(--brand-bright)' : 'none',
+                  borderRight: i % 2 === 1 ? '3px solid var(--brand-bright)' : 'none',
                 }}
               />
             ))}
-            <span className="absolute left-0 right-0 h-[2px] scanline" style={{ background: 'var(--brand-bright)', opacity: 0.85 }} aria-hidden="true" />
+            <span className="absolute left-2 right-2 h-[2px] rounded-full scanline" style={{ background: 'var(--brand-bright)', boxShadow: '0 0 12px var(--brand-bright)' }} aria-hidden="true" />
           </div>
         </div>
-        <p className={`absolute bottom-5 left-0 right-0 text-center text-[13.5px] px-6 ${lang === 'bn' ? 'font-bn text-[15px]' : ''}`} style={{ color: 'rgba(241,239,232,0.9)' }} lang="bn">
-          {t('holdInFrame')}
-        </p>
+        <div className="absolute bottom-3.5 left-0 right-0 flex justify-center px-5">
+          <p className={`rounded-full bg-black/55 backdrop-blur-md px-3.5 py-1.5 text-center text-[12.5px] border border-white/10 ${lang === 'bn' ? 'font-bn text-[14px]' : ''}`} style={{ color: 'rgba(255,255,255,0.92)' }} lang="bn">
+            {t('holdInFrame')}
+          </p>
+        </div>
       </div>
 
       <style>{`
@@ -291,7 +310,7 @@ function Scanner({ t, lang, setFlow, initial }) {
         <label htmlFor="manual" className={`t-label block mb-2 ${lang === 'bn' ? 'font-bn !text-[13px] !tracking-normal !normal-case' : ''}`}>
           {t('enterSerial')}
         </label>
-        <div className="flex">
+        <div className="flex gap-2">
           <input
             id="manual"
             value={serial}
@@ -301,7 +320,7 @@ function Scanner({ t, lang, setFlow, initial }) {
             autoComplete="off"
             className="field t-serial flex-1 min-w-0"
           />
-          <button type="submit" className="btn btn-primary h-11 px-5 shrink-0 -ml-px" disabled={!serial.trim()}>
+          <button type="submit" className="btn btn-primary h-[42px] px-4 shrink-0 rounded-[8px]" disabled={!serial.trim()}>
             <Icon name="arrowRight" size={16} />
           </button>
         </div>
@@ -420,7 +439,7 @@ function ClaimScreen({ t, lang, serial, setFlow }) {
   )
 }
 
-function VerdictScreen({ t, lang, result, setFlow }) {
+function VerdictScreen({ t, lang, result, setFlow, onReport }) {
   const v = result.verdict
   const { product, brand, batch } = result
 
@@ -519,7 +538,7 @@ function VerdictScreen({ t, lang, result, setFlow }) {
                 ]
           }
           actions={
-            <button className="btn btn-danger w-full" onClick={() => setFlow(null)}>
+            <button className="btn btn-danger w-full" onClick={() => (onReport ? onReport() : setFlow(null))}>
               <span className={lang === 'bn' ? 'font-bn' : ''}>{t('reportHarm')}</span>
             </button>
           }
@@ -589,7 +608,7 @@ const SAMPLES = [
 
 const STAGES = ['identifying', 'readingLabel', 'checkingRegistry']
 
-function PhotoFlow({ t, lang }) {
+function PhotoFlow({ t, lang, onReport }) {
   const { state, recordCheck } = useDemo()
   const [stage, setStage] = useState(-1)
   const [picked, setPicked] = useState(null)
@@ -693,31 +712,45 @@ function PhotoFlow({ t, lang }) {
             {STAGES.map((s, i) => (
               <li key={s} className="flex items-center gap-3 py-3">
                 <span
-                  className="grid place-items-center shrink-0"
-                  style={{ width: 22, height: 22, background: i < stage ? 'var(--brand)' : i === stage ? 'var(--text)' : 'var(--surface-3)', color: 'var(--surface)' }}
+                  className="grid place-items-center shrink-0 rounded-full"
+                  style={{ width: 24, height: 24, background: i < stage ? 'var(--brand)' : i === stage ? 'var(--text)' : 'var(--surface-3)', color: i <= stage ? 'var(--surface)' : 'var(--text-3)' }}
                 >
                   {i < stage ? <Icon name="check" size={13} strokeWidth={2.6} /> : <span className="text-[11px] tnum font-semibold">{i + 1}</span>}
                 </span>
-                <span className={`text-[14px] ${i <= stage ? 'text-[var(--text)]' : 'text-[var(--text-3)]'} ${lang === 'bn' ? 'font-bn text-[15px]' : ''}`}>{t(s)}</span>
+                <span className={`text-[14px] ${i <= stage ? 'text-[var(--text)] font-medium' : 'text-[var(--text-3)]'} ${lang === 'bn' ? 'font-bn text-[15px]' : ''}`}>{t(s)}</span>
               </li>
             ))}
           </ol>
         </div>
       ) : (
         <>
-          <button className="panel w-full px-5 py-10 flex flex-col items-center gap-3 hover:bg-[var(--surface-2)] transition-colors">
-            <Icon name="camera" size={34} className="text-[var(--brand)]" />
-            <span className={`text-[14px] font-medium ${lang === 'bn' ? 'font-bn text-[15.5px]' : ''}`} lang="bn">{t('photoFront')}</span>
-            <span className="text-[12px] text-[var(--text-3)]">{lang === 'bn' ? 'ক্যামেরা এই ডেমোতে সিমুলেটেড' : 'The camera is simulated in this demo'}</span>
-          </button>
+          <div
+            className="rounded-[20px] border px-5 py-6 flex flex-col items-center text-center"
+            style={{
+              backgroundColor: '#FFFFFF',
+              borderColor: 'var(--border)',
+              backgroundImage: 'radial-gradient(rgba(20, 23, 28, 0.07) 1px, transparent 1px)',
+              backgroundSize: '14px 14px',
+              boxShadow: 'var(--sh-sm)',
+            }}
+          >
+            <img src="/how/3.png" alt="" aria-hidden="true" className="h-24 w-auto object-contain select-none" />
+            <p className={`mt-3 font-semibold ${lang === 'bn' ? 'font-bn text-[16px]' : 'text-[14.5px]'}`} lang={lang}>{t('photoFront')}</p>
+            <p className="text-[12px] text-[var(--text-3)] mt-1">
+              {lang === 'bn' ? 'নিচের যেকোনো নমুনা পণ্যে ট্যাপ করে পরীক্ষা করুন' : 'Tap any sample below to simulate recognition'}
+            </p>
+          </div>
 
-          <h3 className={`t-label mt-7 mb-3 ${lang === 'bn' ? 'font-bn !text-[13px] !tracking-normal !normal-case !text-[var(--text-2)]' : ''}`}>{t('trySample')}</h3>
+          <h3 className={`t-label mt-6 mb-3 ${lang === 'bn' ? 'font-bn !text-[13px] !tracking-normal !normal-case !text-[var(--text-2)]' : ''}`}>{t('trySample')}</h3>
           <ul className="grid grid-cols-3 gap-2.5">
             {SAMPLES.map((s) => (
               <li key={s.name}>
-                <button onClick={() => run(s)} className="panel-soft w-full p-2.5 flex flex-col items-center gap-1.5 hover:bg-[var(--surface-2)] transition-colors h-full">
-                  <ProductShot kind={s.kind} banned={s.banned} size={52} label={s.name} />
-                  <span className="text-[10.5px] leading-tight text-center text-[var(--text-2)]">{s.name.split(' ').slice(0, 3).join(' ')}</span>
+                <button
+                  onClick={() => run(s)}
+                  className="card w-full p-2.5 flex flex-col items-center gap-1.5 hover:-translate-y-0.5 hover:border-[var(--border-strong)] transition-all h-full"
+                >
+                  <ProductShot kind={s.kind} banned={s.banned} size={50} label={s.name} />
+                  <span className="text-[11px] font-medium leading-tight text-center text-[var(--text)] line-clamp-2">{s.name.split(' ').slice(0, 3).join(' ')}</span>
                 </button>
               </li>
             ))}
@@ -759,19 +792,28 @@ function SmsSimulator({ t, lang, onBack }) {
 
   return (
     <Screen title={t('smsTitle')} onBack={onBack} pad={false}>
-      <div className="px-5 py-3 rule-b flex items-center gap-2.5" style={{ background: 'var(--surface-2)' }}>
-        <Icon name="message" size={16} className="text-[var(--text-3)]" />
-        <span className="t-serial text-[12.5px]">{t('smsTo')}</span>
+      <div className="px-5 py-3 rule-b flex items-center justify-between gap-2.5" style={{ background: 'var(--surface)' }}>
+        <div className="flex items-center gap-2.5">
+          <span className="h-7 w-7 rounded-full grid place-items-center" style={{ background: 'var(--brand-tint)', color: 'var(--brand)' }}>
+            <Icon name="message" size={14} />
+          </span>
+          <span className="t-serial text-[12.5px] font-medium">{t('smsTo')}</span>
+        </div>
+        <span className="text-[11px] text-[var(--brand)] font-semibold">Official</span>
       </div>
 
       <ul className="px-5 py-4 flex flex-col gap-3 min-h-[320px]">
         {thread.map((m, i) => (
-          <li key={i} className={`max-w-[86%] ${m.from === 'me' ? 'self-end' : 'self-start'}`}>
+          <li key={i} className={`max-w-[84%] ${m.from === 'me' ? 'self-end' : 'self-start'}`}>
             <p
-              className={`px-3.5 py-2.5 text-[13.5px] leading-snug ${m.from === 'me' ? 't-serial' : lang === 'bn' ? 'font-bn text-[14.5px]' : ''}`}
+              className={`px-3.5 py-2.5 text-[13.5px] leading-snug shadow-sm ${
+                m.from === 'me'
+                  ? 't-serial rounded-[16px] rounded-br-[4px]'
+                  : `rounded-[16px] rounded-bl-[4px] ${lang === 'bn' ? 'font-bn text-[14.5px]' : ''}`
+              }`}
               style={
                 m.from === 'me'
-                  ? { background: 'var(--text)', color: 'var(--bg)' }
+                  ? { background: 'var(--brand)', color: '#fff' }
                   : { background: 'var(--surface)', border: '1px solid var(--border)' }
               }
             >
@@ -785,12 +827,11 @@ function SmsSimulator({ t, lang, onBack }) {
       <div className="px-5 pb-5 pt-2">
         <button
           onClick={() => setDraft('VFA 000042 7Q4-K9X-2MP')}
-          className="t-serial text-[11.5px] px-2.5 py-1 mb-2.5 inline-block"
-          style={{ border: '1px solid var(--border)', background: 'var(--surface)' }}
+          className="t-serial text-[11.5px] px-3 py-1 mb-2.5 inline-block rounded-full border border-[var(--border)] bg-white hover:border-[var(--brand)] transition-colors"
         >
           VFA 000042 7Q4-K9X-2MP
         </button>
-        <div className="flex">
+        <div className="flex gap-2">
           <input
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
@@ -799,7 +840,7 @@ function SmsSimulator({ t, lang, onBack }) {
             className="field t-serial flex-1 min-w-0 text-[13px]"
             aria-label={t('smsHint')}
           />
-          <button onClick={send} disabled={!draft.trim()} className="btn btn-primary h-11 px-5 shrink-0 -ml-px">
+          <button onClick={send} disabled={!draft.trim()} className="btn btn-primary h-[42px] px-4 shrink-0 rounded-[8px]">
             <Icon name="arrowRight" size={16} />
           </button>
         </div>
@@ -911,25 +952,34 @@ function ReportFlow({ t, lang }) {
 
       {/* Voice */}
       <div className="panel mt-4 px-5 py-6 flex flex-col items-center">
-        <button
-          onMouseDown={startRec}
-          onMouseUp={stopRec}
-          onTouchStart={(e) => { e.preventDefault(); startRec() }}
-          onTouchEnd={stopRec}
-          className="grid place-items-center transition-transform"
-          style={{
-            width: 82, height: 82,
-            background: recording ? 'var(--danger)' : 'var(--brand)',
-            color: 'var(--surface)',
-            transform: recording ? 'scale(1.06)' : 'scale(1)',
-          }}
-          aria-label={t('holdToRecord')}
-        >
-          <Icon name="mic" size={34} strokeWidth={1.9} />
-        </button>
+        <div className="relative grid place-items-center">
+          {recording && (
+            <span
+              className="absolute inset-0 -m-2.5 rounded-full animate-ping opacity-30"
+              style={{ background: 'var(--danger-strong)' }}
+              aria-hidden="true"
+            />
+          )}
+          <button
+            onMouseDown={startRec}
+            onMouseUp={stopRec}
+            onTouchStart={(e) => { e.preventDefault(); startRec() }}
+            onTouchEnd={stopRec}
+            className="relative grid place-items-center rounded-full shadow-md transition-transform"
+            style={{
+              width: 82, height: 82,
+              background: recording ? 'var(--danger-strong)' : 'var(--brand)',
+              color: '#fff',
+              transform: recording ? 'scale(1.06)' : 'scale(1)',
+            }}
+            aria-label={t('holdToRecord')}
+          >
+            <Icon name="mic" size={32} strokeWidth={2} />
+          </button>
+        </div>
         <p className={`mt-3.5 text-[13px] text-[var(--text-3)] ${lang === 'bn' ? 'font-bn text-[14px]' : ''}`}>{t('holdToRecord')}</p>
 
-        {/* Waveform, drawn as warp threads */}
+        {/* Waveform, drawn as soft capsules */}
         <div className="mt-4 flex items-end gap-[3px] h-9 w-full justify-center" aria-hidden="true">
           {Array.from({ length: 34 }).map((_, i) => {
             const active = recording && i < (seconds / 15) * 34
@@ -937,10 +987,11 @@ function ReportFlow({ t, lang }) {
             return (
               <span
                 key={i}
+                className="rounded-full"
                 style={{
                   width: 3,
                   height: `${recording || heard ? h : 14}%`,
-                  background: active ? 'var(--danger)' : heard ? 'var(--text-3)' : 'var(--surface-3)',
+                  background: active ? 'var(--danger-strong)' : heard ? 'var(--brand)' : 'var(--surface-3)',
                   transition: 'height 200ms, background 200ms',
                 }}
               />
@@ -986,13 +1037,14 @@ function ReportFlow({ t, lang }) {
                       key={s.id}
                       onClick={() => setSymptoms((cur) => on ? cur.filter((x) => x !== s.id) : [...cur, s.id])}
                       aria-pressed={on}
-                      className={`px-3 h-8 text-[12.5px] font-medium transition-colors ${lang === 'bn' ? 'font-bn text-[13.5px]' : ''}`}
+                      className={`rounded-full px-3.5 h-8 text-[12.5px] font-medium transition-colors inline-flex items-center gap-1.5 ${lang === 'bn' ? 'font-bn text-[13.5px]' : ''}`}
                       style={{
                         border: '1px solid', borderColor: on ? 'var(--brand)' : 'var(--border)',
                         background: on ? 'var(--brand-tint)' : 'var(--surface)',
                         color: on ? 'var(--brand)' : 'var(--text-2)',
                       }}
                     >
+                      {on && <Icon name="check" size={12} strokeWidth={2.5} />}
                       {s[lang]}
                     </button>
                   )

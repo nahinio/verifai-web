@@ -57,7 +57,11 @@ function Home({ t, lang, setTab }) {
           }}
         >
           <div className="min-w-0">
-            <h1 className={`font-bold tracking-[-0.022em] ${lang === 'bn' ? 'font-bn text-[23px]' : 'text-[21px]'}`} lang={lang}>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--brand)] mb-2">
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'var(--brand)' }} />
+              {lang === 'bn' ? 'সক্রিয় হাব' : 'Active hub'}
+            </span>
+            <h1 className={`font-bold tracking-[-0.022em] leading-tight ${lang === 'bn' ? 'font-bn text-[22px]' : 'text-[20px]'}`} lang={lang}>
               {lang === 'bn' ? 'পদ্মা ডিস্ট্রিবিউশন' : dist.name}
             </h1>
             <p className="text-[12.5px] text-[var(--text-2)] mt-0.5">{dist.area}</p>
@@ -65,7 +69,7 @@ function Home({ t, lang, setTab }) {
           <img src="/flow/distributor-cut.png" alt="" aria-hidden="true" className="h-16 w-auto object-contain shrink-0 select-none" />
         </div>
 
-        <dl className="panel grid grid-cols-3 joined-x mt-3.5 rounded-[14px] overflow-hidden">
+        <dl className="panel grid grid-cols-3 divide-x divide-[var(--border)] mt-3.5 rounded-[16px]">
           <Fig v={num(23, lang)} k={t('cartonsIn')} lang={lang} />
           <Fig v={num(18, lang)} k={t('cartonsOut')} lang={lang} />
           <Fig v={num(5, lang)} k={t('pending')} tone="var(--warn)" lang={lang} />
@@ -135,11 +139,12 @@ const INBOUND = [
 
 function ScanIn({ t, lang }) {
   const [picked, setPicked] = useState(null)
+  const [confirmed, setConfirmed] = useState({})
 
   return (
     <Screen title={t('scanIn')} bnTitle={lang === 'en' ? 'কার্টন গ্রহণ' : null}>
       <div
-        className="rounded-[16px] border px-5 py-5 flex flex-col items-center"
+        className="rounded-[18px] border px-5 py-5 flex flex-col items-center"
         style={{
           backgroundColor: '#FFFFFF',
           borderColor: 'var(--border)',
@@ -154,14 +159,46 @@ function ScanIn({ t, lang }) {
         <p className="text-[11.5px] text-[var(--text-3)] mt-0.5">{lang === 'bn' ? 'আগমন যাচাই ও মিল পরীক্ষা' : 'Verify inbound cartons'}</p>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        {INBOUND.map((b) => (
-          <button key={b.batchId} onClick={() => setPicked(b)} className="btn btn-sm"
-            style={picked?.batchId === b.batchId ? { background: 'var(--brand-tint)', borderColor: 'var(--brand)', color: 'var(--brand)' } : undefined}>
-            <span className="t-serial text-[11.5px]">{b.batchId}</span>
-          </button>
-        ))}
-      </div>
+      <p className={`t-label mt-5 mb-2.5 ${lang === 'bn' ? 'font-bn !text-[12.5px] !tracking-normal !normal-case' : ''}`}>
+        {lang === 'bn' ? 'আগত চালান নির্বাচন করুন' : 'Select inbound dispatch'}
+      </p>
+      <ul className="space-y-2.5">
+        {INBOUND.map((b) => {
+          const active = picked?.batchId === b.batchId
+          const ok = b.scanned === b.expected
+          const isConf = confirmed[b.batchId]
+          return (
+            <li key={b.batchId}>
+              <button
+                onClick={() => setPicked(b)}
+                className="w-full card p-3.5 flex items-center gap-3 text-left transition-all hover:border-[var(--border-strong)]"
+                style={active ? { borderColor: 'var(--brand)', background: 'var(--brand-tint)' } : undefined}
+              >
+                <span
+                  className="h-9 w-9 rounded-[10px] grid place-items-center shrink-0"
+                  style={{
+                    background: isConf || ok ? 'var(--brand-tint)' : 'var(--warn-tint)',
+                    color: isConf || ok ? 'var(--brand)' : 'var(--warn)',
+                  }}
+                >
+                  <Icon name={isConf ? 'check' : ok ? 'box' : 'alert'} size={17} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center gap-2">
+                    <span className="t-serial text-[13px] font-semibold">{b.batchId}</span>
+                    <span className="t-mono text-[11px] text-[var(--text-3)]">· {b.note}</span>
+                  </span>
+                  <span className="block text-[12px] text-[var(--text-2)] truncate mt-0.5">{b.from}</span>
+                </span>
+                <span className="text-right shrink-0">
+                  <span className="tnum text-[14px] font-semibold block">{num(b.scanned, lang)}</span>
+                  <span className="text-[10.5px] text-[var(--text-3)]">/ {num(b.expected, lang)}</span>
+                </span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
 
       {picked && (
         <div className="mt-5">
@@ -177,7 +214,21 @@ function ScanIn({ t, lang }) {
                 { label: lang === 'bn' ? 'প্রত্যাশিত' : 'Expected', value: num(picked.expected, lang) },
                 { label: lang === 'bn' ? 'স্ক্যান' : 'Scanned', value: num(picked.scanned, lang) },
               ]}
-              actions={<button className="btn btn-primary w-full">{lang === 'bn' ? 'গ্রহণ নিশ্চিত করুন' : 'Confirm receipt'}</button>}
+              actions={
+                confirmed[picked.batchId] ? (
+                  <div className="w-full py-2 text-center text-[13.5px] font-semibold flex items-center justify-center gap-2" style={{ color: 'var(--brand)' }}>
+                    <Icon name="check" size={16} />
+                    {lang === 'bn' ? 'গ্রহণ নিশ্চিত হয়েছে' : 'Receipt confirmed'}
+                  </div>
+                ) : (
+                  <button
+                    className="btn btn-primary w-full"
+                    onClick={() => setConfirmed((c) => ({ ...c, [picked.batchId]: true }))}
+                  >
+                    {lang === 'bn' ? 'গ্রহণ নিশ্চিত করুন' : 'Confirm receipt'}
+                  </button>
+                )
+              }
             />
           ) : (
             <VerdictCard
@@ -248,12 +299,38 @@ function ScanOut({ t, lang }) {
         {shops.map((s) => <option key={s.id} value={s.id}>{s.name}, {s.area}</option>)}
       </select>
 
-      <div className="panel mt-5 px-4 py-5 flex flex-col items-center">
-        <p className="t-label mb-3">{lang === 'bn' ? 'কার্টন স্ক্যান' : 'Cartons scanned'}</p>
-        <p className="tnum text-[46px] font-semibold leading-none">{num(cartons, lang)}</p>
-        <div className="flex gap-2 mt-4">
-          <button onClick={() => setCartons((c) => Math.max(0, c - 1))} className="btn btn-sm" aria-label="One fewer carton"><Icon name="minus" size={14} /></button>
-          <button onClick={() => setCartons((c) => c + 1)} className="btn btn-sm" aria-label="One more carton"><Icon name="plus" size={14} /></button>
+      <div className="panel mt-5 px-4 py-6 flex flex-col items-center">
+        <p className="t-label mb-2">{lang === 'bn' ? 'কার্টন স্ক্যান' : 'Cartons scanned'}</p>
+        <p className="tnum text-[48px] font-semibold leading-none tracking-[-0.03em]">{num(cartons, lang)}</p>
+        <span className="mt-2.5 inline-flex items-center rounded-full bg-[var(--surface-2)] border border-[var(--border)] px-3 py-0.5 text-[12px] font-medium text-[var(--text-2)] tnum">
+          = {num(cartons * 80, lang)} {lang === 'bn' ? 'ইউনিট' : 'units'}
+        </span>
+        <div className="flex items-center gap-3 mt-5">
+          <button
+            onClick={() => setCartons((c) => Math.max(0, c - 1))}
+            className="h-10 w-10 rounded-full border border-[var(--border-strong)] bg-white grid place-items-center hover:bg-[var(--surface-3)] transition-colors"
+            aria-label="One fewer carton"
+          >
+            <Icon name="minus" size={16} />
+          </button>
+          <button
+            onClick={() => setCartons((c) => c + 1)}
+            className="h-10 w-10 rounded-full border border-[var(--brand)] bg-[var(--brand-tint)] text-[var(--brand)] grid place-items-center hover:bg-[var(--brand-tint-2)] transition-colors"
+            aria-label="One more carton"
+          >
+            <Icon name="plus" size={16} />
+          </button>
+        </div>
+        <div className="flex gap-2 mt-3.5">
+          {[5, 10, 20].map((step) => (
+            <button
+              key={step}
+              onClick={() => setCartons((c) => c + step)}
+              className="rounded-full px-3 py-1 text-[11.5px] font-medium border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--brand)] transition-colors tnum"
+            >
+              +{num(step, lang)}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -323,8 +400,16 @@ function Shipments({ t, lang }) {
         {rows.map((s) => (
           <li key={s.id} className="px-4 py-3">
             <div className="flex items-center gap-2.5">
-              <Icon name={s.dir === 'in' ? 'download' : 'upload'} size={15} className="text-[var(--text-3)] shrink-0" />
-              <span className="t-serial text-[12.5px]">{s.id}</span>
+              <span
+                className="h-7 w-7 rounded-[8px] grid place-items-center shrink-0"
+                style={{
+                  background: s.dir === 'in' ? 'var(--brand-tint)' : 'var(--blue-tint)',
+                  color: s.dir === 'in' ? 'var(--brand)' : 'var(--blue)',
+                }}
+              >
+                <Icon name={s.dir === 'in' ? 'download' : 'upload'} size={14} />
+              </span>
+              <span className="t-serial text-[12.5px] font-medium">{s.id}</span>
               <span className="ml-auto shrink-0"><Chip dot={false}>{s.status}</Chip></span>
             </div>
             <p className="text-[13px] mt-2 leading-snug">

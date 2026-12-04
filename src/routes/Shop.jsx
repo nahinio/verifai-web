@@ -111,7 +111,7 @@ function Home({ t, lang, alerts, setTab }) {
             </div>
             <img src="/how/2.png" alt="" aria-hidden="true" className="h-14 w-auto object-contain shrink-0 select-none" />
           </div>
-          <dl className="grid grid-cols-2 joined-x border-t border-[var(--border)]">
+          <dl className="grid grid-cols-2 divide-x divide-[var(--border)] border-t border-[var(--border)]">
             <div className="px-4 py-3">
               <dd className="tnum text-[22px] font-semibold leading-none">{num(240, lang)}</dd>
               <dt className={`t-label mt-1.5 ${lang === 'bn' ? 'font-bn !text-[12px] !tracking-normal !normal-case' : ''}`} lang={lang}>
@@ -226,9 +226,14 @@ function CounterMode({ t, lang, onBack }) {
       ) : (
         <>
           {/* The large QR a buyer scans from across the counter. */}
-          <div className="panel px-5 py-7 flex flex-col items-center">
-            <QrBlock />
-            <p className={`mt-4 text-center leading-snug ${lang === 'bn' ? 'font-bn text-[15px]' : 'text-[13.5px]'} text-[var(--text-2)]`}>
+          <div className="panel px-5 py-6 flex flex-col items-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-tint)] px-3 py-1 text-[11px] font-semibold text-[var(--brand)] mb-4">
+              <Icon name="shield" size={12} /> {lang === 'bn' ? 'দোকান কাউন্টার কোড' : 'Counter verification'}
+            </span>
+            <div className="rounded-[16px] border border-[var(--border)] bg-white p-4 shadow-sm">
+              <QrBlock />
+            </div>
+            <p className={`mt-4 text-center leading-snug max-w-[26ch] ${lang === 'bn' ? 'font-bn text-[15px]' : 'text-[13.5px]'} text-[var(--text-2)]`}>
               {lang === 'bn' ? 'গ্রাহক এই কোড স্ক্যান করে নিজেই যাচাই করতে পারেন' : 'A buyer can scan this and check the product themselves'}
             </p>
           </div>
@@ -237,15 +242,19 @@ function CounterMode({ t, lang, onBack }) {
             <label htmlFor="cserial" className={`t-label block mb-2 ${lang === 'bn' ? 'font-bn !text-[13px] !tracking-normal !normal-case' : ''}`}>
               {t('verifyForCustomer')}
             </label>
-            <div className="flex">
+            <div className="flex gap-2">
               <input id="cserial" value={serial} onChange={(e) => setSerial(e.target.value)} placeholder="VFA-HB2611A-000101" className="field t-serial flex-1 min-w-0" spellCheck="false" />
-              <button onClick={check} disabled={!serial.trim()} className="btn btn-primary h-11 px-5 shrink-0 -ml-px">
+              <button onClick={check} disabled={!serial.trim()} className="btn btn-primary h-[42px] px-4 shrink-0 rounded-[8px]">
                 <Icon name="arrowRight" size={16} />
               </button>
             </div>
             <div className="flex flex-wrap gap-2 mt-3">
               {seed.demoCodes.slice(0, 3).map((c) => (
-                <button key={c.serial} onClick={() => setSerial(c.serial)} className="t-serial text-[11px] px-2 py-1" style={{ border: '1px solid var(--border)', background: 'var(--surface)' }}>
+                <button
+                  key={c.serial}
+                  onClick={() => setSerial(c.serial)}
+                  className="t-serial text-[11px] px-3 py-1 rounded-full border border-[var(--border)] bg-white hover:border-[var(--brand)] transition-colors"
+                >
                   {c.serial.slice(-6)}
                 </button>
               ))}
@@ -408,10 +417,13 @@ function Stock({ t, lang }) {
   return (
     <Screen title={lang === 'bn' ? 'স্টক' : 'Stock'}>
       {expiring.length > 0 && (
-        <p className={`mb-4 px-3.5 py-2.5 ${lang === 'bn' ? 'font-bn text-[14.5px]' : 'text-[13px]'}`}
-          style={{ background: 'var(--warn-tint)', color: 'var(--warn)', border: '1px solid var(--warn)' }}>
-          {t('expiringSoon')}: {num(expiring.length, lang)}
-        </p>
+        <div
+          className={`mb-4 rounded-[12px] px-4 py-3 flex items-center gap-2.5 ${lang === 'bn' ? 'font-bn text-[14.5px]' : 'text-[13px]'}`}
+          style={{ background: 'var(--warn-tint)', color: 'var(--warn)', border: '1px solid #ead4b0' }}
+        >
+          <Icon name="clock" size={16} className="shrink-0" />
+          <span>{t('expiringSoon')}: <strong>{num(expiring.length, lang)}</strong></span>
+        </div>
       )}
 
       <Tabs

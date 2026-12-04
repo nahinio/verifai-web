@@ -42,8 +42,16 @@ export default function MobileShell({ role, children, tabs, tab, onTab, sidePane
       <div className="md:hidden h-[100dvh] overflow-hidden">{app}</div>
 
       {/* Desktop: the device, scaled to fit, with a small panel beside it */}
-      <div className="hidden md:flex h-screen overflow-hidden items-center justify-center gap-8 px-8" style={{ background: 'var(--bg-2)' }}>
+      <div
+        className="hidden md:flex h-screen overflow-hidden items-center justify-center gap-10 px-8 relative"
+        style={{ background: 'var(--bg)' }}
+      >
         <div
+          className="hero-tile-grid pointer-events-none absolute inset-0 opacity-60"
+          aria-hidden="true"
+        />
+        <div
+          className="relative z-10"
           style={{
             width: (FRAME_W + BEZEL * 2) * scale,
             height: (FRAME_H + BEZEL * 2) * scale,
@@ -53,19 +61,20 @@ export default function MobileShell({ role, children, tabs, tab, onTab, sidePane
             style={{
               width: FRAME_W + BEZEL * 2,
               height: FRAME_H + BEZEL * 2,
-              padding: 7,
-              background: '#1C2026',
-              borderRadius: 44,
-              boxShadow: '0 24px 60px rgba(20,23,20,0.20), 0 4px 14px rgba(20,23,20,0.10)',
+              padding: 8,
+              background: 'linear-gradient(145deg, #252A32 0%, #15181D 100%)',
+              borderRadius: 46,
+              border: '1px solid rgba(255,255,255,0.12)',
+              boxShadow: '0 28px 70px rgba(20,23,28,0.22), 0 6px 18px rgba(20,23,28,0.10)',
               transform: `scale(${scale})`,
               transformOrigin: 'top left',
             }}
           >
-            <div className="h-full w-full overflow-hidden ring-1 ring-white/10" style={{ borderRadius: 37 }}>{app}</div>
+            <div className="h-full w-full overflow-hidden ring-1 ring-white/10" style={{ borderRadius: 38 }}>{app}</div>
           </div>
         </div>
 
-        <aside className="w-[268px] shrink-0 flex flex-col gap-3">
+        <aside className="relative z-10 w-[272px] shrink-0 flex flex-col gap-3">
           <Link to="/" className="inline-flex"><Mark size={27} /></Link>
           <div
             className="rounded-[16px] border p-4"
@@ -101,8 +110,12 @@ export default function MobileShell({ role, children, tabs, tab, onTab, sidePane
 
 function StatusBar({ lang }) {
   return (
-    <div className="shrink-0 flex items-center justify-between px-6 pt-3 pb-1 text-[13px] font-semibold tnum" style={{ background: 'var(--bg)' }}>
+    <div className="shrink-0 relative flex items-center justify-between px-6 pt-3 pb-1.5 text-[12.5px] font-semibold tnum" style={{ background: 'var(--bg)' }}>
       <span>{lang === 'bn' ? '৯:৪১' : '9:41'}</span>
+      <span
+        className="hidden md:block absolute left-1/2 -translate-x-1/2 top-2.5 h-[18px] w-[76px] rounded-full bg-[#181B20]"
+        aria-hidden="true"
+      />
       <span className="flex items-center gap-1.5" aria-hidden="true">
         <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1" /><rect x="4.3" y="5" width="3" height="6" rx="1" /><rect x="8.6" y="2.6" width="3" height="8.4" rx="1" /><rect x="12.9" y="0" width="3" height="11" rx="1" /></svg>
         <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.5" y="0.5" width="18" height="10" rx="3" stroke="currentColor" opacity="0.4" /><rect x="2" y="2" width="14" height="7" rx="1.8" fill="currentColor" /><path d="M20.3 4v3a2 2 0 0 0 0-3z" fill="currentColor" opacity="0.4" /></svg>
@@ -113,7 +126,7 @@ function StatusBar({ lang }) {
 
 function TabBar({ tabs, value, onChange, lang }) {
   return (
-    <nav className="shrink-0 rule-t px-2 pb-2 pt-1.5" style={{ background: 'var(--surface)' }} aria-label="Sections">
+    <nav className="shrink-0 rule-t px-2.5 pt-1.5 pb-1.5" style={{ background: 'var(--surface)' }} aria-label="Sections">
       <ul className="flex">
         {tabs.map((tb) => {
           const on = tb.id === value
@@ -137,6 +150,9 @@ function TabBar({ tabs, value, onChange, lang }) {
           )
         })}
       </ul>
+      <div className="hidden md:flex justify-center pt-1.5" aria-hidden="true">
+        <span className="h-[4px] w-[108px] rounded-full bg-black/15" />
+      </div>
     </nav>
   )
 }
@@ -145,7 +161,14 @@ export function Screen({ title, bnTitle, children, action, onBack, pad = true })
   return (
     <div>
       {(title || onBack) && (
-        <header className="px-5 pt-3 pb-3 sticky top-0 z-10" style={{ background: 'var(--bg)' }}>
+        <header
+          className="px-5 pt-2.5 pb-3 sticky top-0 z-10 border-b border-transparent"
+          style={{
+            background: 'rgba(251, 251, 250, 0.92)',
+            backdropFilter: 'blur(10px)',
+            WebkitBackdropFilter: 'blur(10px)',
+          }}
+        >
           <div className="flex items-center gap-2.5">
             {onBack && (
               <button onClick={onBack} className="shrink-0 -ml-1.5 h-8 w-8 grid place-items-center rounded-full hover:bg-[var(--surface-3)] transition-colors" aria-label="Back">
