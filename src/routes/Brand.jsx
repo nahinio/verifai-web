@@ -91,7 +91,7 @@ function Dashboard({ setPage }) {
       >
         <div className="flex items-center gap-4 min-w-0">
           <div className="h-16 w-16 rounded-[14px] bg-[var(--surface-2)] border border-[var(--border)] grid place-items-center shrink-0">
-            <img src="/flow/brand-cut.png" alt="" aria-hidden="true" className="h-12 w-12 object-contain" />
+            <img src="/flow/brand-cut.webp" alt="" aria-hidden="true" className="h-12 w-12 object-contain" />
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">

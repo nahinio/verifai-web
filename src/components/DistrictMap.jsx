@@ -3,7 +3,7 @@ import Icon from './Icon'
 import seed from '../data/seed.json'
 
 /**
- * Interactive Bangladesh division & district map built over `/bd-divisions.png`.
+ * Interactive Bangladesh division & district map built over `/bd-divisions.webp`.
  * Supports zoom controls, layer color-coding, proportional hotspot halos,
  * and click/hover inspection without relying on external tile servers.
  */
@@ -15,7 +15,7 @@ const LAYERS = {
   checks: { key: 'checks', label: 'All checks', color: 'var(--brand)', tint: 'rgba(21, 128, 61, 0.22)' },
 }
 
-// Calibrated percentage positions matching `/bd-divisions.png` (251x350)
+// Calibrated percentage positions matching `/bd-divisions.webp` (251x350)
 const PIN_POS = {
   Rangpur:     { x: 31, y: 17 },
   Mymensingh:  { x: 49, y: 27 },
@@ -70,7 +70,9 @@ export default function DistrictMap({
         }}
       >
         <img
-          src="/bd-divisions.png"
+          src="/bd-divisions.webp"
+          width={251}
+          height={350}
           alt=""
           aria-hidden="true"
           className="block h-full w-full object-contain pointer-events-none"

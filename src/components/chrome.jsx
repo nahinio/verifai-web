@@ -18,10 +18,12 @@ export function Mark({ size = 28, className = '' }) {
       style={{ gap }}
     >
       <img
-        src="/logo.png"
+        src="/logo.webp"
         alt=""
         aria-hidden="true"
+        width={Math.round(iconH * (112 / 97))}
         height={iconH}
+        decoding="async"
         style={{ height: iconH, width: 'auto', display: 'block' }}
       />
       <span
@@ -84,12 +86,12 @@ export function DemoBanner({ lang = 'en', className = '' }) {
 /* ---------- Roles ------------------------------------------------------ */
 
 export const ROLES = [
-  { id: 'buyer', path: '/buyer', kind: 'app', icon: 'user', img: '/flow/user-cut.png', accent: 'var(--brand)', tint: 'var(--brand-tint)', name: { en: 'Buyer', bn: 'ক্রেতা' }, line: { en: 'Check products, report harm', bn: 'পণ্য যাচাই, ক্ষতির রিপোর্ট' }, user: 'Guest', price: 'Free' },
-  { id: 'shop', path: '/shop', kind: 'app', icon: 'shop', img: '/how/2.png', accent: 'var(--warn)', tint: 'var(--warn-tint)', name: { en: 'Shop', bn: 'দোকান' }, line: { en: 'Receive stock, show badge', bn: 'পণ্য গ্রহণ, ব্যাজ দেখান' }, user: 'Rupkotha Cosmetics', price: 'Free' },
-  { id: 'distributor', path: '/distributor', kind: 'app', icon: 'truck', img: '/flow/distributor-cut.png', accent: 'var(--tile-peach-ink)', tint: 'var(--tile-peach)', name: { en: 'Distributor', bn: 'পরিবেশক' }, line: { en: 'Scan stock in and out', bn: 'কার্টন গ্রহণ ও প্রেরণ' }, user: 'Padma Distribution', price: 'Free' },
-  { id: 'brand', path: '/brand', kind: 'web', icon: 'building', img: '/flow/brand-cut.png', accent: 'var(--blue)', tint: 'var(--blue-tint)', name: { en: 'Brand and importer', bn: 'ব্র্যান্ড ও আমদানিকারক' }, line: { en: 'Issue codes, see clones', bn: 'কোড ইস্যু, ক্লোন দেখুন' }, user: 'Seoul Glow Imports BD', price: '৳1.80 per label' },
-  { id: 'dgda', path: '/dgda', kind: 'web', icon: 'shield', img: '/impact/dgda-logo.jpg', accent: 'var(--brand)', tint: 'var(--brand-tint)', name: { en: 'Regulator (DGDA)', bn: 'নিয়ন্ত্রক (DGDA)' }, line: { en: 'Monitor, review, publish bans', bn: 'পর্যবেক্ষণ ও নিষেধাজ্ঞা' }, user: 'Inspector, DGDA Dhaka', price: 'Free' },
-  { id: 'admin', path: '/admin', kind: 'web', icon: 'settings', img: '/how/1.png', accent: 'var(--tile-lav-ink)', tint: 'var(--tile-lav)', name: { en: 'Admin', bn: 'অ্যাডমিন' }, line: { en: 'Run the platform', bn: 'প্ল্যাটফর্ম পরিচালনা' }, user: 'VerifAi Ops', price: 'Internal' },
+  { id: 'buyer', path: '/buyer', kind: 'app', icon: 'user', img: '/flow/user-cut.webp', accent: 'var(--brand)', tint: 'var(--brand-tint)', name: { en: 'Buyer', bn: 'ক্রেতা' }, line: { en: 'Check products, report harm', bn: 'পণ্য যাচাই, ক্ষতির রিপোর্ট' }, user: 'Guest', price: 'Free' },
+  { id: 'shop', path: '/shop', kind: 'app', icon: 'shop', img: '/how/2.webp', accent: 'var(--warn)', tint: 'var(--warn-tint)', name: { en: 'Shop', bn: 'দোকান' }, line: { en: 'Receive stock, show badge', bn: 'পণ্য গ্রহণ, ব্যাজ দেখান' }, user: 'Rupkotha Cosmetics', price: 'Free' },
+  { id: 'distributor', path: '/distributor', kind: 'app', icon: 'truck', img: '/flow/distributor-cut.webp', accent: 'var(--tile-peach-ink)', tint: 'var(--tile-peach)', name: { en: 'Distributor', bn: 'পরিবেশক' }, line: { en: 'Scan stock in and out', bn: 'কার্টন গ্রহণ ও প্রেরণ' }, user: 'Padma Distribution', price: 'Free' },
+  { id: 'brand', path: '/brand', kind: 'web', icon: 'building', img: '/flow/brand-cut.webp', accent: 'var(--blue)', tint: 'var(--blue-tint)', name: { en: 'Brand and importer', bn: 'ব্র্যান্ড ও আমদানিকারক' }, line: { en: 'Issue codes, see clones', bn: 'কোড ইস্যু, ক্লোন দেখুন' }, user: 'Seoul Glow Imports BD', price: '৳1.80 per label' },
+  { id: 'dgda', path: '/dgda', kind: 'web', icon: 'shield', img: '/impact/dgda-logo.webp', accent: 'var(--brand)', tint: 'var(--brand-tint)', name: { en: 'Regulator (DGDA)', bn: 'নিয়ন্ত্রক (DGDA)' }, line: { en: 'Monitor, review, publish bans', bn: 'পর্যবেক্ষণ ও নিষেধাজ্ঞা' }, user: 'Inspector, DGDA Dhaka', price: 'Free' },
+  { id: 'admin', path: '/admin', kind: 'web', icon: 'settings', img: '/how/1.webp', accent: 'var(--tile-lav-ink)', tint: 'var(--tile-lav)', name: { en: 'Admin', bn: 'অ্যাডমিন' }, line: { en: 'Run the platform', bn: 'প্ল্যাটফর্ম পরিচালনা' }, user: 'VerifAi Ops', price: 'Internal' },
 ]
 
 export function RoleSwitcher({ current, lang = 'en', compact = false }) {

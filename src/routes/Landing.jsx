@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
 import ProductShot from '../components/ProductShot'
 import { PhoneMock } from '../components/MobileShell'
-import { BUYER_TABS, ProductInfo, VerdictScreen } from './Buyer'
+import { BUYER_TABS, ProductInfo, VerdictScreen } from './buyer-screens'
 import { Mark, LangToggle, ROLES } from '../components/chrome'
 import { HeroLandscape } from '../components/HeroFlow'
 import { useDemo } from '../state/demo'
@@ -323,6 +323,8 @@ function Statement() {
           <img
             src="/bd-map.webp"
             alt="Map of Bangladesh marking districts where counterfeit and banned cosmetics were caught"
+            width={2400}
+            height={576}
             className="block w-full h-auto select-none"
             loading="lazy"
             decoding="async"
@@ -362,7 +364,7 @@ const HOW_STEPS = [
     num: '01',
     title: 'Brand codes every pack',
     body: 'Public QR & scratch secret, issued only for a verified batch.',
-    img: '/how/1.png',
+    img: '/how/1.webp',
     imgAlt: 'Cosmetic box with QR code and scratch-off secret panel',
     imgOffsetY: 0,
     chip: 'Batch HB-2611A · 20,000 codes',
@@ -375,7 +377,7 @@ const HOW_STEPS = [
     num: '02',
     title: 'Supply chain scans it in',
     body: 'Distributor & shop scan on arrival; codes go live at retail.',
-    img: '/how/2.png',
+    img: '/how/2.webp',
     imgAlt: 'Delivery truck and shop scanner activating stock on arrival',
     imgOffsetY: 3,
     chip: 'Activated at Rupkotha Cosmetics',
@@ -388,7 +390,7 @@ const HOW_STEPS = [
     num: '03',
     title: 'You verify in seconds',
     body: 'Scratch, snap a photo, or ask in Bangla against the ban list.',
-    img: '/how/3.png',
+    img: '/how/3.webp',
     imgAlt: 'Phone scanning a product label and verifying authenticity',
     imgOffsetY: -2,
     chip: '✓ Verified, first claim',
@@ -401,7 +403,7 @@ const HOW_STEPS = [
     num: '04',
     title: 'Fakes get caught',
     body: 'Copied codes fail on next scan, alerting DGDA with location.',
-    img: '/how/4.png',
+    img: '/how/4.webp',
     imgAlt: 'Map pin pulsing red to flag a cloned serial scan',
     imgOffsetY: 6,
     chip: '✗ Already claimed in Sylhet',
@@ -559,6 +561,8 @@ function HowItWorks() {
                     <img
                       src={s.img}
                       alt={s.imgAlt}
+                      width={320}
+                      height={320}
                       style={{ transform: `translateY(${s.imgOffsetY}px)` }}
                       className="h-full w-auto object-contain select-none transition-transform duration-200"
                       loading="lazy"
@@ -1270,7 +1274,7 @@ function Features() {
 const SDG = [
   {
     n: 3,
-    img: '/impact/sdg-3.png',
+    img: '/impact/sdg-3.webp',
     title: 'Good health and wellbeing',
     target: 'Target 3.9',
     body: 'Fewer illnesses from fake and toxic cosmetics.',
@@ -1280,7 +1284,7 @@ const SDG = [
   },
   {
     n: 12,
-    img: '/impact/sdg-12.png',
+    img: '/impact/sdg-12.webp',
     title: 'Responsible consumption',
     target: 'Target 12.4',
     body: 'Mercury products tracked and pulled from shelves.',
@@ -1290,7 +1294,7 @@ const SDG = [
   },
   {
     n: 16,
-    img: '/impact/sdg-16.png',
+    img: '/impact/sdg-16.webp',
     title: 'Strong institutions',
     target: 'Target 16.6',
     body: "Every ban, recall and alert on a record that can't be altered.",
@@ -1330,6 +1334,8 @@ function Impact() {
                 <img
                   src={s.img}
                   alt={`UN SDG ${s.n}: ${s.title}`}
+                  width={160}
+                  height={160}
                   className="h-16 w-16 sm:h-[72px] sm:w-[72px] rounded-[12px] object-cover shrink-0 shadow-sm select-none"
                   loading="lazy"
                   decoding="async"
@@ -1369,8 +1375,10 @@ function Impact() {
             <div>
               <div className="flex items-center gap-4">
                 <img
-                  src="/impact/dgda-logo.jpg"
+                  src="/impact/dgda-logo.webp"
                   alt="Directorate General of Drug Administration (DGDA) logo"
+                  width={120}
+                  height={120}
                   className="h-14 w-14 rounded-full object-cover border border-[var(--border-strong)] bg-white p-0.5 shrink-0 shadow-sm select-none"
                   loading="lazy"
                   decoding="async"
@@ -1674,8 +1682,10 @@ function Footer() {
       >
         <div className="relative w-[780px] xl:w-[880px]">
           <img
-            src="/world-dots.png"
+            src="/world-dots.webp"
             alt=""
+            width={484}
+            height={248}
             className="block w-full h-auto select-none opacity-65"
             loading="lazy"
             decoding="async"
@@ -1717,8 +1727,10 @@ function Footer() {
         <div className="lg:hidden relative mt-10 pt-8">
           <div className="relative w-full">
             <img
-              src="/world-dots.png"
+              src="/world-dots.webp"
               alt="Dotted world map highlighting VerifAi starting in Bangladesh"
+              width={484}
+              height={248}
               className="block w-full h-auto select-none opacity-65"
               loading="lazy"
               decoding="async"

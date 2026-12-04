@@ -82,7 +82,7 @@ function Overview({ setPage }) {
       >
         <div className="flex items-center gap-4 min-w-0">
           <img
-            src="/impact/dgda-logo.jpg"
+            src="/impact/dgda-logo.webp"
             alt="DGDA logo"
             className="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-cover border border-[var(--border-strong)] bg-white p-0.5 shrink-0 shadow-sm"
           />

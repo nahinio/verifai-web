@@ -109,7 +109,7 @@ function Home({ t, lang, alerts, setTab }) {
                 </p>
               </div>
             </div>
-            <img src="/how/2.png" alt="" aria-hidden="true" className="h-14 w-auto object-contain shrink-0 select-none" />
+            <img src="/how/2.webp" alt="" aria-hidden="true" className="h-14 w-auto object-contain shrink-0 select-none" />
           </div>
           <dl className="grid grid-cols-2 divide-x divide-[var(--border)] border-t border-[var(--border)]">
             <div className="px-4 py-3">
@@ -344,7 +344,7 @@ function Receive({ t, lang, setTab }) {
           backgroundSize: '14px 14px',
         }}
       >
-        <img src="/how/2.png" alt="" aria-hidden="true" className="h-20 w-auto object-contain select-none" />
+        <img src="/how/2.webp" alt="" aria-hidden="true" className="h-20 w-auto object-contain select-none" />
         <p className={`mt-2.5 text-center font-medium ${lang === 'bn' ? 'font-bn text-[15px]' : 'text-[13.5px]'} text-[var(--text)]`} lang={lang}>
           {lang === 'bn' ? 'কার্টন বা ইউনিটের QR স্ক্যান করুন' : 'Scan the carton or unit QR'}
         </p>

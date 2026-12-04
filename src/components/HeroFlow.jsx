@@ -4,7 +4,9 @@ const NODES = {
   brand: {
     title: 'Brand',
     sub: 'Coded packs',
-    img: '/flow/brand-cut.png',
+    img: '/flow/brand-cut.webp',
+    iw: 220,
+    ih: 191,
     to: '/brand',
     tone: 'var(--brand)',
     w: 'w-[86px] lg:w-[106px]',
@@ -12,7 +14,9 @@ const NODES = {
   importer: {
     title: 'Importer',
     sub: 'Customs reg',
-    img: '/flow/importer-cut.png',
+    img: '/flow/importer-cut.webp',
+    iw: 220,
+    ih: 202,
     to: '/brand',
     tone: 'var(--blue)',
     w: 'w-[86px] lg:w-[106px]',
@@ -20,7 +24,9 @@ const NODES = {
   distributor: {
     title: 'Supply Chain',
     sub: 'Carton scan',
-    img: '/flow/distributor-cut.png',
+    img: '/flow/distributor-cut.webp',
+    iw: 220,
+    ih: 216,
     to: '/distributor',
     tone: 'var(--brand)',
     w: 'w-[86px] lg:w-[106px]',
@@ -28,7 +34,9 @@ const NODES = {
   regulator: {
     title: 'Regulator',
     sub: 'DGDA',
-    img: '/flow/regulator-cut.png',
+    img: '/flow/regulator-cut.webp',
+    iw: 220,
+    ih: 210,
     to: '/dgda',
     tone: 'var(--blue)',
     w: 'w-[86px] lg:w-[106px]',
@@ -36,7 +44,9 @@ const NODES = {
   user: {
     title: 'Buyer',
     sub: 'Scan & claim',
-    img: '/flow/user-cut.png',
+    img: '/flow/user-cut.webp',
+    iw: 188,
+    ih: 207,
     to: '/buyer',
     tone: 'var(--brand)',
     w: 'w-[78px] lg:w-[94px]',
@@ -119,8 +129,12 @@ function MapNode({ node }) {
       <img
         src={node.img}
         alt={node.title}
+        width={node.iw}
+        height={node.ih}
         className={`${node.w} h-auto block select-none transition-transform duration-200 ease-out group-hover:-translate-y-1 group-hover:scale-[1.04]`}
         loading="eager"
+        fetchPriority="high"
+        decoding="async"
       />
 
       {/* Always-visible minimal label pill tucked cleanly inside the block */}
@@ -298,7 +312,7 @@ export function HeroLandscape() {
                 to={n.to}
                 className={`group relative flex flex-col items-center ${i === 3 ? 'col-start-1' : i === 4 ? 'col-start-3' : ''}`}
               >
-                <img src={n.img} alt={n.title} className="w-16 h-16 object-contain" />
+                <img src={n.img} alt={n.title} width={n.iw} height={n.ih} className="w-16 h-16 object-contain" loading="eager" decoding="async" />
                 <span
                   className="mt-1 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-2 py-0.5 text-[10px] font-medium text-[var(--text)]"
                 >

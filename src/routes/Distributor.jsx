@@ -66,7 +66,7 @@ function Home({ t, lang, setTab }) {
             </h1>
             <p className="text-[12.5px] text-[var(--text-2)] mt-0.5">{dist.area}</p>
           </div>
-          <img src="/flow/distributor-cut.png" alt="" aria-hidden="true" className="h-16 w-auto object-contain shrink-0 select-none" />
+          <img src="/flow/distributor-cut.webp" alt="" aria-hidden="true" className="h-16 w-auto object-contain shrink-0 select-none" />
         </div>
 
         <dl className="panel grid grid-cols-3 divide-x divide-[var(--border)] mt-3.5 rounded-[16px]">
@@ -152,7 +152,7 @@ function ScanIn({ t, lang }) {
           backgroundSize: '14px 14px',
         }}
       >
-        <img src="/flow/distributor-cut.png" alt="" aria-hidden="true" className="h-20 w-auto object-contain select-none" />
+        <img src="/flow/distributor-cut.webp" alt="" aria-hidden="true" className="h-20 w-auto object-contain select-none" />
         <p className={`mt-2.5 text-center font-medium ${lang === 'bn' ? 'font-bn text-[15px]' : 'text-[13.5px]'} text-[var(--text)]`} lang={lang}>
           {lang === 'bn' ? 'ব্র্যান্ডের কার্টন স্ক্যান করুন' : 'Scan a carton from the brand'}
         </p>
