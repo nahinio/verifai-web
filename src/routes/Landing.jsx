@@ -2,9 +2,12 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
 import ProductShot from '../components/ProductShot'
+import { PhoneMock } from '../components/MobileShell'
+import { BUYER_TABS, ProductInfo, VerdictScreen } from './Buyer'
 import { Mark, LangToggle, ROLES } from '../components/chrome'
 import { HeroLandscape } from '../components/HeroFlow'
 import { useDemo } from '../state/demo'
+import { makeT } from '../lib/copy'
 import { evaluate, brandById, VERDICT } from '../lib/verify'
 import seed from '../data/seed.json'
 
@@ -109,7 +112,7 @@ function Hero({ serial, setSerial, result, setResult, state }) {
       />
 
       <div className="relative max-w-[1320px] mx-auto px-5 lg:px-8 pt-12 sm:pt-16 lg:pt-[72px] pb-2">
-        <div className="relative z-20 w-full max-w-[860px] mx-auto text-center">
+        <div className="relative z-[45] w-full max-w-[860px] mx-auto text-center">
           <h1 className="t-display text-[clamp(30px,4.1vw,54px)] leading-[1.08] tracking-[-0.036em]">
             <span className="md:whitespace-nowrap">Verify any cosmetic in seconds:</span>
             <br />
@@ -162,7 +165,7 @@ function Hero({ serial, setSerial, result, setResult, state }) {
 
             {menuOpen && (
               <div
-                className="absolute left-0 right-0 bottom-[calc(100%+8px)] z-40 card p-1.5 text-left"
+                className="absolute left-0 right-0 top-[calc(100%+10px)] z-40 card p-1.5 text-left"
                 style={{ boxShadow: 'var(--sh-lg)' }}
               >
                 <p className="px-3 py-1.5 text-[11px] font-medium text-[var(--text-3)]">Sample serials</p>
@@ -215,7 +218,7 @@ function Hero({ serial, setSerial, result, setResult, state }) {
                   title="Sample serials"
                   className="shrink-0 h-8 w-8 rounded-[8px] grid place-items-center text-[var(--text-3)] hover:text-[var(--text)] hover:bg-[var(--surface-3)] transition-colors mr-1"
                 >
-                  <Icon name="chevronDown" size={16} className={`transition-transform duration-150 ${menuOpen ? '' : 'rotate-180'}`} />
+                  <Icon name="chevronDown" size={16} className={`transition-transform duration-150 ${menuOpen ? 'rotate-180' : ''}`} />
                 </button>
               </div>
               <button
@@ -366,7 +369,7 @@ const HOW_STEPS = [
     dot: 'var(--brand)',
     chipBg: 'var(--surface-3)',
     chipColor: 'var(--text-2)',
-    slideIndex: 0,
+    slideIndex: 1,
   },
   {
     num: '02',
@@ -409,61 +412,48 @@ const HOW_STEPS = [
   },
 ]
 
+/**
+ * Three real states of the buyer app, each rendered by the app's own screen
+ * components against the demo registry, so what the landing page shows is
+ * literally the shipped product.
+ */
 const PHONE_SLIDES = [
   {
     id: 'verified',
-    tone: 'var(--brand)',
-    toneBg: 'var(--brand-tint)',
-    badge: 'FIRST CLAIM',
-    icon: 'check',
-    headline: 'Verified, first claim',
-    sub: 'Authentic pack · Activated at Rupkotha',
-    product: 'Hanbit Rice Water Toner',
-    reg: 'DGDA/COS/2025/01234',
+    label: 'Verified, first claim',
+    screen: 'verdict',
     serial: 'VFA-HB2611A-000101',
-    row2Label: 'Shop',
-    row2Value: 'Rupkotha Cosmetics',
-    row3Label: 'Ban list',
-    row3Value: 'Clear · Not banned',
-    row3Tone: 'var(--brand)',
+    tab: 'scan',
+    tone: 'var(--brand)',
   },
   {
-    id: 'custody',
-    tone: 'var(--brand)',
-    toneBg: 'var(--brand-tint)',
-    badge: 'SHOP ACTIVE',
-    icon: 'truck',
-    headline: 'Batch HB-2611A live',
-    sub: '20,000 codes · Verified custody chain',
-    product: 'Hanbit Rice Water Toner',
-    reg: 'DGDA/COS/2025/01234',
+    id: 'product',
+    label: 'Registered product, live at retail',
+    screen: 'product',
     serial: 'VFA-HB2611A-000101',
-    row2Label: 'Route',
-    row2Value: 'Padma Dist. → Dhaka',
-    row3Label: 'Status',
-    row3Value: 'Activated on shelf',
-    row3Tone: 'var(--brand)',
+    tab: 'scan',
+    tone: 'var(--brand)',
   },
   {
     id: 'clone',
-    tone: 'var(--danger-strong)',
-    toneBg: 'var(--danger-tint)',
-    badge: 'CLONE ALERT',
-    icon: 'alert',
-    headline: 'Already claimed in Sylhet',
-    sub: 'Claimed earlier in Dhanmondi · Copy flagged',
-    product: 'Hanbit Rice Water Toner',
-    reg: 'DGDA/COS/2025/01234',
+    label: 'Already claimed, copy flagged',
+    screen: 'verdict',
     serial: 'VFA-HB2611A-000042',
-    row2Label: 'First claim',
-    row2Value: 'Dhanmondi, Dhaka',
-    row3Label: 'Alert',
-    row3Value: 'Sent to Brand & DGDA',
-    row3Tone: 'var(--danger-strong)',
+    tab: 'scan',
+    tone: 'var(--danger-strong)',
   },
 ]
 
+/* The grid column is 292-304px wide; 412 * 0.70 lands inside it. The screen
+   is shortened from the app's 844 so the device does not tower over the four
+   step cards beside it; everything inside is the shipped app at full size. */
+const PHONE_SCALE = 0.7
+const PHONE_FRAME_H = 752
+
 function HowItWorks() {
+  const { lang, state } = useDemo()
+  const L = lang || 'en'
+  const t = makeT(L)
   const [slideIdx, setSlideIdx] = useState(0)
   const [paused, setPaused] = useState(false)
 
@@ -471,7 +461,7 @@ function HowItWorks() {
     if (paused) return undefined
     const timer = setInterval(() => {
       setSlideIdx((i) => (i + 1) % PHONE_SLIDES.length)
-    }, 2400)
+    }, 4200)
     return () => clearInterval(timer)
   }, [paused])
 
@@ -603,197 +593,45 @@ function HowItWorks() {
             </div>
           </div>
 
-          {/* Far Right: Sleek modern Phone Mockup */}
+          {/* Far right: the buyer app, as it actually ships */}
           <div className="relative z-20 flex flex-col items-center pt-4 lg:-mt-8 lg:pt-0">
-            <div
-              className="relative z-20 w-[282px] sm:w-[296px] rounded-[42px] p-[7px]"
-              style={{
-                background: 'linear-gradient(155deg, #2C323B 0%, #171A20 100%)',
-                border: '1px solid rgba(255,255,255,0.14)',
-                boxShadow: '0 26px 64px rgba(20, 23, 28, 0.22), 0 6px 18px rgba(20, 23, 28, 0.10)',
-              }}
+            <PhoneMock
+              scale={PHONE_SCALE}
+              frameH={PHONE_FRAME_H}
+              tabs={BUYER_TABS(t)}
+              tab={slide.tab}
+              onTab={() => {}}
+              lang={L}
             >
-              <div className="rounded-[35px] overflow-hidden bg-[var(--bg)] ring-1 ring-white/10 flex flex-col min-h-[540px]">
-                {/* Modern Status Bar + Dynamic Island */}
-                <div className="relative flex items-center justify-between px-5 pt-2.5 pb-1.5 text-[11px] font-semibold tnum text-[var(--text)]" style={{ background: 'var(--surface)' }}>
-                  <span>9:41</span>
-                  <span className="h-[16px] w-[68px] rounded-full bg-[#171A20]" aria-hidden="true" />
-                  <span className="flex items-center gap-1 text-[var(--text)]" aria-hidden="true">
-                    <svg width="13" height="9" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1" /><rect x="4.3" y="5" width="3" height="6" rx="1" /><rect x="8.6" y="2.6" width="3" height="8.4" rx="1" /><rect x="12.9" y="0" width="3" height="11" rx="1" /></svg>
-                    <svg width="18" height="9" viewBox="0 0 22 11" fill="none"><rect x="0.5" y="0.5" width="18" height="10" rx="3" stroke="currentColor" opacity="0.4" /><rect x="2" y="2" width="14" height="7" rx="1.8" fill="currentColor" /><path d="M20.3 4v3a2 2 0 0 0 0-3z" fill="currentColor" opacity="0.4" /></svg>
-                  </span>
-                </div>
+              {slide.screen === 'product' ? (
+                <ProductInfo t={t} lang={L} serial={slide.serial} setFlow={() => {}} />
+              ) : (
+                <VerdictScreen
+                  t={t}
+                  lang={L}
+                  result={evaluate(state, slide.serial, null)}
+                  setFlow={() => {}}
+                  onReport={() => {}}
+                />
+              )}
+            </PhoneMock>
 
-                {/* App Top Bar */}
-                <div className="px-4 py-2 border-b border-[var(--border)] bg-[var(--surface)] flex items-center justify-between gap-2">
-                  <Mark size={20} />
-                  <span
-                    className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[9.5px] font-semibold tracking-wide"
-                    style={{ background: slide.toneBg, color: slide.tone }}
-                  >
-                    <span className="h-1.5 w-1.5 rounded-full" style={{ background: slide.tone }} />
-                    {slide.badge}
-                  </span>
-                </div>
-
-                {/* Main App Screen Content */}
-                <div className="p-3.5 space-y-2.5 flex-1 flex flex-col">
-                  {/* Verdict Hero Card with animated QR preview */}
-                  <div
-                    className="rounded-[18px] border p-3 transition-colors duration-300"
-                    style={{
-                      background: slide.toneBg,
-                      borderColor: slide.id === 'clone' ? '#f2c1bc' : '#cbe5d0',
-                    }}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="relative h-[52px] w-[52px] shrink-0 rounded-[12px] bg-white border border-[var(--border)] p-1.5 overflow-hidden shadow-xs">
-                        <svg viewBox="0 0 36 36" className="w-full h-full text-[#14171C]" fill="currentColor" aria-hidden="true">
-                          <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zM24 2h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2z" />
-                          <rect x="15" y="4" width="3" height="3" /><rect x="15" y="10" width="3" height="3" />
-                          <rect x="4" y="15" width="3" height="3" /><rect x="10" y="15" width="6" height="3" />
-                          <rect x="19" y="15" width="5" height="3" /><rect x="28" y="15" width="6" height="3" />
-                          <rect x="15" y="21" width="4" height="4" /><rect x="22" y="21" width="4" height="4" />
-                          <rect x="29" y="21" width="5" height="4" /><rect x="15" y="28" width="6" height="6" />
-                          <rect x="24" y="28" width="4" height="3" /><rect x="30" y="28" width="4" height="6" />
-                        </svg>
-                        <span
-                          className="animate-scan-beam motion-reduce:animate-none absolute inset-x-0.5 top-0 h-[2.5px] rounded-full"
-                          style={{ background: slide.tone, boxShadow: `0 0 8px ${slide.tone}` }}
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5">
-                          <span
-                            className="h-5 w-5 rounded-full grid place-items-center shrink-0 text-white"
-                            style={{ background: slide.tone }}
-                          >
-                            <Icon name={slide.icon} size={11} strokeWidth={2.6} />
-                          </span>
-                          <p className="text-[13.5px] font-bold leading-tight truncate" style={{ color: slide.tone }}>
-                            {slide.headline}
-                          </p>
-                        </div>
-                        <p className="text-[11px] text-[var(--text-2)] mt-1 leading-snug">
-                          {slide.sub}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Product Passport Card */}
-                  <div className="rounded-[16px] border border-[var(--border)] bg-white p-3 shadow-xs">
-                    <div className="flex items-center gap-2.5 pb-2.5 border-b border-[var(--border)]">
-                      <span
-                        className="h-10 w-10 rounded-[10px] grid place-items-center shrink-0 border border-[var(--border)]"
-                        style={{ background: 'var(--surface-2)' }}
-                      >
-                        <ProductShot kind="toner" banned={slide.id === 'clone'} size={32} />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-[12.5px] font-semibold text-[var(--text)] truncate">
-                          {slide.product}
-                        </p>
-                        <p className="t-mono text-[10px] text-[var(--text-3)] truncate mt-0.5">
-                          {slide.reg}
-                        </p>
-                      </div>
-                    </div>
-
-                    <dl className="mt-2.5 space-y-1.5 text-[11px]">
-                      <div className="flex items-center justify-between gap-2">
-                        <dt className="text-[var(--text-3)]">Serial</dt>
-                        <dd className="t-mono font-medium text-[var(--text)]">{slide.serial}</dd>
-                      </div>
-                      <div className="flex items-center justify-between gap-2">
-                        <dt className="text-[var(--text-3)]">{slide.row2Label}</dt>
-                        <dd className="text-[var(--text)] font-medium truncate">{slide.row2Value}</dd>
-                      </div>
-                      <div className="flex items-center justify-between gap-2">
-                        <dt className="text-[var(--text-3)]">{slide.row3Label}</dt>
-                        <dd className="font-semibold" style={{ color: slide.row3Tone }}>
-                          {slide.row3Value}
-                        </dd>
-                      </div>
-                    </dl>
-                  </div>
-
-                  {/* Custody Trail + Scratch Secret Pill */}
-                  <div className="rounded-[16px] border border-[var(--border)] bg-white px-3 py-2.5">
-                    <div className="flex items-center justify-between text-[10.5px]">
-                      <span className="text-[var(--text-3)]">Scratch secret</span>
-                      <span className="t-mono font-semibold text-[var(--text)] bg-[var(--surface-2)] px-2 py-0.5 rounded-md border border-[var(--border)]">
-                        {slide.id === 'clone' ? '7Q4-K9X-2MP' : '3KD-82M-QX7'}
-                      </span>
-                    </div>
-                    <div className="mt-2.5 flex items-center justify-between text-[10px]">
-                      {['Brand', 'Dist.', 'Shop', slide.id === 'clone' ? 'Clone' : 'Buyer'].map((node, i, arr) => {
-                        const isLast = i === arr.length - 1
-                        const dotColor = isLast ? slide.tone : 'var(--brand)'
-                        return (
-                          <div key={node} className="flex items-center flex-1 last:flex-none">
-                            <div className="flex flex-col items-center gap-1">
-                              <span
-                                className="h-2.5 w-2.5 rounded-full ring-2 ring-white"
-                                style={{ background: dotColor }}
-                              />
-                              <span
-                                className={isLast ? 'font-semibold' : 'text-[var(--text-2)]'}
-                                style={isLast ? { color: slide.tone } : undefined}
-                              >
-                                {node}
-                              </span>
-                            </div>
-                            {!isLast && <span className="h-[1.5px] flex-1 mx-1.5 -mt-3.5 rounded-full bg-[var(--border-strong)]" />}
-                          </div>
-                        )
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Interactive Slide Switcher Dots */}
-                  <div className="mt-auto pt-1 flex items-center justify-center gap-1.5">
-                    {PHONE_SLIDES.map((item, idx) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setSlideIdx(idx)}
-                        aria-label={`Show ${item.headline}`}
-                        className="h-1.5 rounded-full transition-all duration-200"
-                        style={{
-                          width: idx === slideIdx ? 20 : 6,
-                          background: idx === slideIdx ? item.tone : 'var(--border-strong)',
-                        }}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                {/* Bottom App Dock + Home Indicator */}
-                <div className="border-t border-[var(--border)] bg-[var(--surface)] px-3 pt-1.5 pb-1.5">
-                  <div className="grid grid-cols-4 gap-1 text-[9.5px] text-[var(--text-3)]">
-                    {[
-                      { icon: 'home', label: 'Home' },
-                      { icon: 'scan', label: 'Scan', active: true },
-                      { icon: 'camera', label: 'Photo' },
-                      { icon: 'mic', label: 'Report' },
-                    ].map((tb) => (
-                      <div
-                        key={tb.label}
-                        className="flex flex-col items-center gap-0.5 py-1 rounded-[10px]"
-                        style={tb.active ? { background: slide.toneBg, color: slide.tone } : undefined}
-                      >
-                        <Icon name={tb.icon} size={13} strokeWidth={tb.active ? 2.2 : 1.75} />
-                        <span className="font-medium">{tb.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="flex justify-center pt-1.5" aria-hidden="true">
-                    <span className="h-[3.5px] w-[96px] rounded-full bg-black/15" />
-                  </div>
-                </div>
-              </div>
+            {/* Switcher sits on the page, not inside the app */}
+            <div className="mt-4 flex items-center justify-center gap-1.5">
+              {PHONE_SLIDES.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setSlideIdx(idx)}
+                  aria-label={`Show ${item.label}`}
+                  aria-current={idx === slideIdx ? 'true' : undefined}
+                  className="h-1.5 rounded-full transition-all duration-200"
+                  style={{
+                    width: idx === slideIdx ? 22 : 7,
+                    background: idx === slideIdx ? item.tone : 'var(--border-strong)',
+                  }}
+                />
+              ))}
             </div>
           </div>
         </div>

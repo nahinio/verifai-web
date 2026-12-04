@@ -12,7 +12,7 @@ import { evaluate, evaluatePhoto, VERDICT, productById, brandById, batchById, co
 import { taka, dateShort, timeShort, num, bnNum } from '../lib/format'
 import seed from '../data/seed.json'
 
-const TABS = (t) => [
+export const BUYER_TABS = (t) => [
   { id: 'home', icon: 'home', label: t('tabHome') },
   { id: 'scan', icon: 'scan', label: t('tabScan') },
   { id: 'photo', icon: 'camera', label: t('tabPhoto') },
@@ -38,7 +38,7 @@ export default function Buyer() {
   return (
     <MobileShell
       role="buyer"
-      tabs={TABS(t)}
+      tabs={BUYER_TABS(t)}
       tab={tab}
       onTab={(id) => { setTab(id); setFlow(null) }}
       sidePanel={<DemoCodes lang="en" />}
@@ -329,7 +329,7 @@ function Scanner({ t, lang, setFlow, initial }) {
   )
 }
 
-function ProductInfo({ t, lang, serial, setFlow }) {
+export function ProductInfo({ t, lang, serial, setFlow }) {
   const { state } = useDemo()
   const code = codeBySerial(serial)
   const product = productById(code.productId)
@@ -439,7 +439,7 @@ function ClaimScreen({ t, lang, serial, setFlow }) {
   )
 }
 
-function VerdictScreen({ t, lang, result, setFlow, onReport }) {
+export function VerdictScreen({ t, lang, result, setFlow, onReport }) {
   const v = result.verdict
   const { product, brand, batch } = result
 

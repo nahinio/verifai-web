@@ -23,7 +23,7 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        bn: ['"Anek Bangla"', 'Inter', 'sans-serif'],
+        bn: ['"Hind Siliguri"', 'Inter', 'sans-serif'],
         mono: ['"Spline Sans Mono"', 'ui-monospace', 'monospace'],
       },
       borderRadius: { DEFAULT: '12px', xs: '6px', sm: '8px', md: '10px', lg: '16px', xl: '20px' },

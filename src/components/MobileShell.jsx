@@ -29,11 +29,9 @@ export default function MobileShell({ role, children, tabs, tab, onTab, sidePane
   }, [])
 
   const app = (
-    <div className="flex h-full flex-col bg-[var(--bg)] overflow-hidden">
-      <StatusBar lang={lang} />
-      <div className="flex-1 min-h-0 scroll-y">{children}</div>
-      {tabs && <TabBar tabs={tabs} value={tab} onChange={onTab} lang={lang} />}
-    </div>
+    <AppFrame tabs={tabs} tab={tab} onTab={onTab} lang={lang}>
+      {children}
+    </AppFrame>
   )
 
   return (
@@ -50,29 +48,7 @@ export default function MobileShell({ role, children, tabs, tab, onTab, sidePane
           className="hero-tile-grid pointer-events-none absolute inset-0 opacity-60"
           aria-hidden="true"
         />
-        <div
-          className="relative z-10"
-          style={{
-            width: (FRAME_W + BEZEL * 2) * scale,
-            height: (FRAME_H + BEZEL * 2) * scale,
-          }}
-        >
-          <div
-            style={{
-              width: FRAME_W + BEZEL * 2,
-              height: FRAME_H + BEZEL * 2,
-              padding: 8,
-              background: 'linear-gradient(145deg, #252A32 0%, #15181D 100%)',
-              borderRadius: 46,
-              border: '1px solid rgba(255,255,255,0.12)',
-              boxShadow: '0 28px 70px rgba(20,23,28,0.22), 0 6px 18px rgba(20,23,28,0.10)',
-              transform: `scale(${scale})`,
-              transformOrigin: 'top left',
-            }}
-          >
-            <div className="h-full w-full overflow-hidden ring-1 ring-white/10" style={{ borderRadius: 38 }}>{app}</div>
-          </div>
-        </div>
+        <Device scale={scale} className="z-10">{app}</Device>
 
         <aside className="relative z-10 w-[272px] shrink-0 flex flex-col gap-3">
           <Link to="/" className="inline-flex"><Mark size={27} /></Link>
@@ -108,23 +84,79 @@ export default function MobileShell({ role, children, tabs, tab, onTab, sidePane
   )
 }
 
-function StatusBar({ lang }) {
+/**
+ * The app itself: a blank top inset where the device's own clock and battery
+ * live, the screen, and the tab bar. Shared by the real apps and by the
+ * phone shown on the landing page, so the two can never drift apart.
+ */
+function AppFrame({ children, tabs, tab, onTab, lang, device = false }) {
   return (
-    <div className="shrink-0 relative flex items-center justify-between px-6 pt-3 pb-1.5 text-[12.5px] font-semibold tnum" style={{ background: 'var(--bg)' }}>
-      <span className={lang === 'bn' ? 'font-bn font-bold' : ''}>{lang === 'bn' ? '৯:৪১' : '9:41'}</span>
-      <span
-        className="hidden md:block absolute left-1/2 -translate-x-1/2 top-2.5 h-[18px] w-[76px] rounded-full bg-[#181B20]"
-        aria-hidden="true"
-      />
-      <span className="flex items-center gap-1.5" aria-hidden="true">
-        <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1" /><rect x="4.3" y="5" width="3" height="6" rx="1" /><rect x="8.6" y="2.6" width="3" height="8.4" rx="1" /><rect x="12.9" y="0" width="3" height="11" rx="1" /></svg>
-        <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.5" y="0.5" width="18" height="10" rx="3" stroke="currentColor" opacity="0.4" /><rect x="2" y="2" width="14" height="7" rx="1.8" fill="currentColor" /><path d="M20.3 4v3a2 2 0 0 0 0-3z" fill="currentColor" opacity="0.4" /></svg>
-      </span>
+    <div className="flex h-full flex-col bg-[var(--bg)] overflow-hidden">
+      <StatusBar device={device} />
+      <div className="flex-1 min-h-0 scroll-y">{children}</div>
+      {tabs && <TabBar tabs={tabs} value={tab} onChange={onTab} lang={lang} device={device} />}
     </div>
   )
 }
 
-function TabBar({ tabs, value, onChange, lang }) {
+/** The hardware: bezel, corner radius and shadow, scaled as one piece. */
+function Device({ scale, children, className = '', frameH = FRAME_H }) {
+  return (
+    <div
+      className={`relative ${className}`}
+      style={{ width: (FRAME_W + BEZEL * 2) * scale, height: (frameH + BEZEL * 2) * scale }}
+    >
+      <div
+        style={{
+          width: FRAME_W + BEZEL * 2,
+          height: frameH + BEZEL * 2,
+          padding: 8,
+          background: 'linear-gradient(145deg, #252A32 0%, #15181D 100%)',
+          borderRadius: 46,
+          border: '1px solid rgba(255,255,255,0.12)',
+          boxShadow: '0 28px 70px rgba(20,23,28,0.22), 0 6px 18px rgba(20,23,28,0.10)',
+          transform: `scale(${scale})`,
+          transformOrigin: 'top left',
+        }}
+      >
+        <div className="h-full w-full overflow-hidden ring-1 ring-white/10" style={{ borderRadius: 38 }}>
+          {children}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * One of the apps shown as a phone inside a wider page, at any scale. The
+ * frame, the status inset and the tab bar are the same components the real
+ * apps use, so a marketing shot is the product, not a drawing of it.
+ */
+export function PhoneMock({ scale = 0.7, frameH, tabs, tab, onTab, lang = 'en', children, className = '' }) {
+  return (
+    <Device scale={scale} frameH={frameH} className={className}>
+      <AppFrame tabs={tabs} tab={tab} onTab={onTab} lang={lang} device>
+        {children}
+      </AppFrame>
+    </Device>
+  )
+}
+
+function StatusBar({ device = false }) {
+  return (
+    <div
+      className="shrink-0 relative h-[30px] md:h-[34px]"
+      style={{ background: 'var(--bg)' }}
+      aria-hidden="true"
+    >
+      <span
+        className={`${device ? 'block' : 'hidden md:block'} absolute left-1/2 -translate-x-1/2 top-2.5 h-[18px] w-[76px] rounded-full bg-[#181B20]`}
+      />
+    </div>
+  )
+}
+
+function TabBar({ tabs, value, onChange, lang, device = false }) {
   return (
     <nav className="shrink-0 rule-t px-2.5 pt-1.5 pb-1.5" style={{ background: 'var(--surface)' }} aria-label="Sections">
       <ul className="flex">
@@ -150,7 +182,7 @@ function TabBar({ tabs, value, onChange, lang }) {
           )
         })}
       </ul>
-      <div className="hidden md:flex justify-center pt-1.5" aria-hidden="true">
+      <div className={`${device ? 'flex' : 'hidden md:flex'} justify-center pt-1.5`} aria-hidden="true">
         <span className="h-[4px] w-[108px] rounded-full bg-black/15" />
       </div>
     </nav>
