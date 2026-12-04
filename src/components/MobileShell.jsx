@@ -53,30 +53,43 @@ export default function MobileShell({ role, children, tabs, tab, onTab, sidePane
             style={{
               width: FRAME_W + BEZEL * 2,
               height: FRAME_H + BEZEL * 2,
-              padding: BEZEL,
-              background: '#101210',
-              borderRadius: 48,
-              boxShadow: '0 24px 60px rgba(20,23,20,0.22), 0 4px 14px rgba(20,23,20,0.12)',
+              padding: 7,
+              background: '#1C2026',
+              borderRadius: 44,
+              boxShadow: '0 24px 60px rgba(20,23,20,0.20), 0 4px 14px rgba(20,23,20,0.10)',
               transform: `scale(${scale})`,
               transformOrigin: 'top left',
             }}
           >
-            <div className="h-full w-full overflow-hidden" style={{ borderRadius: 38 }}>{app}</div>
+            <div className="h-full w-full overflow-hidden ring-1 ring-white/10" style={{ borderRadius: 37 }}>{app}</div>
           </div>
         </div>
 
-        <aside className="w-[246px] shrink-0 flex flex-col gap-3">
-          <Link to="/" className="inline-flex"><Mark size={20} /></Link>
-          <div className="card p-4">
-            <p className="t-label">Viewing</p>
-            <p className="text-[15px] font-semibold mt-1">{roleDef?.name.en} app</p>
-            <p className="text-[12.5px] text-[var(--text-3)] mt-0.5">{roleDef?.user}</p>
+        <aside className="w-[268px] shrink-0 flex flex-col gap-3">
+          <Link to="/" className="inline-flex"><Mark size={27} /></Link>
+          <div
+            className="rounded-[16px] border p-4"
+            style={{ background: 'var(--surface)', borderColor: 'var(--border)', boxShadow: 'var(--sh-sm)' }}
+          >
+            <div
+              className="rounded-[12px] border p-3 flex items-center gap-3"
+              style={{ background: 'var(--surface-2)', borderColor: 'var(--border)' }}
+            >
+              <span className="h-11 w-11 rounded-[10px] grid place-items-center shrink-0 bg-white border border-[var(--border)] overflow-hidden">
+                <img src={roleDef?.img} alt="" aria-hidden="true" className="h-9 w-9 object-contain" />
+              </span>
+              <div className="min-w-0">
+                <p className="t-label">Viewing</p>
+                <p className="text-[15px] font-semibold mt-0.5 truncate">{roleDef?.name.en} app</p>
+                <p className="text-[12px] text-[var(--text-3)] truncate">{roleDef?.user}</p>
+              </div>
+            </div>
             <div className="mt-3.5 pt-3.5 rule-t flex items-center justify-between">
               <span className="t-label">Language</span>
               <LangToggle lang={lang} setLang={setLang} size="sm" />
             </div>
           </div>
-          <Link to="/portal" className="btn w-full justify-between">
+          <Link to="/portal" className="btn w-full justify-between rounded-[12px]">
             Switch role <Icon name="arrowRight" size={15} />
           </Link>
           {sidePanel}

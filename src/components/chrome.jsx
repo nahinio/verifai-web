@@ -7,16 +7,31 @@ import seed from '../data/seed.json'
 
 /* ---------- Mark ------------------------------------------------------ */
 
-export function Mark({ size = 30, className = '' }) {
-  // The supplied logo already contains the wordmark, so nothing is set beside it.
+export function Mark({ size = 28, className = '' }) {
+  const iconH = Math.round(size * 0.96)
+  const textSz = Math.round(size * 0.86)
+  const gap = Math.max(6, Math.round(size * 0.25))
+
   return (
-    <img
-      src="/logo.png"
-      alt="VerifAi"
-      height={size}
-      style={{ height: size, width: 'auto', display: 'block' }}
-      className={className}
-    />
+    <span
+      className={`inline-flex items-center select-none ${className}`}
+      style={{ gap }}
+    >
+      <img
+        src="/logo.png"
+        alt=""
+        aria-hidden="true"
+        height={iconH}
+        style={{ height: iconH, width: 'auto', display: 'block' }}
+      />
+      <span
+        className="font-bold leading-none tracking-[-0.03em]"
+        style={{ fontSize: textSz }}
+      >
+        <span style={{ color: '#4C4C4C' }}>Verif</span>
+        <span style={{ color: '#44B046' }}>Ai</span>
+      </span>
+    </span>
   )
 }
 
@@ -69,12 +84,12 @@ export function DemoBanner({ lang = 'en', className = '' }) {
 /* ---------- Roles ------------------------------------------------------ */
 
 export const ROLES = [
-  { id: 'buyer', path: '/buyer', kind: 'app', icon: 'user', name: { en: 'Buyer', bn: 'ক্রেতা' }, line: { en: 'Check products, report harm', bn: 'পণ্য যাচাই, ক্ষতির রিপোর্ট' }, user: 'Guest', price: 'Free' },
-  { id: 'shop', path: '/shop', kind: 'app', icon: 'shop', name: { en: 'Shop', bn: 'দোকান' }, line: { en: 'Receive stock, show badge', bn: 'পণ্য গ্রহণ, ব্যাজ দেখান' }, user: 'Rupkotha Cosmetics', price: 'Free' },
-  { id: 'distributor', path: '/distributor', kind: 'app', icon: 'truck', name: { en: 'Distributor', bn: 'পরিবেশক' }, line: { en: 'Scan stock in and out', bn: 'কার্টন গ্রহণ ও প্রেরণ' }, user: 'Padma Distribution', price: 'Free' },
-  { id: 'brand', path: '/brand', kind: 'web', icon: 'building', name: { en: 'Brand and importer', bn: 'ব্র্যান্ড ও আমদানিকারক' }, line: { en: 'Issue codes, see clones', bn: 'কোড ইস্যু, ক্লোন দেখুন' }, user: 'Seoul Glow Imports BD', price: '৳1.80 per label' },
-  { id: 'dgda', path: '/dgda', kind: 'web', icon: 'shield', name: { en: 'Regulator (DGDA)', bn: 'নিয়ন্ত্রক (DGDA)' }, line: { en: 'Monitor, review, publish bans', bn: 'পর্যবেক্ষণ ও নিষেধাজ্ঞা' }, user: 'Inspector, DGDA Dhaka', price: 'Free' },
-  { id: 'admin', path: '/admin', kind: 'web', icon: 'settings', name: { en: 'Admin', bn: 'অ্যাডমিন' }, line: { en: 'Run the platform', bn: 'প্ল্যাটফর্ম পরিচালনা' }, user: 'VerifAi Ops', price: 'Internal' },
+  { id: 'buyer', path: '/buyer', kind: 'app', icon: 'user', img: '/flow/user-cut.png', accent: 'var(--brand)', tint: 'var(--brand-tint)', name: { en: 'Buyer', bn: 'ক্রেতা' }, line: { en: 'Check products, report harm', bn: 'পণ্য যাচাই, ক্ষতির রিপোর্ট' }, user: 'Guest', price: 'Free' },
+  { id: 'shop', path: '/shop', kind: 'app', icon: 'shop', img: '/how/2.png', accent: 'var(--warn)', tint: 'var(--warn-tint)', name: { en: 'Shop', bn: 'দোকান' }, line: { en: 'Receive stock, show badge', bn: 'পণ্য গ্রহণ, ব্যাজ দেখান' }, user: 'Rupkotha Cosmetics', price: 'Free' },
+  { id: 'distributor', path: '/distributor', kind: 'app', icon: 'truck', img: '/flow/distributor-cut.png', accent: 'var(--tile-peach-ink)', tint: 'var(--tile-peach)', name: { en: 'Distributor', bn: 'পরিবেশক' }, line: { en: 'Scan stock in and out', bn: 'কার্টন গ্রহণ ও প্রেরণ' }, user: 'Padma Distribution', price: 'Free' },
+  { id: 'brand', path: '/brand', kind: 'web', icon: 'building', img: '/flow/brand-cut.png', accent: 'var(--blue)', tint: 'var(--blue-tint)', name: { en: 'Brand and importer', bn: 'ব্র্যান্ড ও আমদানিকারক' }, line: { en: 'Issue codes, see clones', bn: 'কোড ইস্যু, ক্লোন দেখুন' }, user: 'Seoul Glow Imports BD', price: '৳1.80 per label' },
+  { id: 'dgda', path: '/dgda', kind: 'web', icon: 'shield', img: '/impact/dgda-logo.jpg', accent: 'var(--brand)', tint: 'var(--brand-tint)', name: { en: 'Regulator (DGDA)', bn: 'নিয়ন্ত্রক (DGDA)' }, line: { en: 'Monitor, review, publish bans', bn: 'পর্যবেক্ষণ ও নিষেধাজ্ঞা' }, user: 'Inspector, DGDA Dhaka', price: 'Free' },
+  { id: 'admin', path: '/admin', kind: 'web', icon: 'settings', img: '/how/1.png', accent: 'var(--tile-lav-ink)', tint: 'var(--tile-lav)', name: { en: 'Admin', bn: 'অ্যাডমিন' }, line: { en: 'Run the platform', bn: 'প্ল্যাটফর্ম পরিচালনা' }, user: 'VerifAi Ops', price: 'Internal' },
 ]
 
 export function RoleSwitcher({ current, lang = 'en', compact = false }) {
@@ -101,12 +116,22 @@ export function RoleSwitcher({ current, lang = 'en', compact = false }) {
               <button
                 key={r.id}
                 onClick={() => { setOpen(false); navigate(r.path) }}
-                className="w-full text-left px-3 py-2.5 rounded-[8px] flex items-center gap-3 hover:bg-[var(--surface-3)] transition-colors"
+                className="w-full text-left px-3 py-2 rounded-[10px] flex items-center gap-3 hover:bg-[var(--surface-3)] transition-colors"
                 style={r.id === current ? { background: 'var(--brand-tint)' } : undefined}
               >
-                <Icon name={r.icon} size={16} className="shrink-0 text-[var(--text-3)]" />
+                <span
+                  className="h-8 w-8 rounded-[8px] grid place-items-center shrink-0 overflow-hidden border border-[var(--border)]"
+                  style={{ background: r.tint || 'var(--surface-2)' }}
+                >
+                  <img
+                    src={r.img}
+                    alt=""
+                    aria-hidden="true"
+                    className={r.id === 'dgda' ? 'h-full w-full object-cover rounded-[8px]' : 'h-6 w-6 object-contain'}
+                  />
+                </span>
                 <span className="min-w-0">
-                  <span className="block text-[13px] font-medium truncate">{r.name[lang] || r.name.en}</span>
+                  <span className={`block text-[13px] font-medium truncate ${lang === 'bn' ? 'font-bn' : ''}`}>{r.name[lang] || r.name.en}</span>
                   <span className="block text-[11.5px] text-[var(--text-3)] truncate">{r.user}</span>
                 </span>
               </button>

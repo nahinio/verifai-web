@@ -4,7 +4,6 @@ import Icon from '../components/Icon'
 import ProductShot from '../components/ProductShot'
 import { Mark, LangToggle, ROLES } from '../components/chrome'
 import { HeroLandscape } from '../components/HeroFlow'
-import { MiniCollision } from '../components/art/Blueprint'
 import { useDemo } from '../state/demo'
 import { evaluate, brandById, VERDICT } from '../lib/verify'
 import seed from '../data/seed.json'
@@ -22,10 +21,9 @@ export default function Landing() {
         <HowItWorks />
         <Statement />
         <ChainTrust />
-        <Anatomy />
         <Features />
         <Impact />
-        <Cta />
+        <WatchItWork />
       </main>
       <Footer />
     </div>
@@ -36,8 +34,10 @@ export default function Landing() {
 
 const NAV_LINKS = [
   ['#how', 'How it works'],
+  ['#who', "Who it's for"],
   ['#features', 'Features'],
   ['#impact', 'Impact'],
+  ['#demo', 'Demo'],
 ]
 
 function Nav({ lang, setLang }) {
@@ -57,7 +57,7 @@ function Nav({ lang, setLang }) {
             <Mark size={27} />
           </Link>
 
-          <nav className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-7 lg:gap-9 text-[14.5px] text-[var(--text-2)]">
+          <nav className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-4 lg:gap-7 text-[13.5px] lg:text-[14.5px] text-[var(--text-2)] whitespace-nowrap">
             {NAV_LINKS.map(([href, label]) => (
               <a key={href} href={href} className="hover:text-[var(--text)] transition-colors">
                 {label}
@@ -933,7 +933,7 @@ const CHAIN_LIST = [
 
 function ChainTrust() {
   return (
-    <section className="relative overflow-hidden py-16 lg:py-20" style={{ background: 'var(--bg)' }}>
+    <section id="who" className="relative overflow-hidden py-16 lg:py-20" style={{ background: 'var(--bg)' }}>
       {/* Hero-style architectural square grid backdrop */}
       <div
         className="hero-tile-grid pointer-events-none absolute inset-0"
@@ -1006,65 +1006,23 @@ function ChainTrust() {
   )
 }
 
-/* ------------------------------------------------------------ anatomy */
-
-function Anatomy() {
-  return (
-    <section className="rule-t" style={{ background: 'var(--surface)' }}>
-      <div className="max-w-page mx-auto px-5 lg:px-8 py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div>
-          <h2 className="t-head text-[clamp(26px,3.6vw,38px)] max-w-[16ch]">
-            A copy can be printed. A claim cannot.
-          </h2>
-          <p className="mt-5 text-[16px] leading-relaxed text-[var(--text-2)] max-w-[46ch]">
-            Counterfeiters photograph a real pack and reprint it perfectly, serial included. What they
-            cannot reproduce is a claim that has already been spent.
-          </p>
-          <ul className="mt-8 space-y-4">
-            {[
-              ['The first claim wins', 'Whoever scratches and claims first gets Verified. The code is then spent.'],
-              ['The second claim is proof', 'A duplicate claim is not a guess. It is evidence, and it travels instantly.'],
-              ['Nobody has to report it', 'The brand and DGDA see the collision without anyone filing anything.'],
-            ].map(([t, b]) => (
-              <li key={t} className="flex gap-3.5">
-                <span className="h-7 w-7 rounded-full grid place-items-center shrink-0 mt-0.5" style={{ background: 'var(--brand-tint)', color: 'var(--brand)' }}>
-                  <Icon name="check" size={15} strokeWidth={2.6} />
-                </span>
-                <span>
-                  <span className="block text-[15px] font-medium">{t}</span>
-                  <span className="block text-[14px] text-[var(--text-2)] mt-1 leading-relaxed">{b}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="card p-6">
-          <MiniCollision />
-          <p className="text-[13.5px] text-[var(--text-2)] mt-4 leading-relaxed text-center">
-            Serial 000042, claimed in Dhanmondi on 28 November and again in Sylhet on 1 December.
-          </p>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 /* ----------------------------------------------------------- features */
 
-function FeatureCard({ children, title, ai = false }) {
+function FeatureCard({ children, title, summary, num, ai = false }) {
   return (
     <div
-      className="group rounded-[20px] border border-[var(--border)] p-4 sm:p-5 flex flex-col gap-4 transition-colors duration-200 hover:border-[var(--border-strong)]"
-      style={{ background: 'var(--bg-2)' }}
+      tabIndex={0}
+      className="group relative overflow-hidden rounded-[20px] border p-4 sm:p-5 flex flex-col gap-4 transition-all duration-200 hover:border-[#CFE0D3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] cursor-default"
+      style={{ background: '#F3F7F4', borderColor: '#E3ECE5' }}
     >
-      {/* Visual stage with subtle architectural grid backdrop */}
+      {/* Visual stage with clean dotted backdrop */}
       <div
-        className="relative h-[220px] rounded-[14px] border border-[var(--border)]/70 flex items-center justify-center overflow-hidden px-3"
+        className="relative h-[220px] rounded-[14px] border flex items-center justify-center overflow-hidden px-3"
         style={{
-          backgroundColor: 'var(--surface-2)',
-          backgroundImage:
-            'linear-gradient(to right, rgba(20, 23, 28, 0.032) 1px, transparent 1px), linear-gradient(to bottom, rgba(20, 23, 28, 0.032) 1px, transparent 1px)',
-          backgroundSize: '28px 28px',
+          backgroundColor: '#FAFDFB',
+          borderColor: '#E7EFE9',
+          backgroundImage: 'radial-gradient(rgba(21, 128, 61, 0.14) 1px, transparent 1px)',
+          backgroundSize: '14px 14px',
         }}
       >
         {ai && (
@@ -1073,16 +1031,53 @@ function FeatureCard({ children, title, ai = false }) {
             style={{ background: 'var(--brand-tint)', color: 'var(--brand)' }}
           >
             <Icon name="sparkle" size={10} />
-            AI
+            AI Features
           </span>
         )}
         {children}
       </div>
 
       {/* Crisp 2-line title */}
-      <h3 className="t-sub text-[19px] sm:text-[20px] leading-[1.24] text-[var(--text)] px-1.5 pb-1">
+      <h3 className="t-sub text-[18.5px] sm:text-[19.5px] leading-[1.24] text-[var(--text)] px-1.5 pb-1">
         {title}
       </h3>
+
+      {/* Full-card pure white hover overlay with short explanation */}
+      <div
+        className="absolute inset-0 z-30 rounded-[20px] bg-white p-6 sm:p-7 flex flex-col justify-between opacity-0 pointer-events-none transition-all duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
+        style={{ boxShadow: '0 14px 32px rgba(20, 23, 28, 0.08)' }}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <span className="t-mono text-[12px] font-medium text-[var(--text-3)]">
+            {num}
+          </span>
+          {ai ? (
+            <span
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold tracking-[0.02em]"
+              style={{ background: 'var(--brand-tint)', color: 'var(--brand)' }}
+            >
+              <Icon name="sparkle" size={10} />
+              AI Features
+            </span>
+          ) : (
+            <span className="h-2 w-2 rounded-full" style={{ background: 'var(--brand)' }} />
+          )}
+        </div>
+
+        <div className="my-auto">
+          <h3 className="t-sub text-[20px] sm:text-[21px] leading-[1.24] text-[var(--text)]">
+            {title}
+          </h3>
+          <p className="mt-3.5 text-[15px] sm:text-[15.5px] leading-[1.58] text-[var(--text-2)]">
+            {summary}
+          </p>
+        </div>
+
+        <div className="pt-3 border-t border-[var(--border)] flex items-center gap-2 text-[12px] font-medium" style={{ color: 'var(--brand)' }}>
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'var(--brand)' }} />
+          VerifAi safeguard
+        </div>
+      </div>
     </div>
   )
 }
@@ -1109,7 +1104,7 @@ function Features() {
             style={{ boxShadow: 'var(--sh-sm)' }}
           >
             <span className="h-2 w-2 rounded-full" style={{ background: 'var(--brand)' }} />
-            Features
+            Features at a glance
           </span>
           <h2 className="t-display mt-4 text-[clamp(28px,3.8vw,46px)] leading-[1.08] tracking-[-0.036em] text-[var(--text)]">
             AI reads.{' '}
@@ -1120,7 +1115,11 @@ function Features() {
         {/* 2 rows x 3 columns */}
         <div className="mt-12 sm:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {/* 1. Scan & Claim Verification */}
-          <FeatureCard title={<>Scan &amp; Claim<br />Verification</>}>
+          <FeatureCard
+            num="01"
+            title={<>Scan &amp; Claim<br />Verification</>}
+            summary="Each code works only once. A copied label gets caught."
+          >
             <div className="relative w-full flex flex-col items-center">
               <FeaturePanel>
                 <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
@@ -1160,7 +1159,11 @@ function Features() {
           </FeatureCard>
 
           {/* 2. End-to-End Supply-Chain Tracking */}
-          <FeatureCard title={<>End-to-End<br />Supply-Chain Tracking</>}>
+          <FeatureCard
+            num="02"
+            title={<>End-to-End<br />Supply-Chain Tracking</>}
+            summary="Every real pack is scanned at each stop, so we know its path."
+          >
             <div className="relative w-full flex flex-col items-center">
               <span
                 className="relative z-20 -mb-2.5 self-start ml-1 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold border"
@@ -1204,8 +1207,13 @@ function Features() {
             </div>
           </FeatureCard>
 
-          {/* 3. Multimodal Vision AI */}
-          <FeatureCard ai title={<>Multimodal<br />Vision AI</>}>
+          {/* 3. Vision AI reads labels from a photo */}
+          <FeatureCard
+            ai
+            num="03"
+            title={<>Vision AI reads<br />labels from a photo</>}
+            summary="No code? Just take a photo. AI reads the label for you."
+          >
             <FeaturePanel className="mt-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold text-[13px] text-[var(--text)]">Label read</span>
@@ -1240,8 +1248,13 @@ function Features() {
             </FeaturePanel>
           </FeatureCard>
 
-          {/* 4. Bangla Voice AI Agent */}
-          <FeatureCard ai title={<>Bangla<br />Voice AI Agent</>}>
+          {/* 4. Voice AI turns Bangla into reports */}
+          <FeatureCard
+            ai
+            num="04"
+            title={<>Voice AI turns<br />Bangla into reports</>}
+            summary="Just say what went wrong, in Bangla. We handle the rest."
+          >
             <div className="relative w-full flex flex-col items-center mt-2">
               <FeaturePanel className="space-y-1.5">
                 <div
@@ -1291,9 +1304,17 @@ function Features() {
             </div>
           </FeatureCard>
 
-          {/* 5. RAG Answers with Sources */}
-          <FeatureCard ai title={<>RAG Answers<br />with Sources</>}>
+          {/* 5. RAG answers on WhatsApp, SMS, & Portal, with sources */}
+          <FeatureCard
+            ai
+            num="05"
+            title={<>RAG answers on WhatsApp,<br />SMS, &amp; Portal, with sources</>}
+            summary="Ask from any phone, even a button phone. Get answers from official notices."
+          >
             <FeaturePanel className="mt-3 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[10.5px] font-medium text-[var(--text-3)]">WhatsApp · SMS · Portal</span>
+              </div>
               <div
                 className="font-bn ml-auto rounded-[11px] rounded-tr-[4px] px-3 py-1.5 text-[12px] text-white w-fit max-w-[84%]"
                 style={{ background: 'var(--brand)' }}
@@ -1318,8 +1339,13 @@ function Features() {
             </FeaturePanel>
           </FeatureCard>
 
-          {/* 6. AI Risk Scoring & Hotspots */}
-          <FeatureCard ai title={<>AI Risk Scoring<br />&amp; Hotspots</>}>
+          {/* 6. AI shows where fakes are spreading */}
+          <FeatureCard
+            ai
+            num="06"
+            title={<>AI shows where<br />fakes are spreading</>}
+            summary="Shows where fakes keep appearing, so DGDA knows where to look."
+          >
             <FeaturePanel className="mt-3">
               <div className="flex items-center justify-between pb-2 border-b border-[var(--border)]">
                 <span className="font-semibold text-[13px] text-[var(--text)]">Inspect first</span>
@@ -1355,8 +1381,8 @@ function Features() {
         </div>
 
         {/* Quiet boundary note preserving VerifAi's verification principle */}
-        <p className="mt-8 text-center text-[13px] text-[var(--text-3)] max-w-[66ch] mx-auto">
-          VerifAi checks registration, custody, and recall notices — it never claims a product is lab-safe.
+        <p className="mt-8 text-center text-[13px] text-[var(--text-3)] sm:whitespace-nowrap">
+          VerifAi checks registration, custody, and recall notices; it never claims a product is lab-safe.
         </p>
       </div>
     </section>
@@ -1366,61 +1392,148 @@ function Features() {
 /* ------------------------------------------------------------- impact */
 
 const SDG = [
-  { n: 3, title: 'Good health and wellbeing', target: 'Target 3.9', body: 'Fewer illnesses from hazardous chemicals.', color: '#4C9F38' },
-  { n: 12, title: 'Responsible consumption', target: 'Target 12.4', body: 'Sound management of chemicals across their life cycle.', color: '#BF8B2E' },
-  { n: 9, title: 'Industry and innovation', target: 'Target 9.3', body: 'Small retailers brought into a formal system.', color: '#FD6925' },
-  { n: 16, title: 'Strong institutions', target: 'Target 16.6', body: 'Decisions written into a record that cannot be altered.', color: '#00689D' },
+  {
+    n: 3,
+    img: '/impact/sdg-3.png',
+    title: 'Good health and wellbeing',
+    target: 'Target 3.9',
+    body: 'Fewer illnesses from fake and toxic cosmetics.',
+    metric: 'Copies caught by 2nd sale · 100%',
+    color: '#4C9F38',
+    tint: '#EAF5E7',
+  },
+  {
+    n: 12,
+    img: '/impact/sdg-12.png',
+    title: 'Responsible consumption',
+    target: 'Target 12.4',
+    body: 'Mercury products tracked and pulled from shelves.',
+    metric: 'Ban to shelf · < 1 hour',
+    color: '#B8821E',
+    tint: '#FCF4E3',
+  },
+  {
+    n: 16,
+    img: '/impact/sdg-16.png',
+    title: 'Strong institutions',
+    target: 'Target 16.6',
+    body: "Every ban, recall and alert on a record that can't be altered.",
+    metric: 'Decisions logged · 100%',
+    color: '#00689D',
+    tint: '#E7F2F8',
+  },
 ]
 
 function Impact() {
   return (
     <section id="impact" className="rule-t" style={{ background: 'var(--surface)' }}>
-      <div className="max-w-page mx-auto px-5 lg:px-8 py-20 lg:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-12 lg:gap-16">
-          <div>
-            <h2 className="t-head text-[clamp(27px,4vw,42px)] max-w-[18ch]">Built against four UN goals</h2>
-            <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {SDG.map((s) => (
-                <li key={s.n} className="card p-5 flex gap-4">
-                  <span
-                    className="h-12 w-12 rounded-[10px] grid place-items-center shrink-0 text-[19px] font-bold text-white"
-                    style={{ background: s.color }}
-                    aria-hidden="true"
-                  >
-                    {s.n}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-[11.5px] font-medium" style={{ color: s.color }}>{s.target}</span>
-                    <span className="block text-[15px] font-semibold mt-0.5 leading-snug">{s.title}</span>
-                    <span className="block text-[13px] text-[var(--text-2)] mt-1.5 leading-relaxed">{s.body}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <div className="max-w-[1200px] mx-auto px-5 lg:px-8 py-20 lg:py-24">
+        {/* Header centered to match HowItWorks, ChainTrust & Features */}
+        <div className="max-w-[780px] mx-auto text-center">
+          <span
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[13px] sm:text-[13.5px] font-semibold border border-[var(--border-strong)] bg-[var(--bg)] text-[var(--text)]"
+            style={{ boxShadow: 'var(--sh-sm)' }}
+          >
+            <span className="h-2 w-2 rounded-full" style={{ background: 'var(--brand)' }} />
+            Impact
+          </span>
+          <h2 className="t-display mt-4 text-[clamp(27px,3.6vw,42px)] leading-[1.1] tracking-[-0.034em] text-[var(--text)]">
+            Designed around three UN Sustainable Development Goals, with{' '}
+            <span style={{ color: 'var(--brand)' }}>impact we can measure</span>.
+          </h2>
+        </div>
 
-          <aside className="card p-7 self-start">
-            <span className="h-12 w-12 rounded-[12px] grid place-items-center" style={{ background: 'var(--blue-tint)', color: 'var(--blue)' }}>
-              <Icon name="shield" size={23} />
-            </span>
-            <h3 className="t-sub text-[19px] mt-5">Working with DGDA</h3>
-            <p className="text-[14px] text-[var(--text-2)] mt-3 leading-relaxed">
-              The Directorate General of Drug Administration licenses cosmetics in Bangladesh. VerifAi is
-              built around its registry rather than beside it.
-            </p>
-            <ul className="mt-6 space-y-3">
-              {[
-                'Registration numbers checked at the source',
-                'Bans published once, live everywhere',
-                'Every decision written to an audit chain',
-              ].map((t) => (
-                <li key={t} className="flex gap-2.5 text-[13.5px] text-[var(--text-2)]">
-                  <Icon name="check" size={15} className="shrink-0 mt-0.5" style={{ color: 'var(--brand)' }} strokeWidth={2.4} />
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <p className="t-mono text-[11px] mt-6 pt-5 rule-t text-[var(--text-3)]">
+        <div className="mt-10 lg:mt-12 grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-6 lg:gap-8 items-stretch">
+          {/* Left: 3 UN SDG cards with official SDG tiles & measurable metrics */}
+          <ul className="flex flex-col gap-4 justify-between">
+            {SDG.map((s) => (
+              <li
+                key={s.n}
+                className="card p-5 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 transition-colors duration-200 hover:border-[var(--border-strong)]"
+              >
+                <img
+                  src={s.img}
+                  alt={`UN SDG ${s.n}: ${s.title}`}
+                  className="h-16 w-16 sm:h-[72px] sm:w-[72px] rounded-[12px] object-cover shrink-0 shadow-sm select-none"
+                  loading="lazy"
+                  decoding="async"
+                />
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span
+                      className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
+                      style={{ background: s.tint, color: s.color }}
+                    >
+                      {s.target}
+                    </span>
+                    <span
+                      className="t-mono inline-flex items-center px-2.5 py-0.5 rounded-[7px] text-[11px] font-medium border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)]"
+                    >
+                      {s.metric}
+                    </span>
+                  </div>
+
+                  <h3 className="t-sub text-[16px] sm:text-[16.5px] mt-2 text-[var(--text)]">
+                    {s.title}
+                  </h3>
+                  <p className="text-[13.5px] text-[var(--text-2)] mt-1 leading-relaxed">
+                    {s.body}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          {/* Right: Working with DGDA panel with official DGDA logo */}
+          <aside
+            className="rounded-[18px] border border-[var(--border)] p-6 sm:p-7 flex flex-col justify-between"
+            style={{ background: '#F3F7F4', borderColor: '#E3ECE5', boxShadow: 'var(--sh-sm)' }}
+          >
+            <div>
+              <div className="flex items-center gap-4">
+                <img
+                  src="/impact/dgda-logo.jpg"
+                  alt="Directorate General of Drug Administration (DGDA) logo"
+                  className="h-14 w-14 rounded-full object-cover border border-[var(--border-strong)] bg-white p-0.5 shrink-0 shadow-sm select-none"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="min-w-0">
+                  <span className="t-mono text-[10.5px] uppercase tracking-[0.06em] font-semibold" style={{ color: 'var(--brand)' }}>
+                    National regulator
+                  </span>
+                  <h3 className="t-sub text-[20px] mt-0.5 text-[var(--text)]">
+                    Designed for DGDA
+                  </h3>
+                </div>
+              </div>
+
+              <p className="text-[14px] text-[var(--text-2)] mt-5 leading-relaxed">
+                The Directorate General of Drug Administration licenses cosmetics in Bangladesh. VerifAi is
+                designed to work with its registry, not beside it.
+              </p>
+
+              <ul className="mt-6 space-y-3">
+                {[
+                  'Registration numbers checked at the source',
+                  'Bans published once, live everywhere',
+                  'Every decision written to an audit chain',
+                ].map((t) => (
+                  <li key={t} className="flex gap-2.5 text-[13.5px] text-[var(--text-2)]">
+                    <span
+                      className="h-5 w-5 rounded-full grid place-items-center shrink-0 mt-0.5"
+                      style={{ background: 'var(--brand-tint)', color: 'var(--brand)' }}
+                    >
+                      <Icon name="check" size={12} strokeWidth={2.6} />
+                    </span>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <p className="t-mono text-[11px] mt-6 pt-5 border-t border-[#DCE6DE] text-[var(--text-3)]">
               Demo build. Not an endorsement by DGDA or BSTI.
             </p>
           </aside>
@@ -1430,56 +1543,205 @@ function Impact() {
   )
 }
 
-/* ---------------------------------------------------------------- cta */
+/* ------------------------------------------------------- watch it work */
 
-function Cta() {
+const DEMO_YOUTUBE_ID = 'M7lc1UVf-VE'
+
+function WatchItWork() {
+  const [playing, setPlaying] = useState(false)
+
   return (
-    <section className="rule-t" style={{ background: 'var(--bg-2)' }}>
-      <div className="max-w-page mx-auto px-5 lg:px-8 py-20 lg:py-24">
-        <div className="text-center max-w-[46ch] mx-auto">
-          <h2 className="t-head text-[clamp(27px,4vw,42px)]">Pick a portal and try it</h2>
-          <p className="mt-4 text-[16px] text-[var(--text-2)] leading-relaxed">
-            Six roles, one shared demo state. An action in one shows up in the others.
-          </p>
-        </div>
+    <section id="demo" className="relative z-10 overflow-x-clip rule-t" style={{ background: 'transparent' }}>
+      {/* Upper light sage band (~60% height) matching landing palette; lower band stays pure white */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[62%] border-b border-[#E5ECE6]"
+        style={{ background: '#F3F7F4' }}
+        aria-hidden="true"
+      >
+        <div
+          className="hero-tile-grid absolute inset-0"
+          style={{
+            maskImage: 'radial-gradient(ellipse 85% 80% at 50% 45%, rgba(0,0,0,0.85) 20%, transparent 100%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 85% 80% at 50% 45%, rgba(0,0,0,0.85) 20%, transparent 100%)',
+          }}
+        />
+      </div>
+      {/* Pure white lower half matching Footer seamlessly */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-[62%] bottom-10 lg:bottom-14 bg-white"
+        aria-hidden="true"
+      />
 
-        <ul className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {ROLES.map((r) => (
-            <li key={r.id}>
-              <Link to={r.path} className="card p-5 flex flex-col h-full hover:shadow transition-shadow">
-                <span className="flex items-center justify-between">
-                  <span className="h-10 w-10 rounded-[11px] grid place-items-center" style={{ background: 'var(--surface-3)', color: 'var(--text-2)' }}>
-                    <Icon name={r.icon} size={19} />
-                  </span>
-                  <span className="chip" style={{ background: 'var(--surface-3)', color: 'var(--text-3)' }}>{r.price}</span>
-                </span>
-                <span className="t-sub text-[16.5px] mt-4">{r.name.en}</span>
-                <span className="text-[13.5px] text-[var(--text-2)] mt-1">{r.line.en}</span>
-                <span className="mt-auto pt-4 flex items-center gap-1.5 text-[13px]" style={{ color: 'var(--brand)' }}>
-                  Open <Icon name="arrowRight" size={14} />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <div className="relative z-10 max-w-[1060px] mx-auto px-5 lg:px-8 pt-16 sm:pt-20 lg:pt-24 pb-4 sm:pb-6">
+        <div className="relative">
+          {/* Rounded-square circuit path: right of Watch it work -> Watch demo reel -> left -> behind video -> right -> Try the demo */}
+          <svg
+            viewBox="0 0 1000 845"
+            preserveAspectRatio="none"
+            className="hidden lg:block pointer-events-none absolute inset-0 w-full h-full z-0"
+            fill="none"
+            aria-hidden="true"
+          >
+            {/* Segment 1: Watch it work -> rounded corner -> Watch demo reel */}
+            <path
+              d="M 656 76 H 896 Q 920 76 920 100 V 193 Q 920 217 896 217 H 588"
+              stroke="#C8D9CC"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <path
+              d="M 656 76 H 896 Q 920 76 920 100 V 193 Q 920 217 896 217 H 588"
+              stroke="var(--brand)"
+              strokeWidth="1.6"
+              strokeDasharray="6 10"
+              strokeLinecap="round"
+              opacity="0.55"
+              className="animate-flow-dash motion-reduce:animate-none"
+            />
+            <circle cx="656" cy="76" r="3.5" fill="var(--brand)" stroke="#FFFFFF" strokeWidth="1.5" />
 
-        <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
-          {[
-            ['Buyers, shops, DGDA', 'Free', 'No account needed to check a product.'],
-            ['Brands', '৳1.80', 'Per coded label, printed by an approved printer.'],
-            ['Pro dashboard', '৳5,000', 'Per month. Clone alerts, recalls, API access.'],
-          ].map(([who, amount, note]) => (
-            <div key={who} className="card p-6">
-              <p className="t-label">{who}</p>
-              <p className="t-display text-[32px] mt-3">{amount}</p>
-              <p className="text-[13.5px] text-[var(--text-2)] mt-2 leading-relaxed">{note}</p>
+            {/* Segment 2: Watch demo reel -> left -> straight behind video card -> right -> Try the demo */}
+            <path
+              d="M 412 217 H 98 Q 74 217 74 241 V 476 Q 74 500 98 500 H 900 Q 924 500 924 524 V 778 Q 924 802 900 802 H 801"
+              stroke="#C8D9CC"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <path
+              d="M 412 217 H 98 Q 74 217 74 241 V 476 Q 74 500 98 500 H 900 Q 924 500 924 524 V 778 Q 924 802 900 802 H 801"
+              stroke="var(--brand)"
+              strokeWidth="1.7"
+              strokeDasharray="6 10"
+              strokeLinecap="round"
+              opacity="0.6"
+              className="animate-flow-dash motion-reduce:animate-none"
+            />
+            <circle cx="801" cy="802" r="4" fill="var(--brand)" stroke="#FFFFFF" strokeWidth="2" />
+          </svg>
+
+          {/* Centered header with Demo badge (camera icon removed) */}
+          <div className="relative z-10 max-w-[54ch] mx-auto text-center">
+            <span
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[13px] sm:text-[13.5px] font-semibold border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)]"
+              style={{ boxShadow: 'var(--sh-sm)' }}
+            >
+              <span className="h-2 w-2 rounded-full" style={{ background: 'var(--brand)' }} />
+              Demo
+            </span>
+
+            <h2 className="t-display mt-4 text-[clamp(30px,4vw,48px)] leading-[1.08] tracking-[-0.036em] text-[var(--text)]">
+              Watch it <span style={{ color: 'var(--brand)' }}>work</span>
+            </h2>
+            <p className="mt-3.5 text-[16px] sm:text-[17.5px] leading-relaxed text-[var(--text-2)] max-w-[46ch] mx-auto">
+              Scan, snap, speak. Watch every way VerifAi catches what shouldn&rsquo;t be sold.
+            </p>
+
+            <div className="mt-6 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setPlaying(true)}
+                className="btn btn-primary rounded-full h-[42px] px-6 text-[13.5px] font-semibold"
+              >
+                {playing ? 'Playing demo' : 'Watch demo reel'}
+                <Icon name="arrowRight" size={14} />
+              </button>
             </div>
-          ))}
-        </div>
+          </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-          <Link to="/buyer" className="btn btn-primary btn-lg">Try the buyer app</Link>
-          <Link to="/portal" className="btn btn-lg">See all portals</Link>
+          {/* Rounded-square video card straddling the sage / white horizon */}
+          <div
+            className="relative z-10 mt-10 sm:mt-12 mx-auto max-w-[740px] rounded-[24px] border border-[#DCE6DE] bg-[var(--surface)] p-2"
+            style={{ boxShadow: '0 22px 54px rgba(20, 23, 28, 0.10), 0 2px 8px rgba(20, 23, 28, 0.04)' }}
+          >
+            <div className="relative aspect-video w-full overflow-hidden rounded-[18px] bg-[#EEF5F0]">
+              {playing ? (
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${DEMO_YOUTUBE_ID}?autoplay=1&rel=0`}
+                  title="VerifAi product demo video"
+                  className="absolute inset-0 h-full w-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setPlaying(true)}
+                  aria-label="Play VerifAi demo video"
+                  className="group relative h-full w-full text-left focus-visible:outline-none"
+                  style={{
+                    backgroundColor: '#EEF5F0',
+                    backgroundImage: 'radial-gradient(rgba(21, 128, 61, 0.16) 1.1px, transparent 1.1px)',
+                    backgroundSize: '18px 18px',
+                  }}
+                >
+                  {/* Light preview UI motif inside the video cover */}
+                  <div className="pointer-events-none absolute inset-0 flex items-center justify-between px-6 sm:px-12 opacity-90">
+                    <div
+                      className="hidden sm:flex flex-col gap-2 rounded-[14px] border border-[#DCE6DE] bg-white/90 px-4 py-3 text-[12px]"
+                      style={{ boxShadow: 'var(--sh)' }}
+                    >
+                      <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: 'var(--brand)' }}>
+                        <Icon name="check" size={13} strokeWidth={2.6} /> QR Verified
+                      </span>
+                      <span className="t-mono text-[11px] text-[var(--text-3)]">VFA-HB2611A-000101</span>
+                    </div>
+
+                    <div
+                      className="hidden sm:flex flex-col gap-2 rounded-[14px] border border-[#DCE6DE] bg-white/90 px-4 py-3 text-[12px]"
+                      style={{ boxShadow: 'var(--sh)' }}
+                    >
+                      <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: 'var(--danger-strong)' }}>
+                        <Icon name="alert" size={13} strokeWidth={2.3} /> Clone caught
+                      </span>
+                      <span className="t-mono text-[11px] text-[var(--text-3)]">Sylhet · Alert sent</span>
+                    </div>
+                  </div>
+
+                  {/* Centered white circular Play button */}
+                  <span
+                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[72px] w-[72px] sm:h-[82px] sm:w-[82px] rounded-full bg-white grid place-items-center transition-transform duration-200 group-hover:scale-110"
+                    style={{ boxShadow: '0 14px 36px rgba(20, 23, 28, 0.16)' }}
+                  >
+                    <svg viewBox="0 0 24 24" className="w-7 h-7 sm:w-8 sm:h-8 translate-x-0.5" fill="var(--brand)" aria-hidden="true">
+                      <path d="M7.5 5.2v13.6c0 .7.8 1.2 1.4.8l10.6-6.8c.6-.4.6-1.2 0-1.6L8.9 4.4c-.6-.4-1.4.1-1.4.8z" />
+                    </svg>
+                  </span>
+
+                  {/* Light corner labels */}
+                  <span className="absolute bottom-4 left-4 sm:bottom-5 sm:left-5 rounded-full border border-[#DCE6DE] bg-white/95 px-3 py-1 text-[11.5px] font-semibold text-[var(--text)]" style={{ boxShadow: 'var(--sh-sm)' }}>
+                    Demo Reel
+                  </span>
+                  <span className="t-mono absolute bottom-4 right-4 sm:bottom-5 sm:right-5 rounded-full border border-[#DCE6DE] bg-white/95 px-3 py-1 text-[11.5px] font-medium text-[var(--text-2)]" style={{ boxShadow: 'var(--sh-sm)' }}>
+                    01:45
+                  </span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Closing CTA card below the video receiving the sweeping flow line -> routes to /portal */}
+          <div className="relative z-10 mt-10 sm:mt-12 mx-auto max-w-[600px]">
+            <div
+              className="rounded-[20px] border border-[#DCE6DE] bg-[var(--surface)] px-5 py-4 sm:px-7 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-4"
+              style={{ boxShadow: '0 14px 36px rgba(20, 23, 28, 0.06), 0 1px 3px rgba(20, 23, 28, 0.04)' }}
+            >
+              <div className="text-center sm:text-left">
+                <p className="t-sub text-[16px] text-[var(--text)]">
+                  Ready to explore all six roles?
+                </p>
+                <p className="text-[13px] text-[var(--text-2)] mt-0.5">
+                  Buyer, Shop, Distributor, Brand &amp; DGDA in one shared live state.
+                </p>
+              </div>
+              <Link
+                to="/portal"
+                className="btn btn-primary rounded-full h-[46px] px-6 text-[14.5px] font-semibold shrink-0"
+              >
+                Try the demo
+                <Icon name="arrowRight" size={15} />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1489,37 +1751,104 @@ function Cta() {
 /* ------------------------------------------------------------- footer */
 
 function Footer() {
+  const worldPin = (
+    <div
+      className="absolute z-20 h-0 w-0"
+      style={{ left: '73.1%', top: '46.8%' }}
+    >
+      <svg
+        viewBox="0 0 26 34"
+        className="absolute left-1/2 bottom-0 -translate-x-1/2 w-[28px] h-[36px]"
+        fill="none"
+        aria-hidden="true"
+        style={{ filter: 'drop-shadow(0 4px 10px rgba(178,47,35,0.28))' }}
+      >
+        <path
+          d="M13 33.2S24.4 21.3 24.4 13.1C24.4 6.3 19.3 1 13 1S1.6 6.3 1.6 13.1C1.6 21.3 13 33.2 13 33.2Z"
+          fill="#DC2626"
+          stroke="#FFFFFF"
+          strokeWidth="2.2"
+        />
+        <circle cx="13" cy="12.8" r="4.2" fill="#FFFFFF" />
+      </svg>
+
+      <div
+        className="absolute bottom-[44px] left-1/2 -translate-x-[62%] whitespace-nowrap rounded-[14px] border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-left"
+        style={{ boxShadow: '0 10px 26px rgba(20, 23, 28, 0.13)' }}
+      >
+        <p className="flex items-center gap-2 text-[14px] sm:text-[15px] font-semibold leading-snug text-[var(--text)]">
+          <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ background: '#DC2626' }} />
+          Starting in Bangladesh.
+        </p>
+        <p className="mt-0.5 pl-[18px] text-[14px] sm:text-[15px] font-semibold leading-snug" style={{ color: 'var(--brand)' }}>
+          Built for the world.
+        </p>
+      </div>
+    </div>
+  )
+
   return (
-    <footer className="rule-t" style={{ background: 'var(--surface)' }}>
-      <div className="max-w-page mx-auto px-5 lg:px-8 py-14">
-        <div className="grid grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-10">
-          <div className="col-span-2 lg:col-span-1">
+    <footer
+      className="relative z-0 -mt-10 lg:-mt-14 overflow-hidden bg-white"
+    >
+      {/* Dotted world map shifted right with a clean white edge feather, seamless with WatchItWork above */}
+      <div
+        className="hidden lg:flex pointer-events-none absolute inset-y-0 right-0 z-0 items-center justify-end pr-4 xl:pr-10 pt-8"
+        aria-hidden="true"
+      >
+        <div className="relative w-[780px] xl:w-[880px]">
+          <img
+            src="/world-dots.png"
+            alt=""
+            className="block w-full h-auto select-none opacity-65"
+            loading="lazy"
+            decoding="async"
+          />
+          <div
+            className="absolute inset-y-0 left-0 w-[26%]"
+            style={{
+              background: 'linear-gradient(to right, #FFFFFF 0%, rgba(255,255,255,0) 100%)',
+            }}
+          />
+          {worldPin}
+        </div>
+      </div>
+
+      <div className="relative z-10 max-w-[1200px] mx-auto px-5 lg:px-8 pt-24 pb-16 lg:pt-28 lg:pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-10 items-center">
+          {/* Left side: VerifAi mark, tagline & footer navigation columns */}
+          <div>
             <Mark size={30} />
-            <p className="text-[14px] text-[var(--text-2)] mt-4 leading-relaxed max-w-[34ch]">
+            <p className="text-[14.5px] text-[var(--text-2)] mt-4 leading-relaxed max-w-[36ch]">
               Check what you buy. Stop what should not be sold.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <span className="chip" style={{ background: 'var(--blue-tint)', color: 'var(--blue)' }}>
-                <span className="chip-dot" /> Synthetic demo data
-              </span>
-              <span className="chip" style={{ background: 'var(--surface-3)', color: 'var(--text-3)' }}>Round 1 entry</span>
+
+            <div className="mt-8 grid grid-cols-3 gap-6 sm:gap-8">
+              <FootCol title="Apps" links={ROLES.filter((r) => r.kind === 'app').map((r) => [r.name.en, r.path])} />
+              <FootCol title="Portals" links={ROLES.filter((r) => r.kind === 'web').map((r) => [r.name.en, r.path])} />
+              <FootCol
+                title="About"
+                links={[['How it works', '#how'], ["Who it's for", '#who'], ['Features', '#features'], ['Impact', '#impact'], ['Demo', '#demo']]}
+              />
             </div>
           </div>
 
-          <FootCol title="Apps" links={ROLES.filter((r) => r.kind === 'app').map((r) => [r.name.en, r.path])} />
-          <FootCol title="Portals" links={ROLES.filter((r) => r.kind === 'web').map((r) => [r.name.en, r.path])} />
-          <FootCol
-            title="About"
-            links={[['How it works', '#how'], ['Features', '#features'], ['Impact', '#impact'], ['Demo stories', '/portal']]}
-          />
+          {/* Right side spacer on lg+ so Bangladesh pin & callout stay unobstructed over the map */}
+          <div className="hidden lg:block min-h-[260px]" aria-hidden="true" />
         </div>
 
-        <div className="mt-12 pt-7 rule-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="text-[13px] text-[var(--text-3)] max-w-[62ch] leading-relaxed">
-            Every brand, shop, person and registration number here is fictional. The banned product list is
-            drawn from public BSTI notices.
-          </p>
-          <p className="text-[13px] text-[var(--text-3)] shrink-0">Aethermind, 2026</p>
+        {/* Mobile / tablet dotted world map below links (< lg) */}
+        <div className="lg:hidden relative mt-10 pt-8">
+          <div className="relative w-full">
+            <img
+              src="/world-dots.png"
+              alt="Dotted world map highlighting VerifAi starting in Bangladesh"
+              className="block w-full h-auto select-none opacity-65"
+              loading="lazy"
+              decoding="async"
+            />
+            {worldPin}
+          </div>
         </div>
       </div>
     </footer>

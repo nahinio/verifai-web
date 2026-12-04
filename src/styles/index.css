@@ -21,24 +21,88 @@
     U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Anek Bangla";
+  font-family: "Hind Siliguri";
   font-style: normal;
-  font-weight: 400 700;
-  font-stretch: 100%;
+  font-weight: 400;
   font-display: swap;
-  src: url("/fonts/anek-bangla-bengali.woff2") format("woff2");
+  src: url("/fonts/hind-siliguri-1.woff2") format("woff2");
   unicode-range:
     U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8,
     U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC,
     U+A8F1, U+11DF0-11DF1;
 }
 @font-face {
-  font-family: "Anek Bangla";
+  font-family: "Hind Siliguri";
   font-style: normal;
-  font-weight: 400 700;
-  font-stretch: 100%;
+  font-weight: 400;
   font-display: swap;
-  src: url("/fonts/anek-bangla-latin.woff2") format("woff2");
+  src: url("/fonts/hind-siliguri-3.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Hind Siliguri";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/hind-siliguri-4.woff2") format("woff2");
+  unicode-range:
+    U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8,
+    U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC,
+    U+A8F1, U+11DF0-11DF1;
+}
+@font-face {
+  font-family: "Hind Siliguri";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/hind-siliguri-6.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Hind Siliguri";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/hind-siliguri-7.woff2") format("woff2");
+  unicode-range:
+    U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8,
+    U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC,
+    U+A8F1, U+11DF0-11DF1;
+}
+@font-face {
+  font-family: "Hind Siliguri";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/hind-siliguri-9.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Hind Siliguri";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/hind-siliguri-10.woff2") format("woff2");
+  unicode-range:
+    U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8,
+    U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC,
+    U+A8F1, U+11DF0-11DF1;
+}
+@font-face {
+  font-family: "Hind Siliguri";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/hind-siliguri-12.woff2") format("woff2");
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
     U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
@@ -102,9 +166,9 @@
     --brand-tint-2: #d8eedb;
 
     /* Signals */
-    --danger: #d77970;
-    --danger-strong: #b22f23;
-    --danger-tint: #fdecea;
+    --danger: #c9382b;
+    --danger-strong: #a8281c;
+    --danger-tint: #fdf0ee;
     --warn: #ae8347;
     --warn-tint: #fdf2df;
     --info: #2f6fb5;
@@ -141,6 +205,7 @@
     color: var(--text);
     font-family:
       "Inter",
+      "Hind Siliguri",
       system-ui,
       -apple-system,
       sans-serif;
@@ -154,8 +219,17 @@
   :lang(bn),
   .bn,
   .font-bn {
-    font-family: "Anek Bangla", "Inter", sans-serif;
+    font-family: "Hind Siliguri", "Inter", sans-serif;
     letter-spacing: 0;
+  }
+  :lang(bn) strong,
+  :lang(bn) b,
+  :lang(bn) h1,
+  :lang(bn) h2,
+  :lang(bn) h3,
+  .font-bn.font-semibold,
+  .font-bn.font-bold {
+    font-weight: 700;
   }
 
   ::selection {
@@ -255,36 +329,42 @@
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--r);
-    box-shadow: var(--sh-sm);
+    border-radius: var(--r-lg);
+    box-shadow: 0 1px 2px rgba(20, 23, 28, 0.04);
+    overflow: hidden;
   }
   .card-flat {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--r);
+    border-radius: var(--r-lg);
+    overflow: hidden;
   }
   .card-quiet {
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: var(--r);
+    border-radius: var(--r-lg);
+    overflow: hidden;
   }
 
   /* Legacy names kept so every surface restyles at once. */
   .panel {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--r);
-    box-shadow: var(--sh-sm);
+    border-radius: var(--r-lg);
+    box-shadow: 0 1px 2px rgba(20, 23, 28, 0.04);
+    overflow: hidden;
   }
   .panel-soft {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--r);
+    border-radius: var(--r-lg);
+    overflow: hidden;
   }
   .panel-sunk {
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: var(--r);
+    overflow: hidden;
   }
   .cutface {
     padding-left: 2px;
@@ -353,13 +433,14 @@
   }
 
   .btn-danger {
-    background: var(--danger);
-    border-color: var(--danger);
-    color: #fff;
-  }
-  .btn-danger:hover {
     background: var(--danger-strong);
     border-color: var(--danger-strong);
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(168, 40, 28, 0.16);
+  }
+  .btn-danger:hover {
+    background: #8f1f15;
+    border-color: #8f1f15;
   }
 
   .btn-ghost {
@@ -380,6 +461,9 @@
   }
   .btn-primary:disabled:hover {
     background: var(--brand);
+  }
+  .btn-danger:disabled:hover {
+    background: var(--danger-strong);
   }
 
   .btn-lg {
@@ -474,12 +558,6 @@
     border-bottom: 1px solid var(--border);
     white-space: nowrap;
     background: var(--surface-2);
-  }
-  .wtable th:first-child {
-    border-top-left-radius: var(--r);
-  }
-  .wtable th:last-child {
-    border-top-right-radius: var(--r);
   }
   .wtable td {
     padding: 13px 16px;

@@ -4,7 +4,7 @@ import PortalShell, { Split } from '../components/PortalShell'
 import ProductShot from '../components/ProductShot'
 import DistrictMap, { MapLayers, LAYERS } from '../components/DistrictMap'
 import { ThreadLine, Legend, BaselineBars, WarpColumns, SmallMultiples } from '../components/charts'
-import { Panel, PanelHead, Figure, FigureRow, FigureStrip, Table, Chip, AlertItem, Timeline, EmptyWeave, ThreadBar, toneFor } from '../components/ui'
+import { Panel, PanelHead, Figure, FigureRow, Table, Chip, AlertItem, Timeline, EmptyWeave, ThreadBar, toneFor } from '../components/ui'
 import { useDemo, hash } from '../state/demo'
 import { productById, brandById, shopById } from '../lib/verify'
 import { num, pct, dateShort, timeShort, dateTime } from '../lib/format'
@@ -69,16 +69,63 @@ function Overview({ setPage }) {
 
   return (
     <div className="space-y-5">
-      {/* A regulator opens on what is waiting on a decision, not on its own
-          headline numbers. Those sit on the rule beneath. */}
+      {/* DGDA National Regulator Banner */}
+      <div
+        className="rounded-[18px] border p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5"
+        style={{
+          backgroundColor: '#FFFFFF',
+          borderColor: 'var(--border)',
+          backgroundImage: 'radial-gradient(rgba(20, 23, 28, 0.07) 1px, transparent 1px)',
+          backgroundSize: '16px 16px',
+          boxShadow: 'var(--sh-sm)',
+        }}
+      >
+        <div className="flex items-center gap-4 min-w-0">
+          <img
+            src="/impact/dgda-logo.jpg"
+            alt="DGDA logo"
+            className="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-cover border border-[var(--border-strong)] bg-white p-0.5 shrink-0 shadow-sm"
+          />
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="chip" style={{ background: 'var(--danger-tint)', color: 'var(--danger-strong)' }}>
+                <span className="chip-dot" /> 3 decisions waiting
+              </span>
+              <span className="t-mono text-[11px] text-[var(--text-3)]">National Cosmetics Registry</span>
+            </div>
+            <h2 className="t-head text-[19px] sm:text-[22px] mt-1.5 text-[var(--text)]">
+              Directorate General of Drug Administration
+            </h2>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button type="button" onClick={() => setPage('map')} className="btn btn-sm rounded-full px-4">
+            <Icon name="map" size={14} /> Heat map
+          </button>
+          <button type="button" onClick={() => setPage('bans')} className="btn btn-primary btn-sm rounded-full px-4">
+            <Icon name="ban" size={14} /> Bans &amp; recalls
+          </button>
+        </div>
+      </div>
+
+      {/* Full-width KPI row so metrics never squeeze inside Split.left */}
+      <FigureRow cols={5}>
+        <Figure value={num(a.totalChecks)} label="Checks, 30 days" note="QR, photo & SMS" />
+        <Figure value={num(a.bannedDetected)} label="Banned detected" note="Stopped at counter" tone="bad" />
+        <Figure value={num(a.cloneAlerts)} label="Clone alerts" note="Duplicate claims" tone="bad" onClick={() => setPage('clones')} />
+        <Figure value={num(a.harmReports)} label="Harm reports" note="Bangla voice & text" tone="warn" onClick={() => setPage('signals')} />
+        <Figure value={`${a.districtsActive} / ${a.districtsTotal}`} label="Districts active" note="Nationwide coverage" tone="ok" onClick={() => setPage('map')} />
+      </FigureRow>
+
       <Split
-        rightWidth="420px"
+        rightWidth="400px"
         left={
           <div className="space-y-5">
-            <Panel style={{ borderColor: 'var(--danger)' }}>
+            <Panel>
               <div className="px-5 py-4 warp-b flex items-center justify-between gap-4" style={{ background: 'var(--danger-tint)' }}>
-                <h2 className="text-[17px] font-semibold" style={{ color: 'var(--danger)' }}>Waiting on you</h2>
-                <span className="text-[12px]" style={{ color: 'var(--danger)' }}>3 decisions</span>
+                <h2 className="text-[17px] font-semibold" style={{ color: 'var(--danger-strong)' }}>Waiting on you</h2>
+                <span className="chip" style={{ background: '#fff', color: 'var(--danger-strong)' }}>3 decisions</span>
               </div>
               <ul className="joined">
                 <li>
@@ -109,17 +156,6 @@ function Overview({ setPage }) {
                   />
                 </li>
               </ul>
-              <FigureStrip
-                cols={5}
-                className="px-5 pb-1"
-                items={[
-                  { value: num(a.totalChecks), label: 'Checks, 30 days' },
-                  { value: num(a.bannedDetected), label: 'Banned detected', tone: 'var(--danger)' },
-                  { value: num(a.cloneAlerts), label: 'Clone alerts', tone: 'var(--danger)' },
-                  { value: num(a.harmReports), label: 'Harm reports', tone: 'var(--warn)' },
-                  { value: `${a.districtsActive} / ${a.districtsTotal}`, label: 'Districts active' },
-                ]}
-              />
             </Panel>
 
             <Panel>
@@ -167,7 +203,7 @@ function HeatMap() {
       rightWidth="380px"
       left={
         <Panel>
-          <div className="px-4 h-12 flex items-center justify-between warp-b" style={{ background: 'var(--surface-2)' }}>
+          <div className="px-4 min-h-[52px] py-2.5 flex flex-wrap items-center justify-between gap-2 warp-b" style={{ background: 'var(--surface-2)' }}>
             <MapLayers value={layer} onChange={setLayer} />
             <span className="t-label hidden sm:block">Click a district</span>
           </div>
@@ -252,16 +288,27 @@ function Signals() {
       rightWidth="420px"
       left={
         <div className="space-y-5">
-          <Panel style={{ borderColor: alreadyBanned ? 'var(--brand)' : 'var(--danger)' }}>
-            <div className="px-5 py-4 warp-b flex items-center justify-between gap-4"
-              style={{ background: alreadyBanned ? 'var(--brand-tint)' : 'var(--danger-tint)' }}>
+          <Panel style={{ borderColor: alreadyBanned ? 'var(--brand)' : '#f2c1bc' }}>
+            <div
+              className="px-5 py-4 warp-b flex flex-wrap items-center justify-between gap-4"
+              style={{ background: alreadyBanned ? 'var(--brand-tint)' : 'var(--danger-tint)' }}
+            >
               <div>
-                <h2 className="text-[19px] font-semibold" style={{ color: alreadyBanned ? 'var(--brand)' : 'var(--danger)' }}>
+                <h2 className="text-[19px] font-semibold tracking-[-0.02em]" style={{ color: alreadyBanned ? 'var(--brand)' : 'var(--danger-strong)' }}>
                   {spike.product}
                 </h2>
                 <p className="text-[13px] text-[var(--text-2)] mt-1">{spike.district}, over the last {spike.days} days</p>
               </div>
-              <Chip tone={alreadyBanned ? 'ok' : 'bad'} dot={false}>{alreadyBanned ? 'Banned' : 'Awaiting a decision'}</Chip>
+              <span
+                className="chip bg-white border"
+                style={{
+                  borderColor: alreadyBanned ? '#cce6d0' : '#f2c1bc',
+                  color: alreadyBanned ? 'var(--brand)' : 'var(--danger-strong)',
+                }}
+              >
+                <span className="chip-dot" />
+                {alreadyBanned ? 'Banned' : 'Awaiting a decision'}
+              </span>
             </div>
 
             <div className="px-5 py-5">
@@ -353,7 +400,12 @@ function Signals() {
             <div className="px-5 py-6 flex flex-col items-center text-center">
               <ProductShot kind="cream-jar" banned={alreadyBanned} size={120} label={spike.product} />
               <p className="text-[15px] font-semibold mt-3">{spike.product}</p>
-              <p className="text-[12.5px] text-[var(--text-3)] mt-1.5 leading-relaxed max-w-[34ch]">
+              <div className="mt-2">
+                <Chip tone={alreadyBanned ? 'bad' : 'warn'} dot={false}>
+                  {alreadyBanned ? 'Banned notice active' : 'Unregistered product'}
+                </Chip>
+              </div>
+              <p className="text-[12.5px] text-[var(--text-3)] mt-2.5 leading-relaxed max-w-[34ch]">
                 Not in the DGDA registry. Sold loose in markets, with no importer on record.
               </p>
             </div>
@@ -509,8 +561,10 @@ function Bans() {
         </div>
         <div className="px-5 pb-5">
           {confirming && (
-            <div className="panel-sunk px-4 py-4 mb-4 max-w-[560px]" style={{ borderColor: 'var(--danger)' }}>
-              <p className="text-[13.5px] font-semibold" style={{ color: 'var(--danger)' }}>Confirm publication</p>
+            <div className="panel-sunk rounded-[12px] px-4 py-4 mb-4 max-w-[560px]" style={{ borderColor: '#f2c1bc', background: 'var(--danger-tint)' }}>
+              <p className="text-[13.5px] font-semibold flex items-center gap-2" style={{ color: 'var(--danger-strong)' }}>
+                <Icon name="alert" size={16} /> Confirm publication
+              </p>
               <p className="text-[13px] text-[var(--text-2)] mt-2 leading-relaxed">
                 Publishing puts <strong>{form.name || 'this product'}</strong> in front of every buyer, shop
                 and distributor in the country within the minute, and writes the decision into the audit

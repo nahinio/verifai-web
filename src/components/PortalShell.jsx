@@ -19,17 +19,30 @@ export default function PortalShell({ role, nav, page, onPage, children, title, 
         aria-label="Sections"
       >
         <div className="h-full flex flex-col">
-          <div className="h-16 px-4 flex items-center justify-between shrink-0">
-            <Link to="/"><Mark size={19} /></Link>
+          <div className="h-16 px-4 flex items-center justify-between shrink-0 rule-b">
+            <Link to="/"><Mark size={27} /></Link>
             <button onClick={() => setOpen(false)} className="lg:hidden h-8 w-8 grid place-items-center rounded-full hover:bg-[var(--surface-3)]" aria-label="Close menu">
               <Icon name="close" size={17} />
             </button>
           </div>
 
-          <div className="px-3 pb-2">
-            <div className="rounded-[10px] px-3 py-2.5" style={{ background: 'var(--surface-3)' }}>
-              <p className="t-label !text-[10.5px]">{roleDef?.name.en}</p>
-              <p className="text-[13px] font-medium mt-0.5 truncate">{roleDef?.user}</p>
+          <div className="px-3 pt-3 pb-2">
+            <div
+              className="rounded-[12px] border px-3 py-2.5 flex items-center gap-3"
+              style={{ background: 'var(--surface-2)', borderColor: 'var(--border)' }}
+            >
+              <span className="h-10 w-10 rounded-[10px] grid place-items-center shrink-0 overflow-hidden bg-white border border-[var(--border)]">
+                <img
+                  src={roleDef?.img}
+                  alt=""
+                  aria-hidden="true"
+                  className={role === 'dgda' ? 'h-full w-full object-cover rounded-[10px]' : 'h-8 w-8 object-contain'}
+                />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="t-label !text-[10.5px]">{roleDef?.name.en}</p>
+                <p className="text-[13px] font-semibold text-[var(--text)] mt-0.5 truncate">{roleDef?.user}</p>
+              </div>
             </div>
           </div>
 
@@ -70,7 +83,14 @@ export default function PortalShell({ role, nav, page, onPage, children, title, 
 
       {/* Main */}
       <div className="flex-1 min-w-0">
-        <header className="sticky top-0 z-30 h-16 flex items-center gap-3 px-5 lg:px-8 rule-b" style={{ background: 'var(--surface)' }}>
+        <header
+          className="sticky top-0 z-30 h-16 flex items-center gap-3 px-5 lg:px-8 rule-b"
+          style={{
+            background: 'rgba(255,255,255,0.88)',
+            backdropFilter: 'saturate(1.4) blur(12px)',
+            WebkitBackdropFilter: 'saturate(1.4) blur(12px)',
+          }}
+        >
           <button onClick={() => setOpen(true)} className="lg:hidden h-9 w-9 grid place-items-center rounded-[8px] hover:bg-[var(--surface-3)]" aria-label="Menu">
             <Icon name="list" size={18} />
           </button>

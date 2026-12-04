@@ -38,7 +38,7 @@ export default function Admin() {
 
   return (
     <PortalShell role="admin" nav={NAV} page={page} onPage={setPage} title={titles[page][0]} >
-      {page === 'overview' && <Overview />}
+      {page === 'overview' && <Overview setPage={setPage} />}
       {page === 'orgs' && <Orgs />}
       {page === 'users' && <Users />}
       {page === 'printers' && <Printers />}
@@ -52,13 +52,51 @@ export default function Admin() {
 
 /* ------------------------------------------------------------ overview */
 
-function Overview() {
+function Overview({ setPage }) {
   const { state } = useDemo()
   const labels = seed.labelOrders.reduce((a, o) => a + o.qty, 0)
   const revenue = seed.labelOrders.reduce((a, o) => a + o.total, 0) + 10000
 
   return (
     <div className="space-y-5">
+      {/* Platform Operations Hero Banner */}
+      <div
+        className="rounded-[18px] border p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5"
+        style={{
+          backgroundColor: '#FFFFFF',
+          borderColor: 'var(--border)',
+          backgroundImage: 'radial-gradient(rgba(20, 23, 28, 0.07) 1px, transparent 1px)',
+          backgroundSize: '16px 16px',
+          boxShadow: 'var(--sh-sm)',
+        }}
+      >
+        <div className="flex items-center gap-4 min-w-0">
+          <div className="h-16 w-16 rounded-[14px] bg-[var(--surface-2)] border border-[var(--border)] grid place-items-center shrink-0">
+            <img src="/how/1.png" alt="" aria-hidden="true" className="h-12 w-12 object-contain" />
+          </div>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="chip" style={{ background: 'var(--brand-tint)', color: 'var(--brand)' }}>
+                <span className="chip-dot" /> 99.94% uptime
+              </span>
+              <span className="t-mono text-[11px] text-[var(--text-3)]">VerifAi Ops · Dhaka</span>
+            </div>
+            <h2 className="t-head text-[20px] sm:text-[23px] mt-1.5 text-[var(--text)]">
+              Platform Command &amp; Registry Health
+            </h2>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button type="button" onClick={() => setPage('ai')} className="btn btn-sm rounded-full px-4">
+            <Icon name="sparkle" size={14} /> AI quality
+          </button>
+          <button type="button" onClick={() => setPage('demo')} className="btn btn-primary btn-sm rounded-full px-4">
+            <Icon name="settings" size={14} /> Demo controls
+          </button>
+        </div>
+      </div>
+
       <FigureRow cols={5}>
         <Figure value={num(seed.orgs.length)} label="Organisations" note="4 brands, 3 distributors" />
         <Figure value={num(labels)} label="Labels issued" note="Across 3 orders" />
@@ -130,6 +168,7 @@ function Overview() {
                     <span
                       key={s.id}
                       title={`${s.name}, ${s.badge}`}
+                      className="rounded-[3px]"
                       style={{
                         aspectRatio: '1',
                         background: s.badge === 'Verified' ? 'var(--brand)' : s.badge === 'Pending' ? 'var(--warn)' : 'var(--danger)',
@@ -244,7 +283,7 @@ function Printers() {
     <div className="space-y-5">
       <Panel>
         <PanelHead title="Order pipeline" />
-        <div className="grid grid-cols-1 md:grid-cols-3 joined-x">
+        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border)]">
           {stages.map((s) => {
             const rows = state.labelOrders.filter((o) => o.status === s)
             return (
@@ -439,11 +478,11 @@ function Billing() {
 /* -------------------------------------------------------- demo control */
 
 const STORIES = [
-  { id: 'A', name: 'Copy caught', to: '/buyer', hint: 'Scan 000101, claim it, then scan 000042 and claim that too.' },
-  { id: 'B', name: 'Banned at the counter', to: '/buyer', hint: 'Photo check, then pick the Noor Whitening Cream sample.' },
-  { id: 'C', name: 'Harm to ban in one minute', to: '/dgda', hint: 'Safety signals, then publish the ban on Glowmax.' },
-  { id: 'D', name: 'A brand cannot overprint', to: '/brand', hint: 'Batches and codes, then create 25,000 against 20,000 declared.' },
-  { id: 'E', name: 'Records cannot be changed', to: '/dgda', hint: 'Audit log, verify the chain, then switch on Tamper and verify again.' },
+  { icon: 'scan', name: 'Copy caught', to: '/buyer', hint: 'Scan 000101, claim it, then scan 000042 and claim that too.', tint: 'var(--danger-tint)', color: 'var(--danger-strong)' },
+  { icon: 'camera', name: 'Banned at the counter', to: '/buyer', hint: 'Photo check, then pick the Noor Whitening Cream sample.', tint: 'var(--warn-tint)', color: 'var(--warn)' },
+  { icon: 'mic', name: 'Harm to ban in one minute', to: '/dgda', hint: 'Safety signals, then publish the ban on Glowmax.', tint: 'var(--brand-tint)', color: 'var(--brand)' },
+  { icon: 'box', name: 'A brand cannot overprint', to: '/brand', hint: 'Batches and codes, then create 25,000 against 20,000 declared.', tint: 'var(--blue-tint)', color: 'var(--blue)' },
+  { icon: 'shield', name: 'Records cannot be changed', to: '/dgda', hint: 'Audit log, verify the chain, then switch on Tamper and verify again.', tint: 'var(--tile-lav)', color: 'var(--tile-lav-ink)' },
 ]
 
 function DemoControls() {
@@ -454,7 +493,7 @@ function DemoControls() {
     <div className="space-y-5">
       <Panel>
         <PanelHead title="Shared demo state" meta="Stored in this browser only" />
-        <dl className="grid grid-cols-2 md:grid-cols-4 joined-x">
+        <dl className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-[var(--border)]">
           <Figure value={num(state.cloneAlerts.length)} label="Clone alerts" />
           <Figure value={num(state.bans.length)} label="Bans in force" />
           <Figure value={num(state.harmReports.length)} label="Harm reports" />
@@ -472,14 +511,19 @@ function DemoControls() {
       </Panel>
 
       <Panel>
-        <PanelHead title="Jump to a story" meta="Each one runs across portals" />
+        <PanelHead title="Quick actions" meta="Each one runs across portals" />
         <ul className="joined">
           {STORIES.map((s) => (
-            <li key={s.id} className="px-5 py-4 flex flex-wrap items-center gap-4">
-              <span className="t-serial text-[20px] font-semibold text-[var(--text-3)] w-6 shrink-0">{s.id}</span>
+            <li key={s.name} className="px-5 py-3.5 flex flex-wrap items-center gap-4 hover:bg-[var(--surface-2)] transition-colors">
+              <span
+                className="h-9 w-9 rounded-[10px] grid place-items-center shrink-0"
+                style={{ background: s.tint, color: s.color }}
+              >
+                <Icon name={s.icon} size={17} />
+              </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[14.5px] font-semibold">{s.name}</span>
-                <span className="block text-[12.5px] text-[var(--text-3)] mt-1">{s.hint}</span>
+                <span className="block text-[12.5px] text-[var(--text-3)] mt-0.5">{s.hint}</span>
               </span>
               <button className="btn btn-sm shrink-0" onClick={() => navigate(s.to)}>
                 Open {s.to} <Icon name="arrowRight" size={13} />

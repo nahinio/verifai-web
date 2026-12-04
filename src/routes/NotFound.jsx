@@ -7,7 +7,7 @@ export default function NotFound() {
     <div className="ground-weave min-h-screen flex flex-col">
       <header className="warp-b" style={{ background: 'var(--bg)' }}>
         <div className="max-w-page mx-auto px-5 lg:px-8 h-[60px] flex items-center">
-          <Link to="/" className="no-underline"><Mark size={22} /></Link>
+          <Link to="/" className="no-underline"><Mark size={27} /></Link>
         </div>
       </header>
       <main id="main" className="flex-1 grid place-items-center px-5 py-20">

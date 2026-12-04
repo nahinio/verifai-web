@@ -72,11 +72,46 @@ export default function Brand() {
 
 function Dashboard({ setPage }) {
   const { state } = useDemo()
+  const brand = brandById(BRAND_ID)
   const s = seed.brandStats[BRAND_ID]
   const alerts = state.cloneAlerts.filter((a) => a.brandId === BRAND_ID)
 
   return (
     <div className="space-y-5">
+      {/* Brand portal hero strip */}
+      <div
+        className="rounded-[18px] border p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5"
+        style={{
+          backgroundColor: '#FFFFFF',
+          borderColor: 'var(--border)',
+          backgroundImage: 'radial-gradient(rgba(20, 23, 28, 0.07) 1px, transparent 1px)',
+          backgroundSize: '16px 16px',
+          boxShadow: 'var(--sh-sm)',
+        }}
+      >
+        <div className="flex items-center gap-4 min-w-0">
+          <div className="h-16 w-16 rounded-[14px] bg-[var(--surface-2)] border border-[var(--border)] grid place-items-center shrink-0">
+            <img src="/flow/brand-cut.png" alt="" aria-hidden="true" className="h-12 w-12 object-contain" />
+          </div>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="chip" style={{ background: 'var(--blue-tint)', color: 'var(--blue)' }}>{brand.plan} plan</span>
+              <span className="t-mono text-[11px] text-[var(--text-3)]">{brand.type} · {brand.city}</span>
+            </div>
+            <h2 className="t-head text-[20px] sm:text-[23px] mt-1.5 text-[var(--text)] truncate">{brand.name}</h2>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button type="button" onClick={() => setPage('batches')} className="btn btn-primary btn-sm rounded-full px-4">
+            <Icon name="grid" size={14} /> Issue batch codes
+          </button>
+          <button type="button" onClick={() => setPage('clones')} className="btn btn-sm rounded-full px-4">
+            <Icon name="alert" size={14} /> {alerts.length} clone alerts
+          </button>
+        </div>
+      </div>
+
       <FigureRow cols={5}>
         <Figure value={num(s.labelsIssued)} label="Labels issued" note="Across 2 batches" />
         <Figure value={num(s.activated)} label="Activated by a shop" note={`${pct(72)} of issued`} />
@@ -273,12 +308,18 @@ function Batches() {
           </div>
 
           {over && (
-            <p id="cap-error" className="mt-4 px-4 py-3 text-[13.5px] font-medium max-w-[560px]"
-              style={{ background: 'var(--danger-tint)', color: 'var(--danger)', border: '1px solid var(--danger)' }}>
-              Blocked: exceeds the declared quantity plus 2 per cent. You declared {num(declared)} units to
-              customs, so at most {num(cap)} labels can be issued. Raise the declaration first, or lower
-              this batch.
-            </p>
+            <div
+              id="cap-error"
+              className="mt-4 rounded-[12px] px-4 py-3 text-[13.5px] font-medium max-w-[560px] flex items-start gap-2.5"
+              style={{ background: 'var(--danger-tint)', color: 'var(--danger-strong)', border: '1px solid #f2c1bc' }}
+            >
+              <Icon name="alert" size={17} className="shrink-0 mt-0.5" />
+              <span>
+                Blocked: exceeds the declared quantity plus 2 per cent. You declared {num(declared)} units to
+                customs, so at most {num(cap)} labels can be issued. Raise the declaration first, or lower
+                this batch.
+              </span>
+            </div>
           )}
 
           <button

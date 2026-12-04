@@ -87,38 +87,48 @@ function Home({ t, lang, alerts, setTab }) {
 
   return (
     <Screen pad={false}>
-      {/* Badge: the shop's standing, stated plainly. */}
-      <div className="px-5 pt-5 pb-5">
-        <div className="panel" style={{ borderColor: 'var(--brand)' }}>
-          <div className="px-4 py-4 flex items-center gap-3.5" style={{ background: 'var(--brand-tint)' }}>
-            <span className="grid place-items-center shrink-0" style={{ width: 40, height: 40, background: 'var(--brand)', color: 'var(--surface)' }}>
-              <Icon name="check" size={23} strokeWidth={2.4} />
-            </span>
-            <div className="min-w-0">
-              <p className={`font-semibold leading-tight ${lang === 'bn' ? 'font-bn text-[17px]' : 'text-[16px]'}`}>{shop.name}</p>
-              <p className={`mt-0.5 ${lang === 'bn' ? 'font-bn text-[14px]' : 'text-[12.5px]'}`} style={{ color: 'var(--brand)' }}>
-                {t('verifiedSeller')}
-              </p>
+      {/* Badge: the shop's standing, with storefront artwork */}
+      <div className="px-5 pt-4 pb-5">
+        <div className="rounded-[18px] border overflow-hidden bg-[var(--surface)]" style={{ borderColor: 'var(--border)', boxShadow: 'var(--sh-sm)' }}>
+          <div
+            className="px-4 py-4 flex items-center justify-between gap-3"
+            style={{
+              backgroundColor: '#FFFFFF',
+              backgroundImage: 'radial-gradient(rgba(20, 23, 28, 0.07) 1px, transparent 1px)',
+              backgroundSize: '14px 14px',
+            }}
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="h-10 w-10 rounded-full grid place-items-center shrink-0" style={{ background: 'var(--brand)', color: '#fff' }}>
+                <Icon name="check" size={20} strokeWidth={2.5} />
+              </span>
+              <div className="min-w-0">
+                <p className={`font-bold leading-tight truncate ${lang === 'bn' ? 'font-bn text-[18px]' : 'text-[16px]'}`} lang={lang}>{shop.name}</p>
+                <p className={`mt-0.5 font-semibold ${lang === 'bn' ? 'font-bn text-[13.5px]' : 'text-[12.5px]'}`} style={{ color: 'var(--brand)' }} lang={lang}>
+                  {t('verifiedSeller')}
+                </p>
+              </div>
             </div>
+            <img src="/how/2.png" alt="" aria-hidden="true" className="h-14 w-auto object-contain shrink-0 select-none" />
           </div>
-          <dl className="grid grid-cols-2 joined-x">
+          <dl className="grid grid-cols-2 joined-x border-t border-[var(--border)]">
             <div className="px-4 py-3">
               <dd className="tnum text-[22px] font-semibold leading-none">{num(240, lang)}</dd>
-              <dt className={`t-label mt-1.5 ${lang === 'bn' ? 'font-bn !text-[12px] !tracking-normal !normal-case' : ''}`}>
+              <dt className={`t-label mt-1.5 ${lang === 'bn' ? 'font-bn !text-[12px] !tracking-normal !normal-case' : ''}`} lang={lang}>
                 {lang === 'bn' ? 'আজ গৃহীত' : 'Received today'}
               </dt>
             </div>
             <div className="px-4 py-3">
               <dd className="tnum text-[22px] font-semibold leading-none">{num(shop.checks, lang)}</dd>
-              <dt className={`t-label mt-1.5 ${lang === 'bn' ? 'font-bn !text-[12px] !tracking-normal !normal-case' : ''}`}>
+              <dt className={`t-label mt-1.5 ${lang === 'bn' ? 'font-bn !text-[12px] !tracking-normal !normal-case' : ''}`} lang={lang}>
                 {lang === 'bn' ? 'ক্রেতার যাচাই' : 'Buyer checks here'}
               </dt>
             </div>
           </dl>
         </div>
 
-        <button onClick={() => setCounter(true)} className="btn btn-primary btn-lg w-full mt-4 justify-between">
-          <span className={lang === 'bn' ? 'font-bn' : ''}>{t('helpBuyer')}</span>
+        <button onClick={() => setCounter(true)} className="btn btn-primary btn-lg w-full mt-4 justify-between rounded-[14px]">
+          <span className={lang === 'bn' ? 'font-bn font-semibold' : ''}>{t('helpBuyer')}</span>
           <Icon name="arrowRight" size={17} />
         </button>
       </div>
@@ -316,12 +326,20 @@ function Receive({ t, lang, setTab }) {
 
   return (
     <Screen title={t('receiveStock')} bnTitle={lang === 'en' ? 'পণ্য গ্রহণ' : null}>
-      <div className="panel px-5 py-6 flex flex-col items-center" style={{ background: 'var(--surface-2)' }}>
-        <Icon name="scan" size={30} className="text-[var(--brand)]" />
-        <p className={`mt-3 text-center ${lang === 'bn' ? 'font-bn text-[15px]' : 'text-[13.5px]'} text-[var(--text-2)]`}>
+      <div
+        className="rounded-[16px] border px-5 py-5 flex flex-col items-center"
+        style={{
+          backgroundColor: '#FFFFFF',
+          borderColor: 'var(--border)',
+          backgroundImage: 'radial-gradient(rgba(20, 23, 28, 0.07) 1px, transparent 1px)',
+          backgroundSize: '14px 14px',
+        }}
+      >
+        <img src="/how/2.png" alt="" aria-hidden="true" className="h-20 w-auto object-contain select-none" />
+        <p className={`mt-2.5 text-center font-medium ${lang === 'bn' ? 'font-bn text-[15px]' : 'text-[13.5px]'} text-[var(--text)]`} lang={lang}>
           {lang === 'bn' ? 'কার্টন বা ইউনিটের QR স্ক্যান করুন' : 'Scan the carton or unit QR'}
         </p>
-        <p className="text-[11.5px] text-[var(--text-3)] mt-1">{lang === 'bn' ? 'এই ডেমোতে সিমুলেটেড' : 'Simulated in this demo'}</p>
+        <p className="text-[11.5px] text-[var(--text-3)] mt-0.5">{lang === 'bn' ? 'পণ্য গ্রহণ করলে কোড সক্রিয় হবে' : 'Codes activate on arrival'}</p>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">

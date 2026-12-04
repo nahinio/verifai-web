@@ -63,15 +63,44 @@ function Home({ t, lang, onScan, onPhoto, setTab, setFlow }) {
 
   return (
     <Screen pad={false}>
+      {/* Hero check banner with isometric scan artwork */}
       <div className="px-5 pt-2 pb-5">
-        <h1 className={`font-semibold tracking-[-0.03em] leading-tight ${lang === 'bn' ? 'font-bn text-[26px]' : 'text-[24px]'}`} lang={lang}>
-          {t('checkProduct')}
-        </h1>
+        <div
+          className="rounded-[18px] border p-4"
+          style={{
+            backgroundColor: '#FFFFFF',
+            borderColor: 'var(--border)',
+            backgroundImage: 'radial-gradient(rgba(20, 23, 28, 0.07) 1px, transparent 1px)',
+            backgroundSize: '14px 14px',
+            boxShadow: 'var(--sh-sm)',
+          }}
+        >
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-2)] border border-[var(--border)] px-2.5 py-0.5 text-[10.5px] font-semibold text-[var(--brand)]">
+                <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'var(--brand)' }} />
+                {lang === 'bn' ? 'তাৎক্ষণিক যাচাই' : 'Instant check'}
+              </span>
+              <h1
+                className={`mt-2 font-bold tracking-[-0.025em] leading-tight text-[var(--text)] ${lang === 'bn' ? 'font-bn text-[23px]' : 'text-[21px]'}`}
+                lang={lang}
+              >
+                {t('checkProduct')}
+              </h1>
+            </div>
+            <img
+              src="/how/3.png"
+              alt=""
+              aria-hidden="true"
+              className="h-20 w-auto object-contain shrink-0 select-none"
+            />
+          </div>
 
-        <div className="mt-4 grid grid-cols-3 gap-2.5">
-          <BigAction icon="scan" label={t('scanQr')} lang={lang} onClick={onScan} primary />
-          <BigAction icon="camera" label={t('takePhoto')} lang={lang} onClick={onPhoto} />
-          <BigAction icon="message" label={t('smsCheck')} lang={lang} onClick={() => { setTab('scan'); setFlow({ screen: 'sms' }) }} />
+          <div className="mt-4 grid grid-cols-3 gap-2">
+            <BigAction icon="scan" label={t('scanQr')} lang={lang} onClick={onScan} primary />
+            <BigAction icon="camera" label={t('takePhoto')} lang={lang} onClick={onPhoto} />
+            <BigAction icon="message" label={t('smsCheck')} lang={lang} onClick={() => { setTab('scan'); setFlow({ screen: 'sms' }) }} />
+          </div>
         </div>
       </div>
 
@@ -142,9 +171,9 @@ function Home({ t, lang, onScan, onPhoto, setTab, setFlow }) {
 
       {state.history.length === 0 && (
         <section className="px-5 pb-6">
-          <div className="rounded-[14px] px-4 py-4 flex gap-3" style={{ background: 'var(--brand-tint)' }}>
-            <Icon name="sparkle" size={18} className="shrink-0 mt-0.5" style={{ color: 'var(--brand)' }} />
-            <p className={`text-[13px] leading-snug ${lang === 'bn' ? 'font-bn text-[14px]' : ''}`} style={{ color: 'var(--brand-strong)' }}>
+          <div className="rounded-[16px] border border-[var(--border)] px-4 py-3.5 flex items-center gap-3" style={{ background: '#FFFFFF' }}>
+            <img src="/how/1.png" alt="" aria-hidden="true" className="h-12 w-12 object-contain shrink-0" />
+            <p className={`text-[13px] leading-snug ${lang === 'bn' ? 'font-bn font-medium text-[14px]' : ''}`} style={{ color: 'var(--brand-strong)' }} lang={lang}>
               {lang === 'bn'
                 ? 'প্যাকেটের কোড একবারই দাবি করা যায়। আগেই দাবি হয়ে থাকলে পণ্যটি নকল।'
                 : 'A code can be claimed once. If it was claimed before you, the product is a copy.'}

@@ -45,24 +45,38 @@ function Home({ t, lang, setTab }) {
 
   return (
     <Screen pad={false}>
-      <div className="px-5 pt-5 pb-5">
-        <h1 className={`font-semibold tracking-[-0.022em] ${lang === 'bn' ? 'font-bn text-[25px]' : 'text-[23px]'}`}>
-          {lang === 'bn' ? 'পদ্মা ডিস্ট্রিবিউশন' : dist.name}
-        </h1>
-        <p className="text-[12.5px] text-[var(--text-3)] mt-1">{dist.area}</p>
+      <div className="px-5 pt-4 pb-5">
+        <div
+          className="rounded-[16px] border p-4 flex items-center justify-between gap-3"
+          style={{
+            backgroundColor: '#FFFFFF',
+            borderColor: 'var(--border)',
+            backgroundImage: 'radial-gradient(rgba(20, 23, 28, 0.07) 1px, transparent 1px)',
+            backgroundSize: '14px 14px',
+            boxShadow: 'var(--sh-sm)',
+          }}
+        >
+          <div className="min-w-0">
+            <h1 className={`font-bold tracking-[-0.022em] ${lang === 'bn' ? 'font-bn text-[23px]' : 'text-[21px]'}`} lang={lang}>
+              {lang === 'bn' ? 'পদ্মা ডিস্ট্রিবিউশন' : dist.name}
+            </h1>
+            <p className="text-[12.5px] text-[var(--text-2)] mt-0.5">{dist.area}</p>
+          </div>
+          <img src="/flow/distributor-cut.png" alt="" aria-hidden="true" className="h-16 w-auto object-contain shrink-0 select-none" />
+        </div>
 
-        <dl className="panel grid grid-cols-3 joined-x mt-4">
+        <dl className="panel grid grid-cols-3 joined-x mt-3.5 rounded-[14px] overflow-hidden">
           <Fig v={num(23, lang)} k={t('cartonsIn')} lang={lang} />
           <Fig v={num(18, lang)} k={t('cartonsOut')} lang={lang} />
           <Fig v={num(5, lang)} k={t('pending')} tone="var(--warn)" lang={lang} />
         </dl>
 
         <div className="grid grid-cols-2 gap-2.5 mt-4">
-          <button onClick={() => setTab('in')} className="btn btn-primary h-[52px] justify-center">
-            <Icon name="download" size={17} /><span className={lang === 'bn' ? 'font-bn' : ''}>{t('scanIn')}</span>
+          <button onClick={() => setTab('in')} className="btn btn-primary h-[50px] justify-center rounded-[12px]">
+            <Icon name="download" size={17} /><span className={lang === 'bn' ? 'font-bn font-semibold' : ''}>{t('scanIn')}</span>
           </button>
-          <button onClick={() => setTab('out')} className="btn h-[52px] justify-center">
-            <Icon name="upload" size={17} /><span className={lang === 'bn' ? 'font-bn' : ''}>{t('scanOut')}</span>
+          <button onClick={() => setTab('out')} className="btn h-[50px] justify-center rounded-[12px]">
+            <Icon name="upload" size={17} /><span className={lang === 'bn' ? 'font-bn font-semibold' : ''}>{t('scanOut')}</span>
           </button>
         </div>
       </div>
@@ -124,12 +138,20 @@ function ScanIn({ t, lang }) {
 
   return (
     <Screen title={t('scanIn')} bnTitle={lang === 'en' ? 'কার্টন গ্রহণ' : null}>
-      <div className="panel px-5 py-6 flex flex-col items-center" style={{ background: 'var(--surface-2)' }}>
-        <Icon name="scan" size={30} className="text-[var(--brand)]" />
-        <p className={`mt-3 text-center ${lang === 'bn' ? 'font-bn text-[15px]' : 'text-[13.5px]'} text-[var(--text-2)]`}>
+      <div
+        className="rounded-[16px] border px-5 py-5 flex flex-col items-center"
+        style={{
+          backgroundColor: '#FFFFFF',
+          borderColor: 'var(--border)',
+          backgroundImage: 'radial-gradient(rgba(20, 23, 28, 0.07) 1px, transparent 1px)',
+          backgroundSize: '14px 14px',
+        }}
+      >
+        <img src="/flow/distributor-cut.png" alt="" aria-hidden="true" className="h-20 w-auto object-contain select-none" />
+        <p className={`mt-2.5 text-center font-medium ${lang === 'bn' ? 'font-bn text-[15px]' : 'text-[13.5px]'} text-[var(--text)]`} lang={lang}>
           {lang === 'bn' ? 'ব্র্যান্ডের কার্টন স্ক্যান করুন' : 'Scan a carton from the brand'}
         </p>
-        <p className="text-[11.5px] text-[var(--text-3)] mt-1">{lang === 'bn' ? 'এই ডেমোতে সিমুলেটেড' : 'Simulated in this demo'}</p>
+        <p className="text-[11.5px] text-[var(--text-3)] mt-0.5">{lang === 'bn' ? 'আগমন যাচাই ও মিল পরীক্ষা' : 'Verify inbound cartons'}</p>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
