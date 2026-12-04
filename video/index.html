@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>VerifAi pitch video</title>
+<style>
+  /* ---- Brand, lifted straight from src/styles/index.css ---- */
+  :root {
+    --bg: #FBFBFA;
+    --surface: #FFFFFF;
+    --surface-2: #FAFAFB;
+    --surface-3: #F1F2F5;
+    --line: #E8E9ED;
+    --line-2: #D7D9E0;
+    --ink: #14171C;
+    --ink-2: #585F6B;
+    --ink-3: #727986;
+    --brand: #15803D;
+    --brand-strong: #116632;
+    --brand-bright: #46BC4B;
+    --brand-tint: #EAF6EC;
+    --danger: #C9382B;
+    --danger-strong: #A8281C;
+    --danger-tint: #FDF0EE;
+    --warn: #AE8347;
+    --warn-tint: #FDF2DF;
+    --blue: #3D63DD;
+    --blue-tint: #EDF1FD;
+    --sh-sm: 0 1px 2px rgba(20,23,28,.04), 0 1px 3px rgba(20,23,28,.05);
+    --sh: 0 1px 2px rgba(20,23,28,.04), 0 4px 12px rgba(20,23,28,.06);
+    --sh-lg: 0 2px 4px rgba(20,23,28,.04), 0 12px 28px rgba(20,23,28,.08);
+    --sh-xl: 0 10px 24px rgba(20,23,28,.08), 0 30px 70px rgba(20,23,28,.12);
+  }
+
+  @font-face { font-family: Inter; font-weight: 400 700; font-display: block;
+    src: url("../public/fonts/inter-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Hind Siliguri"; font-weight: 400; font-display: block;
+    src: url("../public/fonts/hind-siliguri-1.woff2") format("woff2"); }
+  @font-face { font-family: "Hind Siliguri"; font-weight: 600; font-display: block;
+    src: url("../public/fonts/hind-siliguri-7.woff2") format("woff2"); }
+  @font-face { font-family: "Hind Siliguri"; font-weight: 700; font-display: block;
+    src: url("../public/fonts/hind-siliguri-10.woff2") format("woff2"); }
+  @font-face { font-family: "Spline Sans Mono"; font-weight: 300 700; font-display: block;
+    src: url("../public/fonts/spline-sans-mono-latin.woff2") format("woff2"); }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #0E1013; overflow: hidden; }
+  body { display: grid; place-items: center;
+    font-family: Inter, system-ui, sans-serif; color: var(--ink);
+    -webkit-font-smoothing: antialiased; }
+
+  #fit { position: relative; width: 1920px; height: 1080px; transform-origin: center; }
+
+  #stage { position: absolute; inset: 0; background: var(--bg); overflow: hidden; }
+
+  /* Faint isometric grid, the same texture the landing page uses */
+  #grid { position: absolute; inset: -10%; opacity: .5;
+    background-image:
+      linear-gradient(to right, rgba(20,23,28,.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20,23,28,.045) 1px, transparent 1px);
+    background-size: 64px 64px; }
+
+  .scene { position: absolute; inset: 0; opacity: 0; will-change: opacity, transform; }
+
+  /* ---- Persistent chrome: wordmark top right, nothing else ---- */
+  #mark { position: absolute; top: 54px; right: 64px; z-index: 60;
+    display: flex; align-items: center; gap: 11px; opacity: 0; }
+  #mark img { height: 40px; width: auto; display: block; }
+  #mark span { font-size: 34px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+  #mark .a { color: #4C4C4C; } #mark .b { color: #44B046; }
+
+  /* ---- Captions: a few words, never a subtitle track ---- */
+  #cap { position: absolute; left: 64px; bottom: 60px; z-index: 60;
+    display: flex; align-items: center; gap: 14px; opacity: 0; }
+  #cap i { width: 10px; height: 10px; border-radius: 3px; background: var(--brand);
+    display: block; flex: none; }
+  #cap b { font-size: 26px; font-weight: 600; letter-spacing: -.015em; color: var(--ink-2); }
+
+  /* ---- Act wipe on each voice change ---- */
+  #wipe { position: absolute; inset: 0; z-index: 90; pointer-events: none;
+    background: var(--ink); transform: scaleX(0); transform-origin: left center; }
+
+  /* ---- Shared type ---- */
+  .kicker { font-size: 22px; font-weight: 600; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--ink-3); }
+  .h1 { font-size: 104px; font-weight: 700; letter-spacing: -.04em; line-height: 1.02; }
+  .h2 { font-size: 72px; font-weight: 700; letter-spacing: -.035em; line-height: 1.06; }
+  .h3 { font-size: 46px; font-weight: 600; letter-spacing: -.025em; line-height: 1.12; }
+  .body { font-size: 30px; line-height: 1.45; color: var(--ink-2); }
+  .mono { font-family: "Spline Sans Mono", monospace; letter-spacing: -.01em; }
+  .bn { font-family: "Hind Siliguri", Inter, sans-serif; }
+  .g { color: var(--brand); } .r { color: var(--danger); } .w { color: var(--warn); }
+  .bl { color: var(--blue); }
+
+  .card { background: var(--surface); border: 1px solid var(--line);
+    border-radius: 22px; box-shadow: var(--sh-lg); }
+  .pill { display: inline-flex; align-items: center; gap: 12px;
+    border: 1px solid var(--line-2); background: var(--surface);
+    border-radius: 999px; padding: 12px 26px; font-size: 24px; font-weight: 600;
+    box-shadow: var(--sh-sm); }
+  .pill i { width: 12px; height: 12px; border-radius: 999px; display: block; }
+
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; }
+  .pad { position: absolute; inset: 0; padding: 150px 150px 170px; }
+</style>
+</head>
+<body>
+<div id="fit">
+  <div id="stage">
+    <div id="grid"></div>
+    <div id="scenes"></div>
+    <div id="mark">
+      <img src="../public/logo.webp" alt="" />
+      <span><span class="a">Verif</span><span class="b">Ai</span></span>
+    </div>
+    <div id="cap"><i></i><b></b></div>
+    <div id="wipe"></div>
+  </div>
+</div>
+
+<audio id="aud" src="../assets/audio.mp3" preload="auto"></audio>
+
+<script type="module">
+import { SCENES, DURATION, SPEAKER_CHANGES } from './timeline.js'
+import { build } from './scenes.js'
+import { E, P, lerp } from './engine.js'
+
+/* -------------------------------------------------------------- the stage */
+const fit = document.getElementById('fit')
+function resize() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080)
+  fit.style.transform = `scale(${s})`
+}
+addEventListener('resize', resize); resize()
+
+const host = document.getElementById('scenes')
+const mark = document.getElementById('mark')
+const capEl = document.getElementById('cap')
+const capTx = capEl.querySelector('b')
+const capDot = capEl.querySelector('i')
+const wipe = document.getElementById('wipe')
+
+// Build every scene once; the clock only ever changes style, never structure.
+const live = SCENES.map(sc => {
+  const el = document.createElement('div')
+  el.className = 'scene'
+  el.dataset.id = sc.id
+  host.appendChild(el)
+  return { ...sc, el, update: build(sc, el) || (() => {}) }
+})
+
+const ACT_DOT = { 1: 'var(--danger)', 2: 'var(--brand)', 3: 'var(--blue)', 4: 'var(--ink)' }
+
+/* ---------------------------------------------------- whoosh on act change */
+let actx = null
+function whoosh() {
+  if (!actx) return
+  const n = actx.sampleRate * .55
+  const buf = actx.createBuffer(1, n, actx.sampleRate)
+  const d = buf.getChannelData(0)
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.2)
+  const src = actx.createBufferSource(); src.buffer = buf
+  const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q = .8
+  bp.frequency.setValueAtTime(320, actx.currentTime)
+  bp.frequency.exponentialRampToValueAtTime(2600, actx.currentTime + .34)
+  const g = actx.createGain()
+  g.gain.setValueAtTime(0, actx.currentTime)
+  g.gain.linearRampToValueAtTime(.16, actx.currentTime + .07)
+  g.gain.exponentialRampToValueAtTime(.0008, actx.currentTime + .55)
+  src.connect(bp).connect(g).connect(actx.destination); src.start()
+}
+const fired = new Set()
+
+/* ------------------------------------------------------------- the clock */
+function frame(t) {
+  for (const s of live) {
+    const pre = 0.45, post = 0.45
+    const on = t > s.start - pre && t < s.end + post
+    if (!on) { if (s.el.style.opacity !== '0') { s.el.style.opacity = '0'; s.el.style.visibility = 'hidden' } continue }
+    s.el.style.visibility = 'visible'
+
+    const inP = P(t, s.start - 0.28, 0.5, 'out')
+    const outP = P(t, s.end - 0.3, 0.42, 'inOut')
+    s.el.style.opacity = String(inP * (1 - outP))
+    s.el.style.transform =
+      `translate3d(${lerp(34, 0, inP) - outP * 30}px,0,0) scale(${lerp(1.012, 1, inP) - outP * .008})`
+    s.update(t - s.start, t)
+  }
+
+  // Wordmark holds through the whole film except the opening and the sign off.
+  const mk = P(t, 1.2, .7) * (1 - P(t, 157.6, .5))
+  mark.style.opacity = String(mk)
+  mark.style.transform = `translate3d(0,${lerp(-14, 0, mk)}px,0)`
+
+  // Caption follows whichever scene owns the clock.
+  const cur = live.find(s => t >= s.start && t < s.end)
+  if (cur && cur.caption) {
+    if (capTx.textContent !== cur.caption) {
+      capTx.textContent = cur.caption
+      capDot.style.background = ACT_DOT[cur.act]
+    }
+    const c = P(t, cur.start + .35, .5) * (1 - P(t, cur.end - .45, .35))
+    capEl.style.opacity = String(c)
+    capEl.style.transform = `translate3d(${lerp(-22, 0, c)}px,0,0)`
+  } else capEl.style.opacity = '0'
+
+  // Act wipe: a hard sweep across the frame on each voice change.
+  let w = 0
+  for (const c of SPEAKER_CHANGES) {
+    const d = t - (c - .34)
+    if (d > 0 && d < .78) {
+      const p = d / .78
+      w = p < .5 ? E.out4(p / .5) : 1 - E.out4((p - .5) / .5)
+      wipe.style.transformOrigin = p < .5 ? 'left center' : 'right center'
+    }
+    if (!fired.has(c) && t >= c - .34 && t < c + .4) { fired.add(c); whoosh() }
+    if (fired.has(c) && t < c - 1) fired.delete(c)
+  }
+  wipe.style.transform = `scaleX(${w})`
+}
+
+/* --------------------------------------------------------- transport ---- */
+const aud = document.getElementById('aud')
+let raf = 0
+function loop() { frame(aud.currentTime); raf = requestAnimationFrame(loop) }
+
+// Click anywhere to play or pause. Space does the same. Arrows scrub 5s.
+function toggle() {
+  if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)()
+  if (actx.state === 'suspended') actx.resume()
+  if (aud.paused) { aud.play(); if (!raf) loop() } else { aud.pause() }
+}
+addEventListener('click', toggle)
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); toggle() }
+  if (e.code === 'ArrowRight') { aud.currentTime = Math.min(DURATION, aud.currentTime + 5); frame(aud.currentTime) }
+  if (e.code === 'ArrowLeft') { aud.currentTime = Math.max(0, aud.currentTime - 5); frame(aud.currentTime) }
+})
+
+// ?t=90 jumps straight to a moment, which is how a frame renderer drives this.
+const q = new URLSearchParams(location.search)
+if (q.has('t')) aud.currentTime = parseFloat(q.get('t')) || 0
+window.seek = t => { aud.currentTime = t; frame(t) }
+
+aud.addEventListener('loadeddata', () => frame(aud.currentTime))
+frame(0)
+</script>
+</body>
+</html>
