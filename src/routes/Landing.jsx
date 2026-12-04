@@ -603,123 +603,156 @@ function HowItWorks() {
             </div>
           </div>
 
-          {/* Far Right: Full-length ultra-thin-bezel Phone raised upward with larger VerifAi-logo tooltip */}
-          <div className="relative z-20 flex flex-col items-center pt-5 lg:-mt-11 lg:pt-0">
-            {/* Outside tooltip with ONLY larger VerifAi logo, overlapping the top edge of the phone */}
+          {/* Far Right: Sleek modern Phone Mockup */}
+          <div className="relative z-20 flex flex-col items-center pt-4 lg:-mt-8 lg:pt-0">
             <div
-              className="relative z-30 -mb-5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2"
-              style={{ boxShadow: 'var(--sh)' }}
+              className="relative z-20 w-[282px] sm:w-[296px] rounded-[42px] p-[7px]"
+              style={{
+                background: 'linear-gradient(155deg, #2C323B 0%, #171A20 100%)',
+                border: '1px solid rgba(255,255,255,0.14)',
+                boxShadow: '0 26px 64px rgba(20, 23, 28, 0.22), 0 6px 18px rgba(20, 23, 28, 0.10)',
+              }}
             >
-              <Mark size={32} />
-            </div>
-
-            {/* Full-length ultra-thin border Phone Mockup on the right side */}
-            <div
-              className="relative z-20 w-[274px] sm:w-[288px] rounded-[30px] bg-[#1C2026] p-[2px]"
-              style={{ boxShadow: '0 18px 40px rgba(20, 23, 28, 0.16)' }}
-            >
-              <div className="rounded-[28px] overflow-hidden bg-[var(--surface)] ring-1 ring-black/10 flex flex-col min-h-[528px]">
-                {/* Animated QR viewfinder header (clean top without time/notch/battery) */}
-                <div
-                  className="px-4 pt-7 pb-3.5 text-white transition-colors duration-300"
-                  style={{ background: slide.tone }}
-                >
-                  <div className="flex items-center justify-between gap-2 text-[10.5px] text-white/90">
-                    <span className="inline-flex items-center gap-1 font-medium">
-                      <Icon name="scan" size={12} /> QR scan result
-                    </span>
-                    <span className="t-mono text-[10px] bg-white/20 px-1.5 py-0.5 rounded">
-                      {slide.badge}
-                    </span>
-                  </div>
-
-                  {/* Live scanning QR box + animated scan beam */}
-                  <div className="mt-2.5 flex items-center gap-3 rounded-[12px] bg-white/12 p-2.5">
-                    <div className="relative h-[54px] w-[54px] shrink-0 rounded-[8px] bg-white p-1.5 overflow-hidden">
-                      <svg viewBox="0 0 36 36" className="w-full h-full text-[#14171C]" fill="currentColor" aria-hidden="true">
-                        <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zM24 2h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2z" />
-                        <rect x="15" y="4" width="3" height="3" /><rect x="15" y="10" width="3" height="3" />
-                        <rect x="4" y="15" width="3" height="3" /><rect x="10" y="15" width="6" height="3" />
-                        <rect x="19" y="15" width="5" height="3" /><rect x="28" y="15" width="6" height="3" />
-                        <rect x="15" y="21" width="4" height="4" /><rect x="22" y="21" width="4" height="4" />
-                        <rect x="29" y="21" width="5" height="4" /><rect x="15" y="28" width="6" height="6" />
-                        <rect x="24" y="28" width="4" height="3" /><rect x="30" y="28" width="4" height="6" />
-                      </svg>
-                      {/* Continuous animated scan laser */}
-                      <span
-                        className="animate-scan-beam motion-reduce:animate-none absolute inset-x-0.5 top-0 h-[2.5px] rounded-full"
-                        style={{ background: slide.tone, boxShadow: `0 0 8px ${slide.tone}` }}
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[13.5px] font-semibold leading-tight flex items-center gap-1.5">
-                        <Icon name={slide.icon} size={14} strokeWidth={2.5} className="shrink-0" />
-                        <span className="truncate">{slide.headline}</span>
-                      </p>
-                      <p className="text-[11px] text-white/85 mt-1 leading-snug">
-                        {slide.sub}
-                      </p>
-                    </div>
-                  </div>
+              <div className="rounded-[35px] overflow-hidden bg-[var(--bg)] ring-1 ring-white/10 flex flex-col min-h-[540px]">
+                {/* Modern Status Bar + Dynamic Island */}
+                <div className="relative flex items-center justify-between px-5 pt-2.5 pb-1.5 text-[11px] font-semibold tnum text-[var(--text)]" style={{ background: 'var(--surface)' }}>
+                  <span>9:41</span>
+                  <span className="h-[16px] w-[68px] rounded-full bg-[#171A20]" aria-hidden="true" />
+                  <span className="flex items-center gap-1 text-[var(--text)]" aria-hidden="true">
+                    <svg width="13" height="9" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1" /><rect x="4.3" y="5" width="3" height="6" rx="1" /><rect x="8.6" y="2.6" width="3" height="8.4" rx="1" /><rect x="12.9" y="0" width="3" height="11" rx="1" /></svg>
+                    <svg width="18" height="9" viewBox="0 0 22 11" fill="none"><rect x="0.5" y="0.5" width="18" height="10" rx="3" stroke="currentColor" opacity="0.4" /><rect x="2" y="2" width="14" height="7" rx="1.8" fill="currentColor" /><path d="M20.3 4v3a2 2 0 0 0 0-3z" fill="currentColor" opacity="0.4" /></svg>
+                  </span>
                 </div>
 
-                {/* Scanned product & registry details filling full-length phone */}
-                <div className="p-4 space-y-3 bg-[var(--surface)] flex-1 flex flex-col">
-                  <div className="flex items-center gap-2.5 pb-2.5 border-b border-[var(--border)]">
-                    <ProductShot kind="toner" banned={slide.id === 'clone'} size={36} />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[13px] font-semibold text-[var(--text)] truncate">
-                        {slide.product}
-                      </p>
-                      <p className="t-mono text-[10.5px] text-[var(--text-3)] truncate">
-                        {slide.reg}
-                      </p>
+                {/* App Top Bar */}
+                <div className="px-4 py-2 border-b border-[var(--border)] bg-[var(--surface)] flex items-center justify-between gap-2">
+                  <Mark size={20} />
+                  <span
+                    className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[9.5px] font-semibold tracking-wide"
+                    style={{ background: slide.toneBg, color: slide.tone }}
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full" style={{ background: slide.tone }} />
+                    {slide.badge}
+                  </span>
+                </div>
+
+                {/* Main App Screen Content */}
+                <div className="p-3.5 space-y-2.5 flex-1 flex flex-col">
+                  {/* Verdict Hero Card with animated QR preview */}
+                  <div
+                    className="rounded-[18px] border p-3 transition-colors duration-300"
+                    style={{
+                      background: slide.toneBg,
+                      borderColor: slide.id === 'clone' ? '#f2c1bc' : '#cbe5d0',
+                    }}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="relative h-[52px] w-[52px] shrink-0 rounded-[12px] bg-white border border-[var(--border)] p-1.5 overflow-hidden shadow-xs">
+                        <svg viewBox="0 0 36 36" className="w-full h-full text-[#14171C]" fill="currentColor" aria-hidden="true">
+                          <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zM24 2h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2z" />
+                          <rect x="15" y="4" width="3" height="3" /><rect x="15" y="10" width="3" height="3" />
+                          <rect x="4" y="15" width="3" height="3" /><rect x="10" y="15" width="6" height="3" />
+                          <rect x="19" y="15" width="5" height="3" /><rect x="28" y="15" width="6" height="3" />
+                          <rect x="15" y="21" width="4" height="4" /><rect x="22" y="21" width="4" height="4" />
+                          <rect x="29" y="21" width="5" height="4" /><rect x="15" y="28" width="6" height="6" />
+                          <rect x="24" y="28" width="4" height="3" /><rect x="30" y="28" width="4" height="6" />
+                        </svg>
+                        <span
+                          className="animate-scan-beam motion-reduce:animate-none absolute inset-x-0.5 top-0 h-[2.5px] rounded-full"
+                          style={{ background: slide.tone, boxShadow: `0 0 8px ${slide.tone}` }}
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5">
+                          <span
+                            className="h-5 w-5 rounded-full grid place-items-center shrink-0 text-white"
+                            style={{ background: slide.tone }}
+                          >
+                            <Icon name={slide.icon} size={11} strokeWidth={2.6} />
+                          </span>
+                          <p className="text-[13.5px] font-bold leading-tight truncate" style={{ color: slide.tone }}>
+                            {slide.headline}
+                          </p>
+                        </div>
+                        <p className="text-[11px] text-[var(--text-2)] mt-1 leading-snug">
+                          {slide.sub}
+                        </p>
+                      </div>
                     </div>
                   </div>
 
-                  <dl className="space-y-2 text-[11.5px]">
-                    <div className="flex items-center justify-between gap-2">
-                      <dt className="text-[var(--text-3)]">Serial</dt>
-                      <dd className="t-mono font-medium text-[var(--text)]">{slide.serial}</dd>
+                  {/* Product Passport Card */}
+                  <div className="rounded-[16px] border border-[var(--border)] bg-white p-3 shadow-xs">
+                    <div className="flex items-center gap-2.5 pb-2.5 border-b border-[var(--border)]">
+                      <span
+                        className="h-10 w-10 rounded-[10px] grid place-items-center shrink-0 border border-[var(--border)]"
+                        style={{ background: 'var(--surface-2)' }}
+                      >
+                        <ProductShot kind="toner" banned={slide.id === 'clone'} size={32} />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[12.5px] font-semibold text-[var(--text)] truncate">
+                          {slide.product}
+                        </p>
+                        <p className="t-mono text-[10px] text-[var(--text-3)] truncate mt-0.5">
+                          {slide.reg}
+                        </p>
+                      </div>
                     </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <dt className="text-[var(--text-3)]">{slide.row2Label}</dt>
-                      <dd className="text-[var(--text)] font-medium truncate">{slide.row2Value}</dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <dt className="text-[var(--text-3)]">{slide.row3Label}</dt>
-                      <dd className="font-medium" style={{ color: slide.row3Tone }}>
-                        {slide.row3Value}
-                      </dd>
-                    </div>
-                  </dl>
 
-                  {/* Scratch secret / chain proof box */}
-                  <div
-                    className="rounded-[10px] border border-[var(--border)] px-3 py-2.5"
-                    style={{ background: 'var(--surface-2)' }}
-                  >
-                    <div className="flex items-center justify-between text-[10.5px] text-[var(--text-3)]">
-                      <span>Scratch secret</span>
-                      <span className="t-mono font-semibold text-[var(--text)]">
+                    <dl className="mt-2.5 space-y-1.5 text-[11px]">
+                      <div className="flex items-center justify-between gap-2">
+                        <dt className="text-[var(--text-3)]">Serial</dt>
+                        <dd className="t-mono font-medium text-[var(--text)]">{slide.serial}</dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <dt className="text-[var(--text-3)]">{slide.row2Label}</dt>
+                        <dd className="text-[var(--text)] font-medium truncate">{slide.row2Value}</dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <dt className="text-[var(--text-3)]">{slide.row3Label}</dt>
+                        <dd className="font-semibold" style={{ color: slide.row3Tone }}>
+                          {slide.row3Value}
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  {/* Custody Trail + Scratch Secret Pill */}
+                  <div className="rounded-[16px] border border-[var(--border)] bg-white px-3 py-2.5">
+                    <div className="flex items-center justify-between text-[10.5px]">
+                      <span className="text-[var(--text-3)]">Scratch secret</span>
+                      <span className="t-mono font-semibold text-[var(--text)] bg-[var(--surface-2)] px-2 py-0.5 rounded-md border border-[var(--border)]">
                         {slide.id === 'clone' ? '7Q4-K9X-2MP' : '3KD-82M-QX7'}
                       </span>
                     </div>
-                    <div className="mt-2 flex items-center justify-between text-[10px] text-[var(--text-2)]">
-                      <span>Brand</span>
-                      <span className="h-[1px] flex-1 mx-1.5 bg-[var(--border-strong)]" />
-                      <span>Dist.</span>
-                      <span className="h-[1px] flex-1 mx-1.5 bg-[var(--border-strong)]" />
-                      <span>Shop</span>
-                      <span className="h-[1px] flex-1 mx-1.5 bg-[var(--border-strong)]" />
-                      <span className="font-semibold" style={{ color: slide.tone }}>
-                        {slide.id === 'clone' ? 'Clone' : 'Buyer'}
-                      </span>
+                    <div className="mt-2.5 flex items-center justify-between text-[10px]">
+                      {['Brand', 'Dist.', 'Shop', slide.id === 'clone' ? 'Clone' : 'Buyer'].map((node, i, arr) => {
+                        const isLast = i === arr.length - 1
+                        const dotColor = isLast ? slide.tone : 'var(--brand)'
+                        return (
+                          <div key={node} className="flex items-center flex-1 last:flex-none">
+                            <div className="flex flex-col items-center gap-1">
+                              <span
+                                className="h-2.5 w-2.5 rounded-full ring-2 ring-white"
+                                style={{ background: dotColor }}
+                              />
+                              <span
+                                className={isLast ? 'font-semibold' : 'text-[var(--text-2)]'}
+                                style={isLast ? { color: slide.tone } : undefined}
+                              >
+                                {node}
+                              </span>
+                            </div>
+                            {!isLast && <span className="h-[1.5px] flex-1 mx-1.5 -mt-3.5 rounded-full bg-[var(--border-strong)]" />}
+                          </div>
+                        )
+                      })}
                     </div>
                   </div>
 
-                  {/* Cycle indicator pills */}
+                  {/* Interactive Slide Switcher Dots */}
                   <div className="mt-auto pt-1 flex items-center justify-center gap-1.5">
                     {PHONE_SLIDES.map((item, idx) => (
                       <button
@@ -729,7 +762,7 @@ function HowItWorks() {
                         aria-label={`Show ${item.headline}`}
                         className="h-1.5 rounded-full transition-all duration-200"
                         style={{
-                          width: idx === slideIdx ? 18 : 6,
+                          width: idx === slideIdx ? 20 : 6,
                           background: idx === slideIdx ? item.tone : 'var(--border-strong)',
                         }}
                       />
@@ -737,23 +770,28 @@ function HowItWorks() {
                   </div>
                 </div>
 
-                {/* Bottom app navigation bar */}
-                <div className="border-t border-[var(--border)] bg-[var(--surface)] px-3 py-2 grid grid-cols-4 gap-1 text-[10px] text-[var(--text-3)]">
-                  {[
-                    { icon: 'home', label: 'Home' },
-                    { icon: 'scan', label: 'Scan', active: true },
-                    { icon: 'camera', label: 'Photo' },
-                    { icon: 'mic', label: 'Report' },
-                  ].map((tb) => (
-                    <div
-                      key={tb.label}
-                      className="flex flex-col items-center gap-0.5 py-1 rounded-[8px]"
-                      style={tb.active ? { background: slide.toneBg, color: slide.tone } : undefined}
-                    >
-                      <Icon name={tb.icon} size={14} strokeWidth={tb.active ? 2.2 : 1.75} />
-                      <span className="font-medium">{tb.label}</span>
-                    </div>
-                  ))}
+                {/* Bottom App Dock + Home Indicator */}
+                <div className="border-t border-[var(--border)] bg-[var(--surface)] px-3 pt-1.5 pb-1.5">
+                  <div className="grid grid-cols-4 gap-1 text-[9.5px] text-[var(--text-3)]">
+                    {[
+                      { icon: 'home', label: 'Home' },
+                      { icon: 'scan', label: 'Scan', active: true },
+                      { icon: 'camera', label: 'Photo' },
+                      { icon: 'mic', label: 'Report' },
+                    ].map((tb) => (
+                      <div
+                        key={tb.label}
+                        className="flex flex-col items-center gap-0.5 py-1 rounded-[10px]"
+                        style={tb.active ? { background: slide.toneBg, color: slide.tone } : undefined}
+                      >
+                        <Icon name={tb.icon} size={13} strokeWidth={tb.active ? 2.2 : 1.75} />
+                        <span className="font-medium">{tb.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex justify-center pt-1.5" aria-hidden="true">
+                    <span className="h-[3.5px] w-[96px] rounded-full bg-black/15" />
+                  </div>
                 </div>
               </div>
             </div>

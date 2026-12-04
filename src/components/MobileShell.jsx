@@ -111,7 +111,7 @@ export default function MobileShell({ role, children, tabs, tab, onTab, sidePane
 function StatusBar({ lang }) {
   return (
     <div className="shrink-0 relative flex items-center justify-between px-6 pt-3 pb-1.5 text-[12.5px] font-semibold tnum" style={{ background: 'var(--bg)' }}>
-      <span>{lang === 'bn' ? '৯:৪১' : '9:41'}</span>
+      <span className={lang === 'bn' ? 'font-bn font-bold' : ''}>{lang === 'bn' ? '৯:৪১' : '9:41'}</span>
       <span
         className="hidden md:block absolute left-1/2 -translate-x-1/2 top-2.5 h-[18px] w-[76px] rounded-full bg-[#181B20]"
         aria-hidden="true"
