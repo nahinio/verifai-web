@@ -85,34 +85,23 @@ Paste any of these into the checker on `/` or the Scan tab in `/buyer`.
 
 ---
 
-## Deploy
+## AI Usage & Disclosure
 
-Import the repo at **[vercel.com/new](https://vercel.com/new)**. Vercel detects Vite,
-so the build defaults are already correct.
+This project used AI tools during the Round 1 phase. As required by Rule 7.2 of the Aethermind 2026 rulebook, every tool is listed below.
 
-| Setting | Value |
-| :--- | :--- |
-| Framework | Vite |
-| Build command | `npm run build` |
-| Output directory | `dist` |
+| Area | Tool | How it was used |
+|---|---|---|
+| Documentation & research | **Claude Opus 5.5** (Anthropic) | Drafting the product documentation, business plan, pitch content and video script; summarising public sources |
+| Synthetic data | **Claude Opus 5.5** (Anthropic) | Generating the demo dataset: fictional brands, products, batches, codes, shops and activity numbers |
+| UI design & frontend | **Google Antigravity** (AI-assisted IDE) | Help with UI layout, components and frontend code |
+| Video | **Remotion** + **Google Antigravity** | The pitch video was built with Remotion (a React video framework), with code written using Antigravity's AI assistance |
 
-`vercel.json` carries the SPA rewrite and the asset cache headers.
+### Notes
 
-Link previews need an absolute URL, so the build writes the site's domain into the
-`og:` tags. It reads Vercel's own domain variable to find it, and that value is
-**baked in at build time**. Rename the project, or attach a custom domain, and the
-old domain stays in the tags until the next deploy, which leaves shared links with
-a blank preview image. Set it explicitly and that cannot happen:
-
-```
-SITE_URL = https://your-domain.vercel.app
-```
-
-Add it under **Settings → Environment Variables**, then redeploy. Platforms cache
-previews hard, so re-scrape the link afterwards with the
-[Facebook debugger](https://developers.facebook.com/tools/debug/) or by sharing it
-once with `?v=2` on the end.
-
+- **Human review:** All AI-generated text, code and data were reviewed, edited and tested by the team before use.
+- **Real vs synthetic data:** The banned-product list comes from public BSTI notices. All other data (brands, shops, codes, numbers) is synthetic and for demonstration only.
+- **Current scope:** This repository contains only the static frontend mockup and documentation. No backend, database or AI model code is included before the build phase (Dec 11, 2026, 12:00 PM).
+- **Outside APIs and open-source tools** used in the build phase (for example vision, OCR and speech-to-text services) will be added to this section as they are integrated.
 ---
 
 ## Layout
