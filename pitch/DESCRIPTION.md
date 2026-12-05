@@ -39,6 +39,18 @@ Serving SDG 3.9, 12.4 and 16.6.
 Built by Team Peak Unemployment. Every product screen in this film is the running
 application, recorded from the live app, not a mockup.
 
+## The four parts
+
+One part per voice. The handoffs were measured off the recording, not the script, and each
+one carries a sweep across the frame and a whoosh.
+
+| Part | In | Out | Runs | Covers |
+| --- | --- | --- | --- | --- |
+| 1, the problem | 0:00.00 | 0:26.20 | 26.2 s | hook, stat, blindspot, team |
+| 2, the product | 0:26.20 | 1:59.16 | 1:32.96 | chain, vision, voice, rag, intel, moat, stake |
+| 3, the goals | 1:59.16 | 2:20.35 | 21.2 s | sdg3, sdg12, sdg16 |
+| 4, the business | 2:20.35 | 2:43.87 | 23.5 s | cost, price, beachhead, scale, sign |
+
 ## Chapters
 
 0:00 The problem, half the samples fail
