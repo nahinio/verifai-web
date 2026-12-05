@@ -1596,7 +1596,7 @@ function WatchItWork() {
                     Demo Reel
                   </span>
                   <span className="t-mono absolute bottom-4 right-4 sm:bottom-5 sm:right-5 rounded-full border border-[#DCE6DE] bg-white/95 px-3 py-1 text-[11.5px] font-medium text-[var(--text-2)]" style={{ boxShadow: 'var(--sh-sm)' }}>
-                    01:45
+                    02:44
                   </span>
                 </button>
               )}
