@@ -88,7 +88,7 @@ Paste any of these into the checker on `/` or the Scan tab in `/buyer`.
 ## Deploy
 
 Import the repo at **[vercel.com/new](https://vercel.com/new)**. Vercel detects Vite,
-so the defaults are already correct and no environment variables are needed.
+so the build defaults are already correct.
 
 | Setting | Value |
 | :--- | :--- |
@@ -96,9 +96,22 @@ so the defaults are already correct and no environment variables are needed.
 | Build command | `npm run build` |
 | Output directory | `dist` |
 
-`vercel.json` carries the SPA rewrite and the asset cache headers, and the build
-reads Vercel's own domain variable to write absolute `og:` tags so shared links
-preview properly. Set `SITE_URL` only when you attach a custom domain.
+`vercel.json` carries the SPA rewrite and the asset cache headers.
+
+Link previews need an absolute URL, so the build writes the site's domain into the
+`og:` tags. It reads Vercel's own domain variable to find it, and that value is
+**baked in at build time**. Rename the project, or attach a custom domain, and the
+old domain stays in the tags until the next deploy, which leaves shared links with
+a blank preview image. Set it explicitly and that cannot happen:
+
+```
+SITE_URL = https://your-domain.vercel.app
+```
+
+Add it under **Settings → Environment Variables**, then redeploy. Platforms cache
+previews hard, so re-scrape the link afterwards with the
+[Facebook debugger](https://developers.facebook.com/tools/debug/) or by sharing it
+once with `?v=2` on the end.
 
 ---
 
