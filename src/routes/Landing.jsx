@@ -1430,6 +1430,9 @@ function Impact() {
 /* ------------------------------------------------------- watch it work */
 
 const DEMO_YOUTUBE_ID = 'jJ3yXlJ_wJ4'
+/* YouTube serves maxres only when the upload was large enough; hq always exists. */
+const DEMO_THUMB = `https://i.ytimg.com/vi/${DEMO_YOUTUBE_ID}/maxresdefault.jpg`
+const DEMO_THUMB_FALLBACK = `https://i.ytimg.com/vi/${DEMO_YOUTUBE_ID}/hqdefault.jpg`
 
 function WatchItWork() {
   const [playing, setPlaying] = useState(false)
@@ -1526,7 +1529,7 @@ function WatchItWork() {
                 onClick={() => setPlaying(true)}
                 className="btn btn-primary rounded-full h-[42px] px-6 text-[13.5px] font-semibold"
               >
-                {playing ? 'Playing demo' : 'Watch demo reel'}
+                {playing ? 'Playing demo' : 'Watch Demo'}
                 <Icon name="arrowRight" size={14} />
               </button>
             </div>
@@ -1551,35 +1554,28 @@ function WatchItWork() {
                   type="button"
                   onClick={() => setPlaying(true)}
                   aria-label="Play VerifAi demo video"
-                  className="group relative h-full w-full text-left focus-visible:outline-none"
-                  style={{
-                    backgroundColor: '#EEF5F0',
-                    backgroundImage: 'radial-gradient(rgba(21, 128, 61, 0.16) 1.1px, transparent 1.1px)',
-                    backgroundSize: '18px 18px',
-                  }}
+                  className="group relative h-full w-full text-left focus-visible:outline-none bg-[#EEF5F0]"
                 >
-                  {/* Light preview UI motif inside the video cover */}
-                  <div className="pointer-events-none absolute inset-0 flex items-center justify-between px-6 sm:px-12 opacity-90">
-                    <div
-                      className="hidden sm:flex flex-col gap-2 rounded-[14px] border border-[#DCE6DE] bg-white/90 px-4 py-3 text-[12px]"
-                      style={{ boxShadow: 'var(--sh)' }}
-                    >
-                      <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: 'var(--brand)' }}>
-                        <Icon name="check" size={13} strokeWidth={2.6} /> QR Verified
-                      </span>
-                      <span className="t-mono text-[11px] text-[var(--text-3)]">VFA-HB2611A-000101</span>
-                    </div>
-
-                    <div
-                      className="hidden sm:flex flex-col gap-2 rounded-[14px] border border-[#DCE6DE] bg-white/90 px-4 py-3 text-[12px]"
-                      style={{ boxShadow: 'var(--sh)' }}
-                    >
-                      <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: 'var(--danger-strong)' }}>
-                        <Icon name="alert" size={13} strokeWidth={2.3} /> Clone caught
-                      </span>
-                      <span className="t-mono text-[11px] text-[var(--text-3)]">Sylhet · Alert sent</span>
-                    </div>
-                  </div>
+                  {/* The film's own thumbnail, straight from YouTube */}
+                  <img
+                    src={DEMO_THUMB}
+                    alt=""
+                    width={1280}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      if (e.currentTarget.src !== DEMO_THUMB_FALLBACK) e.currentTarget.src = DEMO_THUMB_FALLBACK
+                    }}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                  {/* Scrim so the play button and the corner labels stay readable */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 transition-opacity duration-200 group-hover:opacity-75"
+                    style={{ background: 'linear-gradient(180deg, rgba(20,23,28,0.10) 0%, rgba(20,23,28,0.04) 45%, rgba(20,23,28,0.34) 100%)' }}
+                  />
 
                   {/* Centered white circular Play button */}
                   <span
@@ -1591,11 +1587,11 @@ function WatchItWork() {
                     </svg>
                   </span>
 
-                  {/* Light corner labels */}
-                  <span className="absolute bottom-4 left-4 sm:bottom-5 sm:left-5 rounded-full border border-[#DCE6DE] bg-white/95 px-3 py-1 text-[11.5px] font-semibold text-[var(--text)]" style={{ boxShadow: 'var(--sh-sm)' }}>
-                    Demo Reel
-                  </span>
-                  <span className="t-mono absolute bottom-4 right-4 sm:bottom-5 sm:right-5 rounded-full border border-[#DCE6DE] bg-white/95 px-3 py-1 text-[11.5px] font-medium text-[var(--text-2)]" style={{ boxShadow: 'var(--sh-sm)' }}>
+                  {/* Runtime, as video chrome: dark so it reads over the thumbnail */}
+                  <span
+                    className="t-mono absolute bottom-3 right-3 sm:bottom-4 sm:right-4 rounded-md px-2 py-0.5 text-[11.5px] font-medium text-white"
+                    style={{ background: 'rgba(20, 23, 28, 0.76)' }}
+                  >
                     02:44
                   </span>
                 </button>
