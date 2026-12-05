@@ -1,74 +1,59 @@
 # VerifAi
 
-Real, fake or banned? Know in seconds.
+Verify any cosmetic in seconds.
 
-A static frontend demo of a cosmetics authenticity and safety platform for
-Bangladesh. Eight routes, one shared demo state, no backend.
+A counterfeit-detection system for the Bangladeshi cosmetics market. Every
+genuine unit carries a one-time code minted by the brand. A buyer scratches it,
+scans it and gets a verdict: genuine, already claimed, or unknown. The same
+record is visible to the brand, the importer, the distributor, the shop and the
+regulator, so one scan is the whole supply chain's evidence.
+
+This repo is the web front end: the public landing page plus the six role
+portals (buyer, brand, distributor, shop, DGDA, admin), each a demo of the real
+product flow.
+
+## Stack
+
+React 18, Vite 5, Tailwind 3, React Router 6. No backend; the demo data is
+local. Routes are code-split with `React.lazy`.
 
 ## Run it
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # static output in dist/
+npm run build    # production build into dist/
+npm run preview  # serve the build locally
 ```
 
-Deploy `dist/` to any static host. `vercel.json` and `public/_redirects` carry
-the SPA rewrite that client-side routing needs.
+Node 18 or newer.
 
-## Routes
+## Deploy to Vercel
 
-| Route | What it is | How it renders |
-| --- | --- | --- |
-| `/` | Landing page | Responsive site |
-| `/portal` | Role picker and the five demo stories | Responsive site |
-| `/buyer` | Buyer app | Phone frame at 768px and up, full screen below |
-| `/shop` | Shop app | Phone frame at 768px and up, full screen below |
-| `/distributor` | Distributor app | Phone frame at 768px and up, full screen below |
-| `/brand` | Brand and importer portal | Sidebar portal |
-| `/dgda` | Regulator portal | Sidebar portal |
-| `/admin` | Platform admin | Sidebar portal |
+Import the repo at [vercel.com/new](https://vercel.com/new). Vercel detects
+Vite, so the defaults are already right:
 
-## The demo state
+| Setting | Value |
+| --- | --- |
+| Framework | Vite |
+| Build command | `npm run build` |
+| Output directory | `dist` |
 
-Every portal reads and writes one object in `localStorage`, seeded from
-`src/data/seed.json`. An action in one surface shows up in another, which is
-the thing worth demonstrating:
+No environment variables are required. `vercel.json` handles the SPA rewrite and
+the asset cache headers, and the build reads Vercel's own domain variable to
+write absolute `og:` URLs for link previews. To pin a custom domain instead, set
+`SITE_URL` in the project's environment variables.
 
-- Claim a code twice in `/buyer` and a clone alert appears in `/brand` and `/dgda`.
-- Publish a ban in `/dgda` and `/buyer` photo checks return Banned, while `/shop` gets a shelf alert.
-- Confirm a stock receipt in `/shop` and those codes become claimable.
-
-Open two tabs on different portals and they stay in step. "Reset demo data"
-sits in every side panel and in Admin, Demo controls.
-
-## What is real and what is not
-
-**Real:** the banned product list and its mercury readings come from public
-BSTI notices of July 2022 and August 2026. The four problem statistics on the
-landing page are sourced and carry their source line.
-
-**Synthetic:** every brand, importer, distributor, shop, person, DGDA
-registration number, batch, code, price and activity figure. A "Demo, synthetic
-data" banner is on every surface, deliberately.
-
-## Project layout
+## Layout
 
 ```
 src/
-  components/     the design system: Icon, Weave, VerdictCard, DistrictMap, shells
-  data/seed.json  all synthetic data
-  lib/            verify.js (verdict logic), format.js, copy.js (bn/en strings)
-  routes/         one file per route
-  state/demo.jsx  shared localStorage state and the hash chain
-docs/
-  PLACEHOLDER-IMAGES.md   how to swap the drawn placeholders for photography
-PRODUCT.md        product context
+  routes/      one file per page, lazy loaded
+  components/  shared UI
+  data/        demo records and sample codes
+  state/       shared context providers
+  lib/         helpers
+  styles/      Tailwind entry and design tokens
+public/        images, fonts, og.jpg, favicons
+scripts/       image optimisation (masters are kept outside this repo)
 ```
-
-## Language
-
-Buyer, shop and distributor default to Bangla. Web portals default to English.
-The toggle is in every top bar and side panel. Latin is set in Inter, Bangla in
-Anek Bangla, and serials and batch numbers in Spline Sans Mono. All three are
-self-hosted from `public/fonts/`, so there is no CDN dependency.
