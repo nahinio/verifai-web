@@ -1,6 +1,6 @@
 # VerifAi pitch film, review
 
-**File** `renders/pitch_2026-12-05_11-32-40.mp4` · 1920x1080 · 30 fps · 2:43.9 · 35.7 MB
+**File** `renders/pitch_2026-12-05_11-39-33.mp4` · 1920x1080 · 30 fps · 2:43.9 · 35.2 MB
 
 ## The clock
 
@@ -59,6 +59,8 @@ under the voice, and re-render.
   `assets/audio-raw.mp3`.
 - `bd-divisions.webp` is 250 px wide and is drawn at 700 px tall in `beachhead`, so its
   edge is soft. It is a flat silhouette, so it holds, but a larger source would be better.
+- `bd-map.webp` is no longer used. It is a 2400x576 basemap band, not a Bangladesh
+  silhouette, and behind the map it read as a lopsided smudge rather than texture.
 - The six tiles in `stake` are thumbnails. They are meant to read as six real consoles
   rather than to be read.
 - Measured, not heard: nobody listened to this render.

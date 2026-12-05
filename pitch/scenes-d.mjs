@@ -100,10 +100,6 @@ ${PAY.map(([, , , , t], i) =>
 scene('beachhead', D('beachhead'), `
     #bh-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:110px}
     #bh-map{height:700px;width:auto;display:block;opacity:0;position:relative;z-index:2}
-    #bh-band{position:absolute;left:50%;top:50%;width:1500px;height:auto;display:block;
-      margin:-180px 0 0 -750px;opacity:.5;z-index:1;
-      -webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 100%);
-      mask-image:radial-gradient(closest-side,#000 40%,transparent 100%)}
     #bh-copy{width:560px;flex:none}
     #bh-h{opacity:0}
     #bh-b{opacity:0;margin-top:22px;font-size:30px;color:var(--ink-2)}
@@ -112,7 +108,6 @@ scene('beachhead', D('beachhead'), `
 `    <div id="bh-g" class="clip" data-start="0" data-duration="${D('beachhead')}" data-track-index="0" data-layout-allow-overlap>
       <div id="bh-wrap">
         <div style="position:relative">
-          <img id="bh-band" src="assets/img/bd-map.webp" alt="" />
           <img id="bh-map" src="assets/img/bd-divisions.webp" alt="Bangladesh" />
           <div id="bh-dot"></div>
         </div>
