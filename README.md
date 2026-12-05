@@ -1,59 +1,119 @@
+<div align="center">
+
+<img src="public/logo.webp" alt="VerifAi" width="76" />
+
 # VerifAi
 
-Verify any cosmetic in seconds.
+**Verify any cosmetic in seconds: real, fake or banned.**
 
-A counterfeit-detection system for the Bangladeshi cosmetics market. Every
-genuine unit carries a one-time code minted by the brand. A buyer scratches it,
-scans it and gets a verdict: genuine, already claimed, or unknown. The same
-record is visible to the brand, the importer, the distributor, the shop and the
-regulator, so one scan is the whole supply chain's evidence.
+[![React](https://img.shields.io/badge/React%2018-149ECA?style=flat&logo=react&logoColor=white)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite%205-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%203-06B6D4?style=flat&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![React Router](https://img.shields.io/badge/Router%206-CA4245?style=flat&logo=reactrouter&logoColor=white)](https://reactrouter.com)
+[![Vercel](https://img.shields.io/badge/Deploy%20on%20Vercel-000000?style=flat&logo=vercel&logoColor=white)](https://vercel.com/new)
 
-This repo is the web front end: the public landing page plus the six role
-portals (buyer, brand, distributor, shop, DGDA, admin), each a demo of the real
-product flow.
+</div>
 
-## Stack
+---
 
-React 18, Vite 5, Tailwind 3, React Router 6. No backend; the demo data is
-local. Routes are code-split with `React.lazy`.
+## What it is
+
+Counterfeit cosmetics move through Bangladesh faster than anyone can trace them.
+VerifAi gives every genuine unit a one time code, minted by the brand and printed
+once. A buyer scratches it, scans it and gets a verdict in seconds: **genuine**,
+**already claimed**, **recalled**, or **never shipped**.
+
+The same record is open to all six parties at once. The brand that minted the code,
+the distributor that moved the carton, the shop that sold it, the regulator watching
+for harm, and the buyer holding the bottle all read one shared truth, so a single
+scan becomes the whole supply chain's evidence.
+
+This repository is the web front end: the public site plus six working role apps,
+every one of them driven by the same local demo state. Switch between **English and
+বাংলা** anywhere with the language toggle.
+
+---
 
 ## Run it
 
-```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build into dist/
-npm run preview  # serve the build locally
-```
-
 Node 18 or newer.
 
-## Deploy to Vercel
+```bash
+git clone https://github.com/nahinio/verifai-web.git
+cd verifai-web
+npm install
+npm run dev
+```
 
-Import the repo at [vercel.com/new](https://vercel.com/new). Vercel detects
-Vite, so the defaults are already right:
+Open **http://localhost:5173**.
+
+| Command | What it does |
+| :--- | :--- |
+| `npm run dev` | Dev server with hot reload |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve that build locally |
+
+---
+
+## Where to go
+
+Every route is a real screen, not a mockup. Changes in one show up in the others,
+because all seven share one live demo state.
+
+| Route | What you get |
+| :--- | :--- |
+| **`/`** | Landing page. The pitch, how it works, the demo film, and a code checker you can type into right away. |
+| **`/portal`** | The role picker. One door into all six apps below. Start here. |
+| **`/buyer`** | Buyer's phone app. Home, Scan, Photo, Report, History. Scan a code, read the verdict, claim the unit. |
+| **`/shop`** | Shop counter app. Home, Receive, Stock, Alerts, Profile. Receive cartons and check a unit before selling it. |
+| **`/distributor`** | Distributor app. Home, Scan in, Scan out, Stock, Shipments. Move cartons and keep the chain unbroken. |
+| **`/brand`** | Brand console. Dashboard, Products, Batches and codes, Label orders, Supply chain, Clone alerts. Mint codes and watch where they surface. |
+| **`/dgda`** | Regulator console. Overview, Heat map, Safety signals, Clone hotspots, Bans and recalls, Registry. Spot harm early and act on it. |
+| **`/admin`** | Operator console. Overview, Organisations, Users, Label orders and printers, AI quality, System. |
+
+### Codes to try
+
+Paste any of these into the checker on `/` or the Scan tab in `/buyer`.
+
+| Serial | Secret | What happens |
+| :--- | :--- | :--- |
+| `VFA-HB2611A-000101` | `3KD-82M-QX7` | Verified, first claim |
+| `VFA-HB2611A-000042` | `7Q4-K9X-2MP` | Already claimed in Dhanmondi |
+| `VFA-NA2609B-000310` | `9PL-44T-HC2` | Active code, recalled batch |
+| `VFA-NF2612A-000005` | `2WX-7NB-M4R` | Claimed before a shop ever received it |
+| `VFA-HB2611A-000999` | `000-000-000` | Wrong secret, cannot verify |
+
+---
+
+## Deploy
+
+Import the repo at **[vercel.com/new](https://vercel.com/new)**. Vercel detects Vite,
+so the defaults are already correct and no environment variables are needed.
 
 | Setting | Value |
-| --- | --- |
+| :--- | :--- |
 | Framework | Vite |
 | Build command | `npm run build` |
 | Output directory | `dist` |
 
-No environment variables are required. `vercel.json` handles the SPA rewrite and
-the asset cache headers, and the build reads Vercel's own domain variable to
-write absolute `og:` URLs for link previews. To pin a custom domain instead, set
-`SITE_URL` in the project's environment variables.
+`vercel.json` carries the SPA rewrite and the asset cache headers, and the build
+reads Vercel's own domain variable to write absolute `og:` tags so shared links
+preview properly. Set `SITE_URL` only when you attach a custom domain.
+
+---
 
 ## Layout
 
 ```
 src/
-  routes/      one file per page, lazy loaded
-  components/  shared UI
-  data/        demo records and sample codes
-  state/       shared context providers
-  lib/         helpers
-  styles/      Tailwind entry and design tokens
-public/        images, fonts, og.jpg, favicons
-scripts/       image optimisation (masters are kept outside this repo)
+  routes/       one file per page, each lazy loaded
+  components/   shared UI
+  state/        the demo state every role reads and writes
+  data/         seed records, batches, codes
+  lib/          verification logic, formatting, bilingual copy
+  styles/       Tailwind entry and design tokens
+public/         images, fonts, favicons, og image
+scripts/        image optimisation, masters kept outside this repo
 ```
+
+No backend. Everything runs in the browser against the seed data.
