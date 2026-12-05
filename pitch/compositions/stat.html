@@ -1,0 +1,150 @@
+<template>
+  <style>
+    #root{--bg:#FBFBFA; --surface:#FFFFFF; --surface-2:#FAFAFB; --surface-3:#F1F2F5; --line:#E8E9ED; --line-2:#D7D9E0; --ink:#14171C; --ink-2:#585F6B; --ink-3:#727986; --brand:#15803D; --brand-strong:#116632; --brand-bright:#46BC4B; --brand-tint:#EAF6EC; --danger:#C9382B; --danger-strong:#A8281C; --danger-tint:#FDF0EE; --warn:#AE8347; --warn-tint:#FDF2DF; --blue:#3D63DD; --blue-tint:#EDF1FD; --sh-sm:0 1px 2px rgba(20,23,28,.04), 0 1px 3px rgba(20,23,28,.05); --sh-lg:0 2px 4px rgba(20,23,28,.04), 0 12px 28px rgba(20,23,28,.08); --sh-xl:0 10px 24px rgba(20,23,28,.08), 0 30px 70px rgba(20,23,28,.12);}
+
+    @font-face{font-family:"Hind Siliguri";font-weight:400;font-display:block;
+      src:url('assets/fonts/hind-siliguri-1.woff2') format('woff2')}
+    @font-face{font-family:"Hind Siliguri";font-weight:600;font-display:block;
+      src:url('assets/fonts/hind-siliguri-7.woff2') format('woff2')}
+    @font-face{font-family:"Hind Siliguri";font-weight:700;font-display:block;
+      src:url('assets/fonts/hind-siliguri-10.woff2') format('woff2')}
+    @font-face{font-family:"Spline Sans Mono";font-weight:300 700;font-display:block;
+      src:url('assets/fonts/spline-sans-mono-latin.woff2') format('woff2')}
+
+    #root{position:absolute;inset:0;font-family:Inter,sans-serif;color:var(--ink);
+      -webkit-font-smoothing:antialiased}
+    .pad{position:absolute;inset:0;padding:150px 150px 185px}
+    .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+      justify-content:center;text-align:center;padding:0 150px 40px}
+    .kicker{font-size:28px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+    .h1{font-size:104px;font-weight:700;letter-spacing:-.04em;line-height:1.02}
+    .h2{font-size:72px;font-weight:700;letter-spacing:-.035em;line-height:1.06}
+    .h3{font-size:44px;font-weight:600;letter-spacing:-.025em;line-height:1.12}
+    .body{font-size:30px;line-height:1.45;color:var(--ink-2)}
+    .mono{font-family:"Spline Sans Mono",monospace;letter-spacing:-.01em}
+    .bn{font-family:"Hind Siliguri",Inter,sans-serif}
+    .g{color:var(--brand)} .r{color:var(--danger)} .w{color:var(--warn)} .bl{color:var(--blue)}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh-lg)}
+    .pill{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line-2);
+      background:var(--surface);border-radius:999px;padding:12px 26px;font-size:28px;font-weight:600;
+      box-shadow:var(--sh-sm)}
+    .pill i{width:12px;height:12px;border-radius:999px;display:block;flex:none}
+    .hid{opacity:0}
+    .ph{display:block;filter:drop-shadow(0 26px 56px rgba(20,23,28,.20))}
+    .bw{border-radius:18px;overflow:hidden;background:var(--surface);
+      border:1px solid var(--line);box-shadow:var(--sh-xl)}
+    .bw-bar[data-layout-ignore]{height:44px;display:flex;align-items:center;gap:9px;padding:0 18px;
+      background:var(--surface-3);border-bottom:1px solid var(--line)}
+    .bw-bar i{width:11px;height:11px;border-radius:999px;background:var(--line-2);display:block;flex:none}
+    .bw-url{margin-left:16px;font-size:15px;color:var(--ink-3);font-family:"Spline Sans Mono",monospace}
+    .bw img{display:block;width:100%}
+    .ring{position:absolute;border:3px solid var(--brand);border-radius:14px;
+      box-shadow:0 0 0 6px rgba(21,128,61,.14)}
+    .ring.bad{border-color:var(--danger);box-shadow:0 0 0 6px rgba(201,56,43,.14)}
+    .note{position:absolute;display:flex;align-items:center;gap:10px;background:var(--surface);
+      border:1px solid var(--line-2);border-radius:12px;padding:13px 20px;font-size:28px;
+      font-weight:600;box-shadow:var(--sh-lg);white-space:nowrap}
+    .note i{width:10px;height:10px;border-radius:999px;display:block;flex:none}
+    .clip{position:absolute;inset:0}
+
+    #stat-row{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:130px}
+    #stat-left{flex:none;width:600px}
+    #stat-n{font-size:184px;font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--danger);margin-top:26px;opacity:0}
+    #stat-grid{display:grid;grid-template-columns:repeat(6,88px);gap:24px;flex:none}
+    .st-cell{position:relative;width:88px;height:96px;opacity:0}
+    .mp{position:absolute;inset:0;border-radius:13px;border:3px solid var(--ink-3);background:var(--surface)}
+    .mp::before{content:"";position:absolute;left:26%;right:26%;top:-12px;height:12px;
+      border-radius:4px 4px 0 0;background:var(--ink-3)}
+    .st-f{opacity:0}
+    .st-f.mp{border-color:var(--danger);background:var(--danger-tint)}
+    .st-f.mp::before{background:var(--danger)}
+  </style>
+  <div id="root" data-composition-id="stat" data-width="1920" data-height="1080">
+    <div id="stat-g" class="clip" data-start="0" data-duration="6.8" data-track-index="0">
+      <div id="stat-row">
+        <div id="stat-left">
+          <div id="stat-chip" class="pill hid"><i style="background:var(--danger)"></i>BSTI lab results</div>
+          <div id="stat-n">0%</div>
+          <div id="stat-b" class="body hid" style="margin-top:20px;font-size:34px">
+            of imported cosmetic samples came back fake, unapproved or substandard.
+          </div>
+        </div>
+        <div id="stat-grid">
+          <div class="st-cell" id="st-cell0"><div class="mp"></div><div class="mp st-f" id="st-f0"></div></div>
+          <div class="st-cell" id="st-cell1"><div class="mp"></div><div class="mp st-f" id="st-f1"></div></div>
+          <div class="st-cell" id="st-cell2"><div class="mp"></div><div class="mp st-f" id="st-f2"></div></div>
+          <div class="st-cell" id="st-cell3"><div class="mp"></div><div class="mp st-f" id="st-f3"></div></div>
+          <div class="st-cell" id="st-cell4"><div class="mp"></div><div class="mp st-f" id="st-f4"></div></div>
+          <div class="st-cell" id="st-cell5"><div class="mp"></div><div class="mp st-f" id="st-f5"></div></div>
+          <div class="st-cell" id="st-cell6"><div class="mp"></div><div class="mp st-f" id="st-f6"></div></div>
+          <div class="st-cell" id="st-cell7"><div class="mp"></div><div class="mp st-f" id="st-f7"></div></div>
+          <div class="st-cell" id="st-cell8"><div class="mp"></div><div class="mp st-f" id="st-f8"></div></div>
+          <div class="st-cell" id="st-cell9"><div class="mp"></div><div class="mp st-f" id="st-f9"></div></div>
+          <div class="st-cell" id="st-cell10"><div class="mp"></div><div class="mp st-f" id="st-f10"></div></div>
+          <div class="st-cell" id="st-cell11"><div class="mp"></div><div class="mp st-f" id="st-f11"></div></div>
+          <div class="st-cell" id="st-cell12"><div class="mp"></div><div class="mp st-f" id="st-f12"></div></div>
+          <div class="st-cell" id="st-cell13"><div class="mp"></div><div class="mp st-f" id="st-f13"></div></div>
+          <div class="st-cell" id="st-cell14"><div class="mp"></div><div class="mp st-f" id="st-f14"></div></div>
+          <div class="st-cell" id="st-cell15"><div class="mp"></div><div class="mp st-f" id="st-f15"></div></div>
+          <div class="st-cell" id="st-cell16"><div class="mp"></div><div class="mp st-f" id="st-f16"></div></div>
+          <div class="st-cell" id="st-cell17"><div class="mp"></div><div class="mp st-f" id="st-f17"></div></div>
+          <div class="st-cell" id="st-cell18"><div class="mp"></div><div class="mp st-f" id="st-f18"></div></div>
+          <div class="st-cell" id="st-cell19"><div class="mp"></div><div class="mp st-f" id="st-f19"></div></div>
+          <div class="st-cell" id="st-cell20"><div class="mp"></div><div class="mp st-f" id="st-f20"></div></div>
+          <div class="st-cell" id="st-cell21"><div class="mp"></div><div class="mp st-f" id="st-f21"></div></div>
+          <div class="st-cell" id="st-cell22"><div class="mp"></div><div class="mp st-f" id="st-f22"></div></div>
+          <div class="st-cell" id="st-cell23"><div class="mp"></div><div class="mp st-f" id="st-f23"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#stat-row", { scale: 1, x: 0 }, { scale: 1.035, x: -16, duration: 6.8, ease: "none" }, 0);
+    const stC = { v: 0 };
+    const stN = () => document.getElementById("stat-n");
+    tl.fromTo("#stat-chip", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .5, ease: "power3.out" }, 0.2);
+    tl.fromTo("#stat-b", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .65, ease: "power3.out" }, 1.2);
+    tl.fromTo("#st-cell0", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 0.45);
+    tl.fromTo("#st-cell1", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 0.49);
+    tl.fromTo("#st-cell2", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 0.52);
+    tl.fromTo("#st-cell3", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 0.56);
+    tl.fromTo("#st-cell4", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 0.59);
+    tl.fromTo("#st-cell5", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 0.63);
+    tl.fromTo("#st-cell6", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 0.67);
+    tl.fromTo("#st-cell7", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 0.7);
+    tl.fromTo("#st-cell8", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 0.74);
+    tl.fromTo("#st-cell9", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 0.77);
+    tl.fromTo("#st-cell10", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 0.81);
+    tl.fromTo("#st-cell11", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 0.85);
+    tl.fromTo("#st-cell12", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 0.88);
+    tl.fromTo("#st-cell13", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 0.92);
+    tl.fromTo("#st-cell14", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 0.95);
+    tl.fromTo("#st-cell15", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 0.99);
+    tl.fromTo("#st-cell16", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 1.03);
+    tl.fromTo("#st-cell17", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 1.06);
+    tl.fromTo("#st-cell18", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 1.1);
+    tl.fromTo("#st-cell19", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 1.13);
+    tl.fromTo("#st-cell20", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 1.17);
+    tl.fromTo("#st-cell21", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 1.21);
+    tl.fromTo("#st-cell22", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 1.24);
+    tl.fromTo("#st-cell23", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 1.28);
+    tl.fromTo("#stat-n", { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .5, ease: "power3.out" }, 0.9);
+    tl.to("#stat-n", { scale: 1.07, duration: .26, yoyo: true, repeat: 1, ease: "power2.out" }, 4.46);
+    tl.fromTo(stC, { v: 0 }, { v: 50, duration: 3.7, ease: "power2.inOut",
+      onUpdate: () => { const e = stN(); if (e) e.textContent = Math.round(stC.v) + "%"; } }, 1.1);
+    tl.fromTo("#st-f0", { opacity: 0 }, { opacity: 1, duration: .3, ease: "power2.out" }, 4.65);
+    tl.fromTo("#st-f2", { opacity: 0 }, { opacity: 1, duration: .3, ease: "power2.out" }, 4.71);
+    tl.fromTo("#st-f4", { opacity: 0 }, { opacity: 1, duration: .3, ease: "power2.out" }, 4.76);
+    tl.fromTo("#st-f6", { opacity: 0 }, { opacity: 1, duration: .3, ease: "power2.out" }, 4.81);
+    tl.fromTo("#st-f8", { opacity: 0 }, { opacity: 1, duration: .3, ease: "power2.out" }, 4.87);
+    tl.fromTo("#st-f10", { opacity: 0 }, { opacity: 1, duration: .3, ease: "power2.out" }, 4.93);
+    tl.fromTo("#st-f12", { opacity: 0 }, { opacity: 1, duration: .3, ease: "power2.out" }, 4.98);
+    tl.fromTo("#st-f14", { opacity: 0 }, { opacity: 1, duration: .3, ease: "power2.out" }, 5.04);
+    tl.fromTo("#st-f16", { opacity: 0 }, { opacity: 1, duration: .3, ease: "power2.out" }, 5.09);
+    tl.fromTo("#st-f18", { opacity: 0 }, { opacity: 1, duration: .3, ease: "power2.out" }, 5.14);
+    tl.fromTo("#st-f20", { opacity: 0 }, { opacity: 1, duration: .3, ease: "power2.out" }, 5.2);
+    tl.fromTo("#st-f22", { opacity: 0 }, { opacity: 1, duration: .3, ease: "power2.out" }, 5.26);
+    window.__timelines["stat"] = tl;
+  </script>
+</template>

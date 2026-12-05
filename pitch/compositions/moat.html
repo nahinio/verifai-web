@@ -1,0 +1,157 @@
+<template>
+  <style>
+    #root{--bg:#FBFBFA; --surface:#FFFFFF; --surface-2:#FAFAFB; --surface-3:#F1F2F5; --line:#E8E9ED; --line-2:#D7D9E0; --ink:#14171C; --ink-2:#585F6B; --ink-3:#727986; --brand:#15803D; --brand-strong:#116632; --brand-bright:#46BC4B; --brand-tint:#EAF6EC; --danger:#C9382B; --danger-strong:#A8281C; --danger-tint:#FDF0EE; --warn:#AE8347; --warn-tint:#FDF2DF; --blue:#3D63DD; --blue-tint:#EDF1FD; --sh-sm:0 1px 2px rgba(20,23,28,.04), 0 1px 3px rgba(20,23,28,.05); --sh-lg:0 2px 4px rgba(20,23,28,.04), 0 12px 28px rgba(20,23,28,.08); --sh-xl:0 10px 24px rgba(20,23,28,.08), 0 30px 70px rgba(20,23,28,.12);}
+
+    @font-face{font-family:"Hind Siliguri";font-weight:400;font-display:block;
+      src:url('assets/fonts/hind-siliguri-1.woff2') format('woff2')}
+    @font-face{font-family:"Hind Siliguri";font-weight:600;font-display:block;
+      src:url('assets/fonts/hind-siliguri-7.woff2') format('woff2')}
+    @font-face{font-family:"Hind Siliguri";font-weight:700;font-display:block;
+      src:url('assets/fonts/hind-siliguri-10.woff2') format('woff2')}
+    @font-face{font-family:"Spline Sans Mono";font-weight:300 700;font-display:block;
+      src:url('assets/fonts/spline-sans-mono-latin.woff2') format('woff2')}
+
+    #root{position:absolute;inset:0;font-family:Inter,sans-serif;color:var(--ink);
+      -webkit-font-smoothing:antialiased}
+    .pad{position:absolute;inset:0;padding:150px 150px 185px}
+    .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+      justify-content:center;text-align:center;padding:0 150px 40px}
+    .kicker{font-size:28px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+    .h1{font-size:104px;font-weight:700;letter-spacing:-.04em;line-height:1.02}
+    .h2{font-size:72px;font-weight:700;letter-spacing:-.035em;line-height:1.06}
+    .h3{font-size:44px;font-weight:600;letter-spacing:-.025em;line-height:1.12}
+    .body{font-size:30px;line-height:1.45;color:var(--ink-2)}
+    .mono{font-family:"Spline Sans Mono",monospace;letter-spacing:-.01em}
+    .bn{font-family:"Hind Siliguri",Inter,sans-serif}
+    .g{color:var(--brand)} .r{color:var(--danger)} .w{color:var(--warn)} .bl{color:var(--blue)}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh-lg)}
+    .pill{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line-2);
+      background:var(--surface);border-radius:999px;padding:12px 26px;font-size:28px;font-weight:600;
+      box-shadow:var(--sh-sm)}
+    .pill i{width:12px;height:12px;border-radius:999px;display:block;flex:none}
+    .hid{opacity:0}
+    .ph{display:block;filter:drop-shadow(0 26px 56px rgba(20,23,28,.20))}
+    .bw{border-radius:18px;overflow:hidden;background:var(--surface);
+      border:1px solid var(--line);box-shadow:var(--sh-xl)}
+    .bw-bar[data-layout-ignore]{height:44px;display:flex;align-items:center;gap:9px;padding:0 18px;
+      background:var(--surface-3);border-bottom:1px solid var(--line)}
+    .bw-bar i{width:11px;height:11px;border-radius:999px;background:var(--line-2);display:block;flex:none}
+    .bw-url{margin-left:16px;font-size:15px;color:var(--ink-3);font-family:"Spline Sans Mono",monospace}
+    .bw img{display:block;width:100%}
+    .ring{position:absolute;border:3px solid var(--brand);border-radius:14px;
+      box-shadow:0 0 0 6px rgba(21,128,61,.14)}
+    .ring.bad{border-color:var(--danger);box-shadow:0 0 0 6px rgba(201,56,43,.14)}
+    .note{position:absolute;display:flex;align-items:center;gap:10px;background:var(--surface);
+      border:1px solid var(--line-2);border-radius:12px;padding:13px 20px;font-size:28px;
+      font-weight:600;box-shadow:var(--sh-lg);white-space:nowrap}
+    .note i{width:10px;height:10px;border-radius:999px;display:block;flex:none}
+    .clip{position:absolute;inset:0}
+
+    #mt-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+      justify-content:center;padding-bottom:40px}
+    #mt-h{opacity:0;margin-bottom:46px}
+    #mt-grid{position:relative;z-index:1;display:grid;grid-template-columns:600px repeat(4,256px);align-items:center}
+    .mt-hd{font-size:28px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+      color:var(--ink-3);text-align:center;padding-bottom:22px;opacity:0}
+    .mt-hd.us{color:var(--brand)}
+    .mt-rw{font-size:28px;font-weight:500;color:var(--ink);padding:19px 30px 19px 0;opacity:0}
+    .mt-cl{display:grid;place-items:center;padding:19px 0}
+    .mt-cl span{width:34px;height:34px;display:block;opacity:0;color:var(--line-2)}
+    .mt-cl.us span{color:var(--brand)}
+    .mt-ln{grid-column:1 / -1;height:1px;background:var(--line);transform-origin:left center}
+    #mt-us{position:absolute;top:-16px;bottom:-16px;right:0;width:256px;border-radius:18px;
+      background:var(--brand-tint);opacity:0;z-index:0}
+    #mt-tbl{position:relative}
+  </style>
+  <div id="root" data-composition-id="moat" data-width="1920" data-height="1080">
+    <div id="mt-g" class="clip" data-start="0" data-duration="9.6" data-track-index="0" data-layout-allow-overlap>
+      <div id="mt-wrap">
+        <div id="mt-h" class="h2">Four things at once.<br />Nothing else does <span class="g">all four</span>.</div>
+        <div id="mt-tbl">
+          <div id="mt-us"></div>
+          <div id="mt-grid">
+            <div></div>
+            <div class="mt-hd" id="mt-hd0">QR stickers</div>
+            <div class="mt-hd" id="mt-hd1">Brand hotlines</div>
+            <div class="mt-hd" id="mt-hd2">Marketplace badges</div>
+            <div class="mt-hd us" id="mt-hd3">VerifAi</div>
+            <div class="mt-ln" id="mt-ln0"></div>
+            <div class="mt-rw" id="mt-rw0">A code per unit, claimed once</div>
+            <div class="mt-cl"><span id="mt-c0-0"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor"
+        stroke-width="3.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></span></div>
+            <div class="mt-cl"><span id="mt-c0-1"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor"
+        stroke-width="3.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></span></div>
+            <div class="mt-cl"><span id="mt-c0-2"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor"
+        stroke-width="3.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></span></div>
+            <div class="mt-cl us"><span id="mt-c0-3"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor"
+        stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 5.5"/></svg></span></div>
+            <div class="mt-ln" id="mt-ln1"></div>
+            <div class="mt-rw" id="mt-rw1">Works with no code on the pack</div>
+            <div class="mt-cl"><span id="mt-c1-0"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor"
+        stroke-width="3.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></span></div>
+            <div class="mt-cl"><span id="mt-c1-1"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor"
+        stroke-width="3.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></span></div>
+            <div class="mt-cl"><span id="mt-c1-2"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor"
+        stroke-width="3.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></span></div>
+            <div class="mt-cl us"><span id="mt-c1-3"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor"
+        stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 5.5"/></svg></span></div>
+            <div class="mt-ln" id="mt-ln2"></div>
+            <div class="mt-rw" id="mt-rw2">Bangla voice, spoken not typed</div>
+            <div class="mt-cl"><span id="mt-c2-0"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor"
+        stroke-width="3.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></span></div>
+            <div class="mt-cl"><span id="mt-c2-1"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor"
+        stroke-width="3.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></span></div>
+            <div class="mt-cl"><span id="mt-c2-2"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor"
+        stroke-width="3.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></span></div>
+            <div class="mt-cl us"><span id="mt-c2-3"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor"
+        stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 5.5"/></svg></span></div>
+            <div class="mt-ln" id="mt-ln3"></div>
+            <div class="mt-rw" id="mt-rw3">Live evidence to the regulator</div>
+            <div class="mt-cl"><span id="mt-c3-0"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor"
+        stroke-width="3.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></span></div>
+            <div class="mt-cl"><span id="mt-c3-1"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor"
+        stroke-width="3.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></span></div>
+            <div class="mt-cl"><span id="mt-c3-2"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor"
+        stroke-width="3.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></span></div>
+            <div class="mt-cl us"><span id="mt-c3-3"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor"
+        stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 5.5"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#mt-h", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .55, ease: "power3.out" }, 0.2);
+    tl.fromTo("#mt-hd0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .4, ease: "power3.out" }, 1.3);
+    tl.fromTo("#mt-hd1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .4, ease: "power3.out" }, 1.42);
+    tl.fromTo("#mt-hd2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .4, ease: "power3.out" }, 1.54);
+    tl.fromTo("#mt-hd3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .4, ease: "power3.out" }, 1.66);
+    tl.fromTo("#mt-us", { opacity: 0, scaleY: .6 }, { opacity: 1, scaleY: 1, duration: .5, ease: "power3.out" }, 1.7);
+    tl.fromTo("#mt-ln0", { scaleX: 0 }, { scaleX: 1, duration: .45, ease: "power3.inOut" }, 2.1);
+    tl.fromTo("#mt-rw0", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: .45, ease: "power3.out" }, 2.2);
+    tl.fromTo("#mt-c0-0", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "power2.out" }, 2.45);
+    tl.fromTo("#mt-c0-1", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "power2.out" }, 2.58);
+    tl.fromTo("#mt-c0-2", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "power2.out" }, 2.71);
+    tl.fromTo("#mt-c0-3", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(3)" }, 2.84);
+    tl.fromTo("#mt-ln1", { scaleX: 0 }, { scaleX: 1, duration: .45, ease: "power3.inOut" }, 3.55);
+    tl.fromTo("#mt-rw1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: .45, ease: "power3.out" }, 3.65);
+    tl.fromTo("#mt-c1-0", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "power2.out" }, 3.9);
+    tl.fromTo("#mt-c1-1", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "power2.out" }, 4.03);
+    tl.fromTo("#mt-c1-2", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "power2.out" }, 4.16);
+    tl.fromTo("#mt-c1-3", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(3)" }, 4.29);
+    tl.fromTo("#mt-ln2", { scaleX: 0 }, { scaleX: 1, duration: .45, ease: "power3.inOut" }, 5);
+    tl.fromTo("#mt-rw2", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: .45, ease: "power3.out" }, 5.1);
+    tl.fromTo("#mt-c2-0", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "power2.out" }, 5.35);
+    tl.fromTo("#mt-c2-1", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "power2.out" }, 5.48);
+    tl.fromTo("#mt-c2-2", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "power2.out" }, 5.61);
+    tl.fromTo("#mt-c2-3", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(3)" }, 5.74);
+    tl.fromTo("#mt-ln3", { scaleX: 0 }, { scaleX: 1, duration: .45, ease: "power3.inOut" }, 6.45);
+    tl.fromTo("#mt-rw3", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: .45, ease: "power3.out" }, 6.55);
+    tl.fromTo("#mt-c3-0", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "power2.out" }, 6.8);
+    tl.fromTo("#mt-c3-1", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "power2.out" }, 6.93);
+    tl.fromTo("#mt-c3-2", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "power2.out" }, 7.06);
+    tl.fromTo("#mt-c3-3", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(3)" }, 7.19);
+    window.__timelines["moat"] = tl;
+  </script>
+</template>

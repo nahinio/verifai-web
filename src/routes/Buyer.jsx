@@ -10,7 +10,7 @@ import { useDemo } from '../state/demo'
 import { makeT } from '../lib/copy'
 import { evaluate, evaluatePhoto, VERDICT, productById, brandById, codeBySerial } from '../lib/verify'
 import { dateShort, timeShort, num, bnNum } from '../lib/format'
-import { BUYER_TABS, ProductInfo, VerdictScreen } from './buyer-screens'
+import { BUYER_TABS, ProductInfo, VerdictScreen, Row } from './buyer-screens'
 import seed from '../data/seed.json'
 
 export default function Buyer() {

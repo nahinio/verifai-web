@@ -61,7 +61,7 @@ export function ProductInfo({ t, lang, serial, setFlow }) {
   )
 }
 
-function Row({ label, value, mono }) {
+export function Row({ label, value, mono }) {
   return (
     <div className="flex items-baseline justify-between gap-4 px-4 py-2.5">
       <dt className="t-label !tracking-[0.1em]">{label}</dt>
