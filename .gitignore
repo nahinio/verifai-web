@@ -16,6 +16,9 @@ pitch/
 assets/
 demo-ui-idea/
 
+# the pitch deck, built locally
+deck/
+
 # planning notes
 PRODUCT.md
 verifAi-ui-idea.md
